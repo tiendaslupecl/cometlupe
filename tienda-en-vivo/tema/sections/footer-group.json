@@ -1,0 +1,454 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "Footer group",
+  "type": "footer",
+  "sections": {
+    "custom_liquid_3WCWde": {
+      "type": "custom-liquid",
+      "name": "t:names.custom_liquid",
+      "settings": {
+        "custom_liquid": "{%- comment -%} Lupe 14-oct-2026: pie compacto, links de Ayuda en 2 columnas {%- endcomment -%}\n<style>.shopify-section-group-footer-group .menu-block .details-content>ul{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;row-gap:6px}.shopify-section-group-footer-group .menu-block .link__text{font-size:1.4rem}</style>\n{%- comment -%} Lupe 09-oct-2026: la burbuja no se muestra en /cart ni mientras el cajón del carrito está abierto, para no tapar el botón de pago en móvil {%- endcomment -%}\n{%- unless request.page_type == 'cart' -%}\n<style>body.overflow-hidden .lupe-wa-bubble,body:has(cart-drawer.open) .lupe-wa-bubble{display:none!important}</style>\n{% assign wa_number = '56963855857' %}\n{% assign wa_message = 'Hola Tiendas Lupe, te escribo desde su sitio web tiendaslupe.cl. Tengo una consulta.' %}\n\n<a\n  class=\"lupe-wa-bubble\"\n  href=\"https://wa.me/{{ wa_number }}?text={{ wa_message | url_encode }}\"\n  target=\"_blank\"\n  rel=\"noopener\"\n  aria-label=\"Contactar por WhatsApp\"\n  style=\"position:fixed;bottom:20px;right:20px;z-index:9998;display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:#25D366;box-shadow:0 4px 14px rgba(37,211,102,0.4);transition:transform 0.2s ease, box-shadow 0.2s ease;text-decoration:none;\"\n  onmouseover=\"this.style.transform='scale(1.08)';this.style.boxShadow='0 6px 20px rgba(37,211,102,0.55)';\"\n  onmouseout=\"this.style.transform='scale(1)';this.style.boxShadow='0 4px 14px rgba(37,211,102,0.4)';\"\n>\n  <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"#fff\">\n    <path d=\"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z\"/>\n  </svg>\n</a>\n{%- endunless -%}",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "footer_group_GQfP9p": {
+          "type": "_footer-group",
+          "name": "Footer group",
+          "settings": {
+            "link": "",
+            "content_direction": "row",
+            "horizontal_alignment": "space-between",
+            "vertical_alignment": "flex-start",
+            "gap": 24,
+            "scheme_background_gradient": "",
+            "toggle_overlay": false,
+            "shadow_color": "rgba(0,0,0,0)",
+            "padding-block-start": 0,
+            "padding-block-end": 32
+          },
+          "blocks": {
+            "footer_column_RKxXJk": {
+              "type": "_footer-column",
+              "name": "Footer column",
+              "settings": {
+                "link": "",
+                "content_direction": "row",
+                "vertical_alignment": "flex-start",
+                "gap": 24,
+                "custom_width": 56,
+                "custom_width_tablet": 70,
+                "scheme_background_gradient": "",
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "group_E3TtC8": {
+                  "type": "group",
+                  "name": "CONTACTO",
+                  "settings": {
+                    "link": "",
+                    "scheme_background_gradient": "",
+                    "toggle_overlay": false,
+                    "shadow_color": "rgba(0,0,0,0)"
+                  },
+                  "blocks": {
+                    "text_Qm9HTY": {
+                      "type": "text",
+                      "name": "Contacto",
+                      "settings": {
+                        "text": "<p><strong>CONTACTO</strong></p>",
+                        "highlight_text_content": "",
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "type_preset": "h6",
+                        "background_gradient": "",
+                        "heading_only": true
+                      },
+                      "blocks": {}
+                    },
+                    "image_with_content_wkAFfB": {
+                      "type": "image-with-content",
+                      "name": "Teléfono",
+                      "settings": {
+                        "gap": 13,
+                        "icon": "price_tag",
+                        "icon_custom": "svg",
+                        "svg_upload": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><!--!Font Awesome Pro v5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc.--><path d=\"M493.4 24.6l-104-24c-11.3-2.6-22.9 3.3-27.5 13.9l-48 112c-4.2 9.8-1.4 21.3 6.9 28l60.6 49.6c-36 76.7-98.9 140.5-177.2 177.2l-49.6-60.6c-6.8-8.300-18.2-11.1-28-6.9l-112 48C3.9 366.5-2 378.1.6 389.4l24 104C27.1 504.2 36.7 512 48 512c256.1 0 464-207.5 464-464 0-11.2-7.7-20.9-18.6-23.4z\"/></svg>",
+                        "border_radius": 100,
+                        "text": "",
+                        "wrap": "pretty",
+                        "subtext": "<p><a href=\"tel:+56963855857\" title=\"tel:+56963855857\">+56 9 6385 5857</a></p>"
+                      },
+                      "blocks": {}
+                    },
+                    "image_with_content_d6GMHR": {
+                      "type": "image-with-content",
+                      "name": "Mail",
+                      "settings": {
+                        "gap": 13,
+                        "icon": "price_tag",
+                        "icon_custom": "svg",
+                        "svg_upload": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><!--!Font Awesome Free v5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d=\"M502.3 190.8c3.9-3.1 9.7-.2 9.7 4.7V400c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V195.6c0-5 5.7-7.8 9.7-4.7 22.4 17.4 52.1 39.5 154.1 113.6 21.1 15.4 56.7 47.8 92.2 47.6 35.7.3 72-32.8 92.3-47.6 102-74.1 131.6-96.3 154-113.7zM256 320c23.2.4 56.6-29.2 73.4-41.4 132.7-96.3 142.8-104.7 173.4-128.7 5.8-4.5 9.2-11.5 9.2-18.9v-19c0-26.5-21.5-48-48-48H48C21.5 64 0 85.5 0 112v19c0 7.4 3.4 14.3 9.2 18.9 30.6 23.9 40.7 32.4 173.4 128.7 16.8 12.2 50.2 41.8 73.4 41.4z\"/></svg>",
+                        "border_radius": 100,
+                        "text": "",
+                        "wrap": "pretty",
+                        "subtext": "<p><a href=\"mailto:ventas@tiendaslupe.cl\" title=\"mailto:ventas@tiendaslupe.cl\">ventas@tiendaslupe.cl</a></p>"
+                      },
+                      "blocks": {}
+                    },
+                    "social_icons_g4mBqP": {
+                      "type": "social-icons",
+                      "name": "t:names.social_icons",
+                      "settings": {
+                        "social_style": "custom",
+                        "icon_bg_color": "rgba(0,0,0,0)",
+                        "icon_border_color": "rgba(0,0,0,0)",
+                        "icon_color_hover": "#c87a5b",
+                        "icon_bg_color_hover": "rgba(0,0,0,0)",
+                        "icon_border_color_hover": "rgba(0,0,0,0)"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_Qm9HTY",
+                    "image_with_content_wkAFfB",
+                    "image_with_content_d6GMHR",
+                    "social_icons_g4mBqP"
+                  ]
+                },
+                "group_mzpiqy": {
+                  "type": "group",
+                  "name": "Horario de Atención",
+                  "settings": {
+                    "link": "",
+                    "gap": 10,
+                    "scheme_background_gradient": "",
+                    "toggle_overlay": false,
+                    "shadow_color": "rgba(0,0,0,0)"
+                  },
+                  "blocks": {
+                    "text_EQtpkz": {
+                      "type": "text",
+                      "name": "Heading",
+                      "settings": {
+                        "text": "<p><strong>HORARIO DE ATENCIÓN</strong></p>",
+                        "highlight_text_content": "",
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "type_preset": "h6",
+                        "background_gradient": ""
+                      },
+                      "blocks": {}
+                    },
+                    "group_MVhyaq": {
+                      "type": "group",
+                      "name": "Horarios",
+                      "settings": {
+                        "link": "",
+                        "gap": 5,
+                        "scheme_background_gradient": "",
+                        "toggle_overlay": false,
+                        "shadow_color": "rgba(0,0,0,0)"
+                      },
+                      "blocks": {
+                        "text_yLGza6": {
+                          "type": "text",
+                          "name": "Text",
+                          "settings": {
+                            "text": "<p>Lunes a Viernes de 10:00 a 18:00 hrs.</p>",
+                            "highlight_text_content": "",
+                            "spacing_text_content": "",
+                            "stroke_text_content": "",
+                            "type_preset": "paragraph",
+                            "font_size": "1.4rem",
+                            "background_gradient": ""
+                          },
+                          "blocks": {}
+                        },
+                        "text_NR33XG": {
+                          "type": "text",
+                          "name": "Text",
+                          "settings": {
+                            "text": "<p>Sábados de 10:00 a 14:00 hrs.</p>",
+                            "highlight_text_content": "",
+                            "spacing_text_content": "",
+                            "stroke_text_content": "",
+                            "type_preset": "paragraph",
+                            "font_size": "1.4rem",
+                            "background_gradient": ""
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "text_yLGza6",
+                        "text_NR33XG"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "text_EQtpkz",
+                    "group_MVhyaq"
+                  ]
+                },
+                "group_nL7QEn": {
+                  "type": "group",
+                  "name": "Direccion",
+                  "settings": {
+                    "link": "",
+                    "gap": 10,
+                    "scheme_background_gradient": "",
+                    "toggle_overlay": false,
+                    "shadow_color": "rgba(0,0,0,0)"
+                  },
+                  "blocks": {
+                    "text_Rmd3bt": {
+                      "type": "text",
+                      "name": "Heading",
+                      "settings": {
+                        "text": "<p><strong>DIRECCIÓN</strong></p>",
+                        "highlight_text_content": "",
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "type_preset": "h6",
+                        "background_gradient": ""
+                      },
+                      "blocks": {}
+                    },
+                    "group_cJh9fe": {
+                      "type": "group",
+                      "name": "Horarios",
+                      "settings": {
+                        "link": "https://maps.app.goo.gl/XkTgnk7gSEurtrFEA",
+                        "open_in_new_tab": true,
+                        "gap": 5,
+                        "scheme_background_gradient": "",
+                        "toggle_overlay": false,
+                        "shadow_color": "rgba(0,0,0,0)"
+                      },
+                      "blocks": {
+                        "text_qrCzkY": {
+                          "type": "text",
+                          "name": "Text",
+                          "settings": {
+                            "text": "<p>Av. Independencia 395, 8380799 Independencia, Región Metropolitana</p>",
+                            "highlight_text_content": "",
+                            "spacing_text_content": "",
+                            "stroke_text_content": "",
+                            "type_preset": "paragraph",
+                            "font_size": "1.4rem",
+                            "background_gradient": ""
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "text_qrCzkY"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "text_Rmd3bt",
+                    "group_cJh9fe"
+                  ]
+                },
+                "group_yQUghB": {
+                  "type": "group",
+                  "name": "t:names.group",
+                  "disabled": true,
+                  "settings": {
+                    "link": "",
+                    "scheme_background_gradient": "",
+                    "toggle_overlay": false,
+                    "shadow_color": "rgba(0,0,0,0)"
+                  },
+                  "blocks": {
+                    "text_brjdfA": {
+                      "type": "text",
+                      "name": "Text",
+                      "disabled": true,
+                      "settings": {
+                        "text": "<p>Usa el código <strong>BIENVENIDA10</strong> en compras desde $20.000 y entérate primero de ofertas y productos nuevos.</p>",
+                        "highlight_text_content": "",
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "background_gradient": ""
+                      },
+                      "blocks": {}
+                    },
+                    "email_signup_y3edKb": {
+                      "type": "email-signup",
+                      "name": "Email signup",
+                      "disabled": true,
+                      "settings": {
+                        "scheme_background_gradient": "",
+                        "border": "solid",
+                        "border_width": 0,
+                        "border_radius": 25,
+                        "input_label": "Ingresa tu mail",
+                        "input_border_width": 0,
+                        "input_focus_effect": "effect-1",
+                        "focus_border_color": "#000000",
+                        "agree_condition": false,
+                        "agree_condition_text": "I agree with <a href=\"#\" title=\"#\"><span style=\"text-decoration:underline\">Terms & Conditions</span></a>",
+                        "input_description": "",
+                        "style_class": "button-custom",
+                        "hide_submit_border": true,
+                        "display_type": "icon",
+                        "icon_type": "arrow",
+                        "icon_size_desktop": 35,
+                        "icon_size_mobile": 35,
+                        "label": "SUBMIT",
+                        "integrated_button": true,
+                        "gap": 0
+                      },
+                      "blocks": {
+                        "subscription_text": {
+                          "type": "text",
+                          "static": true,
+                          "settings": {
+                            "text": "<p>Share information about your brand with your customers. Describe a product, make announcements, or welcome customers to your store.</p>",
+                            "highlight_text_content": "",
+                            "spacing_text_content": "",
+                            "stroke_text_content": "",
+                            "background_gradient": ""
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": []
+                    }
+                  },
+                  "block_order": [
+                    "text_brjdfA",
+                    "email_signup_y3edKb"
+                  ]
+                },
+                "lupe_ayuda": {
+                  "type": "group",
+                  "name": "CONTACTO",
+                  "settings": {
+                    "link": "",
+                    "scheme_background_gradient": "",
+                    "toggle_overlay": false,
+                    "shadow_color": "rgba(0,0,0,0)"
+                  },
+                  "blocks": {
+                    "lupe_ayuda_t": {
+                      "type": "text",
+                      "name": "Contacto",
+                      "settings": {
+                        "text": "<p><strong>AYUDA E INFORMACIÓN</strong></p>",
+                        "highlight_text_content": "",
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "type_preset": "h6",
+                        "background_gradient": "",
+                        "heading_only": true
+                      }
+                    },
+                    "lupe_ayuda_m": {
+                      "type": "menu",
+                      "settings": {
+                        "menu": "footer",
+                        "heading": "",
+                        "margin-block-end": 0,
+                        "menu_spacing": 8,
+                        "heading_preset": ""
+                      }
+                    }
+                  },
+                  "block_order": [
+                    "lupe_ayuda_t",
+                    "lupe_ayuda_m"
+                  ]
+                }
+              },
+              "block_order": [
+                "group_E3TtC8",
+                "group_mzpiqy",
+                "group_nL7QEn",
+                "lupe_ayuda",
+                "group_yQUghB"
+              ]
+            },
+            "footer_column_EMEM46": {
+              "type": "_footer-column",
+              "name": "t:names.footer_column",
+              "disabled": true,
+              "settings": {
+                "link": "",
+                "scheme_background_gradient": "",
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "footer_column_RKxXJk",
+            "footer_column_EMEM46"
+          ]
+        }
+      },
+      "block_order": [
+        "footer_group_GQfP9p"
+      ],
+      "name": "Footer - Home default",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "page_width_custom": 1570,
+        "section_height": "",
+        "animation_type": "none",
+        "color_scheme": "scheme-7",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "padding-block-start": 40,
+        "padding-block-end": 0
+      }
+    },
+    "footer_bottom": {
+      "type": "footer-bottom",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "show_top_line_separator": true,
+        "enable_country_selector": false,
+        "enable_language_selector": false,
+        "payment_enable": true,
+        "show_social": false,
+        "show_copyright": false,
+        "show_policy": true,
+        "padding_top": 14,
+        "padding_bottom": 16
+      }
+    }
+  },
+  "order": [
+    "custom_liquid_3WCWde",
+    "footer",
+    "footer_bottom"
+  ]
+}

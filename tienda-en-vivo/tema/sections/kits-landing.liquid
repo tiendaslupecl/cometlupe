@@ -1,0 +1,226 @@
+<style>
+.kl-wrap{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#241b16;margin-left:calc(-50vw + 50%);margin-right:calc(-50vw + 50%);padding:0}
+.kl-wrap *{box-sizing:border-box}
+.kl-hero{background:#241b16;padding:72px 24px 56px;text-align:center;position:relative;overflow:hidden}
+.kl-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(61,44,34,.4) 0%,transparent 70%);pointer-events:none}
+.kl-himg{width:100%;max-width:880px;margin:0 auto 36px;display:block;border-radius:4px;object-fit:cover;max-height:360px}
+.kl-ey{font-size:11px;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:#C49A3C;margin-bottom:22px;display:block}
+.kl-h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(2rem,6vw,4rem);font-weight:400;line-height:1.1;color:#F5EFE6;max-width:720px;margin:0 auto 18px;letter-spacing:-.02em}
+.kl-h1 em{font-style:italic;color:#C49A3C}
+.kl-sub{font-size:.95rem;color:#C4B5A8;max-width:480px;margin:0 auto 32px;line-height:1.6}
+.kl-ab{display:inline-flex;align-items:center;gap:10px;background:#B5311F;padding:10px 22px;border-radius:3px;margin-bottom:16px}
+.kl-ab .lbl{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#fff;opacity:.85}
+.kl-ab .mo{font-family:Georgia,serif;font-size:1.5rem;color:#fff}
+.kl-bh{display:inline-block;margin-top:12px;background:#9A7230;color:#F5EFE6 !important;padding:13px 28px;font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:2px;text-decoration:none !important}
+.kl-prop{background:#F5EFE6;color:#241b16;padding:56px 24px;text-align:center}
+.kl-prop h2{font-family:Georgia,serif;font-size:clamp(1.3rem,4vw,2rem);font-weight:400;margin-bottom:12px;color:#241b16}
+.kl-prop-p{color:#5A4A40;max-width:500px;margin:0 auto;line-height:1.7}
+.kl-pils{display:flex;justify-content:center;gap:32px;margin-top:40px;flex-wrap:wrap}
+.kl-pil{max-width:170px;text-align:center}
+.kl-pic{font-size:1.7rem;display:block;margin-bottom:8px}
+.kl-pil h3{font-family:Georgia,serif;font-size:.9rem;font-weight:400;color:#241b16;margin-bottom:5px}
+.kl-pil p{font-size:.78rem;color:#7A6A60;line-height:1.5;margin:0}
+.kl-ks{background:#241b16;padding:72px 24px}
+.kl-ksh{text-align:center;margin-bottom:40px}
+.kl-ksh h2{font-family:Georgia,serif;font-size:clamp(1.5rem,4vw,2.6rem);font-weight:400;color:#F5EFE6;margin-bottom:8px}
+.kl-ksh p{color:#A09080;font-size:.9rem}
+.kl-kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:2px;max-width:1020px;margin:0 auto}
+.kl-kc{background:#3d2c22;padding:36px 28px;position:relative;display:flex;flex-direction:column}
+.kl-kc.ft{background:#E8DDD0}
+.kl-kci{width:100%;height:170px;object-fit:cover;border-radius:2px;margin-bottom:20px;display:block}
+.kl-bdg{position:absolute;top:16px;right:16px;background:#B5311F;color:white;font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:4px 8px;border-radius:2px}
+.kl-kc.ft .kl-bdg{background:#9A7230}
+.kl-niv{font-size:9px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:#C49A3C;margin-bottom:12px;display:block}
+.kl-kc.ft .kl-niv{color:#9A7230}
+.kl-knm{font-family:Georgia,serif;font-size:1.45rem;font-weight:400;line-height:1.15;margin-bottom:6px;color:#F5EFE6}
+.kl-kc.ft .kl-knm{color:#241b16}
+.kl-kpa{font-size:.78rem;color:#A09080;margin-bottom:22px;line-height:1.5}
+.kl-kc.ft .kl-kpa{color:#6A5A50}
+.kl-ki{list-style:none;margin-bottom:22px;flex:1;padding:0}
+.kl-ki li{font-size:.78rem;line-height:1.4;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.06);color:#C4B5A8;display:flex;gap:8px;align-items:baseline}
+.kl-kc.ft .kl-ki li{border-color:rgba(0,0,0,.08);color:#4A3A30}
+.kl-ki li::before{content:'—';color:#C49A3C;flex-shrink:0;font-size:.65rem}
+.kl-kc.ft .kl-ki li::before{color:#9A7230}
+.kl-ksec{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#C49A3C;padding-top:12px;font-weight:700;border-bottom:none !important}
+.kl-kc.ft .kl-ksec{color:#9A7230}
+.kl-kpz{border-top:1px solid rgba(255,255,255,.1);padding-top:18px;margin-top:6px}
+.kl-kc.ft .kl-kpz{border-color:rgba(0,0,0,.1)}
+.kl-ktach{font-size:.75rem;color:#7A6A60;text-decoration:line-through;margin-bottom:3px}
+.kl-kc.ft .kl-ktach{color:#9A8A80}
+.kl-kpr{font-family:Georgia,serif;font-size:1.9rem;font-weight:400;color:#F5EFE6;letter-spacing:-.02em;line-height:1;margin-bottom:3px}
+.kl-kc.ft .kl-kpr{color:#241b16}
+.kl-kah{font-size:.75rem;color:#B5311F;font-weight:600;margin-bottom:16px}
+.kl-kbtn{display:block;text-align:center;padding:11px 18px;font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border-radius:2px;border:1px solid rgba(255,255,255,.2);color:#F5EFE6 !important;text-decoration:none !important}
+.kl-kc.ft .kl-kbtn{background:#241b16;border-color:#241b16;color:#F5EFE6 !important}
+.kl-ts{background:#F5EFE6;color:#241b16;padding:56px 24px}
+.kl-ts h2{font-family:Georgia,serif;font-size:clamp(1.3rem,4vw,2rem);font-weight:400;text-align:center;margin-bottom:36px;color:#241b16}
+.kl-tw{max-width:820px;margin:0 auto;overflow-x:auto}
+.kl-tw table{width:100%;border-collapse:collapse;font-size:.82rem}
+.kl-tw thead th{text-align:left;font-family:Georgia,serif;font-weight:400;font-size:.9rem;padding:9px 14px;border-bottom:2px solid #241b16;color:#241b16}
+.kl-tw thead th:not(:first-child){text-align:center}
+.kl-tw tbody td{padding:9px 14px;border-bottom:1px solid #E8DDD0;color:#4A3A30;vertical-align:middle}
+.kl-tw tbody td:not(:first-child){text-align:center}
+.kl-tw tbody tr:last-child td{border-bottom:none;font-weight:700;color:#241b16}
+.kl-ck{color:#2E7D32}.kl-no{color:#bbb}
+.kl-pt{font-family:Georgia,serif;font-size:.95rem;color:#241b16}
+.kl-at{font-size:.72rem;color:#B5311F;font-weight:600}
+.kl-gsec{background:#3d2c22;padding:56px 24px;text-align:center}
+.kl-gsec h2{font-family:Georgia,serif;font-size:clamp(1.3rem,4vw,2rem);font-weight:400;color:#F5EFE6;margin-bottom:12px}
+.kl-gp{color:#A09080;max-width:480px;margin:0 auto 32px;line-height:1.7}
+.kl-gars{display:flex;justify-content:center;gap:36px;flex-wrap:wrap}
+.kl-gi{max-width:160px;text-align:center}
+.kl-gi .ic{font-size:1.5rem;margin-bottom:7px}
+.kl-gi h4{font-family:Georgia,serif;font-size:.85rem;font-weight:400;color:#F5EFE6;margin-bottom:4px}
+.kl-gi p{font-size:.73rem;color:#8A7A6E;line-height:1.4;margin:0}
+.kl-ctaf{background:#B5311F;padding:56px 24px;text-align:center}
+.kl-ctaf h2{font-family:Georgia,serif;font-size:clamp(1.5rem,4vw,2.4rem);font-weight:400;color:white;margin-bottom:8px;line-height:1.15}
+.kl-ctaf-p{color:rgba(255,255,255,.75);margin-bottom:28px}
+.kl-cbs{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.kl-cbs a{display:inline-block;padding:13px 26px;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:2px;text-decoration:none !important}
+.kl-bp{background:white;color:#B5311F !important}
+.kl-bw{background:transparent;border:1.5px solid rgba(255,255,255,.5);color:white !important}
+@media(max-width:640px){.kl-kg{grid-template-columns:1fr}.kl-pils,.kl-gars{gap:20px}}
+</style>
+<div class="kl-wrap">
+<div class="kl-hero">
+<img class="kl-himg" src="https://cdn.shopify.com/s/files/1/0698/3280/2455/files/compra-tijeras-tela-mundial-10-para-confeccion-en-chile-1229471654.jpg?v=1774568832" alt="Kits de costura Tiendas Lupe - tijeras Mundial, agujas Schmetz, hilos Lama" loading="eager">
+<span class="kl-ey">Tiendas Lupe &middot; Independencia 395, Santiago</span>
+<h2 class="kl-h1">Todo lo que necesitas<br>para coser, <em>en un kit</em></h2>
+<p class="kl-sub">Herramientas de calidad real &mdash; marcas Schmetz, Mundial, Lama y Groz-Beckert &mdash; con 15% de descuento sobre el precio individual.</p>
+<div class="kl-ab"><span class="lbl">Ahorras hasta</span><span class="mo">$14.660</span></div><br>
+<a href="#kl-kits" class="kl-bh">Ver los 3 kits</a>
+</div>
+<div class="kl-prop">
+<h2>No se compra en cualquier parte</h2>
+<p class="kl-prop-p">Kits con los insumos m&aacute;s usados en talleres y hogares chilenos. Marcas que duran, precios reales con 15% de descuento garantizado.</p>
+<div class="kl-pils">
+<div class="kl-pil"><span class="kl-pic">&#9986;</span><h3>Marcas reales</h3><p>Schmetz, Mundial, Lama, Groz-Beckert.</p></div>
+<div class="kl-pil"><span class="kl-pic">&#128230;</span><h3>15% descuento</h3><p>Calculado sobre precios reales de tienda.</p></div>
+<div class="kl-pil"><span class="kl-pic">&#128666;</span><h3>Despacho a Chile</h3><p>O retira en Independencia 395, Santiago.</p></div>
+<div class="kl-pil"><span class="kl-pic">&#128172;</span><h3>Kit a medida</h3><p>Lo armamos por WhatsApp.</p></div>
+</div>
+</div>
+<div class="kl-ks" id="kl-kits">
+<div class="kl-ksh"><h2>Elige el kit para tu nivel</h2><p>Desde la costurera de casa hasta el taller industrial</p></div>
+<div class="kl-kg">
+<div class="kl-kc">
+<img class="kl-kci" src="https://cdn.shopify.com/s/files/1/0698/3280/2455/files/agujas-schmetz-universal-90-14-para-proyectos-de-costura-1224968353.png?v=1772660018" alt="Agujas Schmetz y tijera Mundial - Kit Costurera Tiendas Lupe" loading="lazy">
+<span class="kl-niv">Nivel 1 &middot; Dom&eacute;stico</span>
+<h3 class="kl-knm">Kit Costurera</h3>
+<p class="kl-kpa">Para quien cose en casa y quiere arrancar con las herramientas correctas desde el primer d&iacute;a.</p>
+<ul class="kl-ki">
+<li>Tijera Mundial para Tela 10&quot;</li>
+<li>Agujas Schmetz 80/12 y 90/14</li>
+<li>Descosedor ergon&oacute;mico silicona</li>
+<li>Alfileres cabeza de vidrio</li>
+<li>Tiza sastre Tr&eacute;bol (10 u)</li>
+<li>L&aacute;piz tiza borrable blanco</li>
+<li>Aguja de mano &mdash; Singer</li>
+<li>6 Hilos Lama 2000y poli&eacute;ster</li>
+<li>El&aacute;stico 12 mm &times; 10 m</li>
+<li>El&aacute;stico blanco 2 cm &times; 50 m</li>
+</ul>
+<div class="kl-kpz">
+<div class="kl-ktach">Individual: $34.740</div>
+<div class="kl-kpr">$29.500</div>
+<div class="kl-kah">Ahorras $5.240 &mdash; 15%</div>
+<a href="/products/kit-costurera-herramientas-esenciales-para-maquina-domestica" class="kl-kbtn">Comprar kit costurera</a>
+</div>
+</div>
+<div class="kl-kc ft">
+<img class="kl-kci" src="https://cdn.shopify.com/s/files/1/0698/3280/2455/files/hilo-de-costura-lama-402-2000-yardas-elige-tu-color-36-tonos-3532170.png?v=1775854507" alt="Hilos Lama y tijeras Mundial - Kit Taller Tiendas Lupe" loading="lazy">
+<span class="kl-bdg">M&aacute;s completo</span>
+<span class="kl-niv">Nivel 2 &middot; Profesional</span>
+<h3 class="kl-knm">Kit Taller</h3>
+<p class="kl-kpa">Para la modista con producci&oacute;n regular. Abast&eacute;cete para semanas de trabajo sin interrupciones.</p>
+<ul class="kl-ki">
+<li>Tijera Mundial 10&quot; + Deshilachadora 4&frac12;&quot;</li>
+<li>Agujas Schmetz 80, 90 y 100/16</li>
+<li>Descosedor ergon&oacute;mico silicona</li>
+<li>100 Clips para tela</li>
+<li>Tiza sastre Tr&eacute;bol (10 u)</li>
+<li>Gu&iacute;a magn&eacute;tica mediana</li>
+<li>6 Hilos Lama 2000y poli&eacute;ster</li>
+<li>3 Hilos Overlock 150 g</li>
+<li>El&aacute;stico blanco 3 cm &times; 50 m</li>
+<li>El&aacute;stico blanco 2 cm &times; 50 m</li>
+</ul>
+<div class="kl-kpz">
+<div class="kl-ktach">Individual: $52.400</div>
+<div class="kl-kpr">$44.500</div>
+<div class="kl-kah">Ahorras $7.900 &mdash; 15%</div>
+<a href="/products/kit-taller-abastecimiento-para-modista-profesional" class="kl-kbtn">Comprar kit taller</a>
+</div>
+</div>
+<div class="kl-kc">
+<img class="kl-kci" src="https://cdn.shopify.com/s/files/1/0698/3280/2455/files/aguja-industrial-dpx5-60-para-maquinas-industriales-1224968877.webp?v=1772663591" alt="Agujas industriales Groz-Beckert - Kit Mayorista Tiendas Lupe" loading="lazy">
+<span class="kl-niv">Nivel 3 &middot; Industrial</span>
+<h3 class="kl-knm">Kit Mayorista</h3>
+<p class="kl-kpa">Para el taller con recta industrial, overlock y collaretera. Stock completo.</p>
+<ul class="kl-ki">
+<li>Tijera Mundial 10&quot; + Deshilachadora</li>
+<li>Gu&iacute;a magn&eacute;tica SMG-20</li>
+<li>100 Clips para tela</li>
+<li class="kl-ksec">Agujas Groz-Beckert</li>
+<li>DBX1 N&deg;90 y N&deg;110 &mdash; recta</li>
+<li>DPX5 N&deg;90 y N&deg;100 &mdash; tal&oacute;n grueso</li>
+<li>Overlock B27 N&deg;75</li>
+<li>Collaretera UY128 N&deg;90</li>
+<li class="kl-ksec">Hilos (20 u)</li>
+<li>12 Lama 2000y &middot; 6 Overlock 150g &middot; 2 Lama 5000y</li>
+<li class="kl-ksec">El&aacute;sticos e insumos</li>
+<li>3 rollos &times; 50 m + cinta espiga</li>
+</ul>
+<div class="kl-kpz">
+<div class="kl-ktach">Individual: $96.660</div>
+<div class="kl-kpr">$82.000</div>
+<div class="kl-kah">Ahorras $14.660 &mdash; 15%</div>
+<a href="/products/kit-mayorista-stock-completo-para-taller-industrial" class="kl-kbtn">Comprar kit mayorista</a>
+</div>
+</div>
+</div>
+</div>
+<div class="kl-ts">
+<h2>&iquest;Cu&aacute;l es el tuyo?</h2>
+<div class="kl-tw">
+<table>
+<thead><tr><th>Contenido</th><th>Costurera</th><th>Taller</th><th>Mayorista</th></tr></thead>
+<tbody>
+<tr><td>Tijeras Mundial</td><td><span class="kl-ck">&#10003;</span> 1 u</td><td><span class="kl-ck">&#10003;</span> 2 u</td><td><span class="kl-ck">&#10003;</span> 2 u</td></tr>
+<tr><td>Agujas Schmetz</td><td><span class="kl-ck">&#10003;</span> 2</td><td><span class="kl-ck">&#10003;</span> 3</td><td><span class="kl-no">&mdash;</span></td></tr>
+<tr><td>Agujas Groz-Beckert</td><td><span class="kl-no">&mdash;</span></td><td><span class="kl-no">&mdash;</span></td><td><span class="kl-ck">&#10003;</span> 6</td></tr>
+<tr><td>Hilos Lama 2000y</td><td>6 u</td><td>6 u</td><td>12 u</td></tr>
+<tr><td>Hilos Overlock 150 g</td><td><span class="kl-no">&mdash;</span></td><td>3 u</td><td>6 u</td></tr>
+<tr><td>El&aacute;sticos</td><td>1 rollo</td><td>2 rollos</td><td>3 + espiga</td></tr>
+<tr><td>Gu&iacute;a magn&eacute;tica</td><td><span class="kl-no">&mdash;</span></td><td>Mediana</td><td>SMG-20</td></tr>
+<tr><td><strong>Precio (15% desc.)</strong></td>
+<td><div class="kl-pt">$29.500</div><div class="kl-at">ahorra $5.240</div></td>
+<td><div class="kl-pt">$44.500</div><div class="kl-at">ahorra $7.900</div></td>
+<td><div class="kl-pt">$82.000</div><div class="kl-at">ahorra $14.660</div></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="kl-gsec">
+<h2>Sin letra chica</h2>
+<p class="kl-gp">El descuento es real &mdash; calculado sobre los precios de lista de cada producto en la tienda.</p>
+<div class="kl-gars">
+<div class="kl-gi"><div class="ic">&#128205;</div><h4>Retiro en tienda</h4><p>Independencia 395, Santiago.</p></div>
+<div class="kl-gi"><div class="ic">&#128640;</div><h4>Despacho a Chile</h4><p>Todas las regiones. Antes de las 13 h.</p></div>
+<div class="kl-gi"><div class="ic">&#128172;</div><h4>Kit a medida</h4><p>WhatsApp +56 9 6385 5857.</p></div>
+<div class="kl-gi"><div class="ic">&#128274;</div><h4>Sin descuentos extras</h4><p>Los kits ya tienen el mejor precio.</p></div>
+</div>
+</div>
+<div class="kl-ctaf">
+<h2>Elige tu kit<br>y empieza a coser</h2>
+<p class="kl-ctaf-p">Stock limitado de 10 unidades por kit.</p>
+<div class="kl-cbs">
+<a href="/products/kit-taller-abastecimiento-para-modista-profesional" class="kl-bp">Kit Taller &mdash; $44.500</a>
+<a href="https://wa.me/56963855857?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20kits%20de%20costura" class="kl-bw">&#128241; WhatsApp</a>
+</div>
+</div>
+</div>
+{% schema %}
+{"name":"Kits Landing","settings":[]}
+{% endschema %}

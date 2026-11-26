@@ -1,0 +1,150 @@
+{%- if request.page_type != 'cart' and settings.cart_type == 'drawer' -%}
+  <link rel="stylesheet" href="{{ 'component-cart-drawer.css' | asset_url }}" media="print" fetchpriority="low" onload="this.media='all'">
+  <link rel="stylesheet" href="{{ 'component-cart.css' | asset_url }}" media="print" fetchpriority="low" onload="this.media='all'">
+  <link rel="stylesheet" href="{{ 'component-totals.css' | asset_url }}" media="print" fetchpriority="low" onload="this.media='all'">
+  <link rel="stylesheet" href="{{ 'quantity-popover.css' | asset_url }}" media="print" fetchpriority="low" onload="this.media='all'">
+  <link rel="stylesheet" href="{{ 'component-discounts.css' | asset_url }}" media="print" fetchpriority="low" onload="this.media='all'">
+
+  <noscript>
+    <link rel="stylesheet" href="{{ 'component-cart-drawer.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'component-cart.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'component-totals.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'quantity-popover.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'component-discounts.css' | asset_url }}">
+  </noscript>
+
+  {% liquid
+  assign section_fetch = false
+  if section.index == nil
+    assign section_fetch = true
+  endif
+%}
+
+  {% capture cart_drawer_product_block %}
+    {% content_for 'block', id: 'cart-product', type: '_cart-product' %}
+  {% endcapture %}
+
+  {% capture cart_drawer_popular_products_block %}
+    {% content_for 'block', id: 'cart-popular-products', type: '_cart-popular-products' %}
+  {% endcapture %}
+
+  {%- render 'cart-drawer', cart_drawer_product_block: cart_drawer_product_block, cart_drawer_popular_products_block: cart_drawer_popular_products_block, section_fetch: section_fetch -%}
+
+  <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
+
+  {%- comment -%}
+    Lupe (09-oct-2026): el boton de pago nativo del cajon no se ve en movil
+    (el cliente solo veia el enlace "Ver carrito"). Se reemplaza por un boton
+    propio, con estilos propios, que lleva a /cart (ahi esta Punto Blue y
+    "Pagar ahora"). El boton nativo y "Ver carrito" quedan ocultos.
+    Debajo va un enlace chico "Seguir comprando" que solo cierra el cajon
+    (el cliente sigue en la misma pagina). La cabecera del cajon (titulo + X)
+    queda fija arriba para que la X no se pierda al hacer scroll.
+  {%- endcomment -%}
+  <style>
+    .cart__ctas-drawer #CartDrawer-Viewcart,
+    .cart__ctas-drawer #CartDrawer-Checkout { display: none !important; }
+    .lupe-ir-a-pagar {
+      display: block !important; width: 100%; box-sizing: border-box;
+      background: #ff6b35 !important; color: #fff !important;
+      border: 0 !important; border-radius: 24px; padding: 15px 16px;
+      font-size: 16px; font-weight: 700; line-height: 1.2; text-align: center;
+      text-decoration: none !important; cursor: pointer; font-family: inherit;
+      min-height: 48px; -webkit-tap-highlight-color: transparent;
+    }
+    .lupe-ir-a-pagar:hover { background: #e85c28 !important; color: #fff !important; }
+    .lupe-ir-a-pagar[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+    .lupe-seguir {
+      display: block !important; width: 100%; box-sizing: border-box;
+      margin: 8px 0 0; padding: 8px 4px; min-height: 36px;
+      background: transparent !important; border: 0 !important;
+      color: #241b16 !important; font-family: inherit; font-size: 14px;
+      line-height: 1.3; text-align: center; text-decoration: underline;
+      text-underline-offset: 3px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
+    .lupe-seguir:hover { opacity: .75; }
+    .cart-drawer .drawer__header {
+      position: sticky; top: 0; z-index: 3;
+      background: var(--color-background, #f4efe6);
+    }
+  </style>
+  <script>
+    (function () {
+      var CART_URL = {{ routes.cart_url | json }};
+      function inject() {
+        var drawer = document.querySelector('cart-drawer');
+        if (!drawer) return;
+        var ctas = drawer.querySelector('.cart__ctas-drawer');
+        if (!ctas) return;
+        var btn = ctas.querySelector('.lupe-ir-a-pagar');
+        if (!btn) {
+          btn = document.createElement('a');
+          btn.className = 'lupe-ir-a-pagar';
+          btn.href = CART_URL;
+          btn.textContent = 'Finalizar compra';
+          ctas.insertBefore(btn, ctas.firstChild);
+        }
+        var seguir = ctas.querySelector('.lupe-seguir');
+        if (!seguir) {
+          seguir = document.createElement('button');
+          seguir.type = 'button';
+          seguir.className = 'lupe-seguir';
+          seguir.textContent = '← Seguir comprando';
+          seguir.addEventListener('click', function (e) {
+            e.preventDefault();
+            var d = this.closest('cart-drawer');
+            if (d && typeof d.close === 'function') { d.close(); }
+            else if (d) { d.classList.remove('active', 'is-open'); document.body.classList.remove('overflow-hidden'); }
+          });
+          ctas.appendChild(seguir);
+        }
+        var native = ctas.querySelector('#CartDrawer-Checkout');
+        var vacio = native ? native.hasAttribute('disabled') : false;
+        if (vacio) { btn.setAttribute('aria-disabled', 'true'); }
+        else { btn.removeAttribute('aria-disabled'); }
+      }
+      function boot() {
+        inject();
+        var drawer = document.querySelector('cart-drawer');
+        if (!drawer) return;
+        if ('MutationObserver' in window) {
+          new MutationObserver(function () { inject(); }).observe(drawer, { childList: true, subtree: true });
+        }
+      }
+      if (document.readyState !== 'loading') { boot(); }
+      else { document.addEventListener('DOMContentLoaded', boot); }
+      document.addEventListener('cart:updated', inject);
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+  {
+    "name": "t:names.cart_drawer",
+    "tag": "section",
+    "class": "section-cart-drawer",
+    "limit": 1,
+    "enabled_on": {
+      "groups": ["custom.popup"]
+    },
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "t:info.cart_drawer_info"
+      },
+      {
+        "type": "collection",
+        "id": "cart_drawer_collection",
+        "label": "t:settings.collection",
+        "info": "t:info.cart_drawer_empty_info"
+      },
+      {
+        "type": "color_scheme",
+        "id": "color_scheme",
+        "label": "t:settings.color_scheme",
+        "default": "scheme-1"
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,110 @@
+{%- liquid
+  assign og_title = page_title | default: shop.name
+  assign og_url = canonical_url | default: request.origin
+  assign og_type = 'website'
+  assign og_description = page_description | default: shop.description | default: shop.name
+
+  if request.page_type == 'product'
+    assign og_type = 'product'
+  elsif request.page_type == 'article'
+    assign og_type = 'article'
+  elsif request.page_type == 'password'
+    assign og_url = request.origin
+  endif
+%}
+
+{%- comment -%} Noindex para colecciones internas y agrupadores {%- endcomment -%}
+{%- if request.page_type == 'collection' -%}
+  {%- assign noindex_value = collection.metafields.seo.hidden.value | plus: 0 -%}
+  {%- if noindex_value == 1 -%}
+    <meta name="robots" content="noindex, nofollow">
+  {%- endif -%}
+{%- endif -%}
+
+<meta property="og:site_name" content="{{ shop.name }}">
+<meta property="og:url" content="{{ og_url }}">
+<meta property="og:title" content="{{ og_title | escape }}">
+<meta property="og:type" content="{{ og_type }}">
+<meta property="og:description" content="{{ og_description | escape }}">
+
+{%- if page_image -%}
+  <meta property="og:image" content="http:{{ page_image | image_url }}">
+  <meta property="og:image:secure_url" content="https:{{ page_image | image_url }}">
+  <meta property="og:image:width" content="{{ page_image.width }}">
+  <meta property="og:image:height" content="{{ page_image.height }}">
+{%- elsif settings.share_image != blank -%}
+  <meta property="og:image" content="https:{{ settings.share_image | image_url: width: 1200 }}">
+{%- elsif settings.logo != blank -%}
+  <meta property="og:image" content="https:{{ settings.logo | image_url: width: 1200 }}">
+{%- endif -%}
+
+{%- if request.page_type == 'product' -%}
+  <meta property="og:price:amount" content="{{ product.price | money_without_currency | strip_html }}">
+  <meta property="og:price:currency" content="{{ cart.currency.iso_code }}">
+{%- endif -%}
+
+{%- if settings.social_twitter_link != blank -%}
+  <meta name="twitter:site" content="{{ settings.social_twitter_link | split: 'twitter.com/' | last | prepend: '@' }}">
+{%- endif -%}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ og_title | escape }}">
+<meta name="twitter:description" content="{{ og_description | escape }}">
+
+{%- if request.page_type == 'index' -%}
+  {%- assign search_target = shop.url | append: '/search?q={search_term_string}' -%}
+  {%- assign lupe_redes = 'social_facebook_link,social_instagram_link,social_tiktok_link,social_youtube_link,social_pinterest_link,social_twitter_link' | split: ',' -%}
+  {%- capture lupe_same -%}
+    {%- for k in lupe_redes -%}
+      {%- assign u = settings[k] -%}
+      {%- if u != blank and u contains 'http' -%}
+        {%- unless u contains 'youtube.com/shopify' or u contains 'facebook.com/shopify' or u contains 'instagram.com/shopify' -%}{{ u | json }},{%- endunless -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "@id": {{ shop.url | append: '/#tienda' | json }},
+    "name": {{ shop.name | json }},
+    "description": {{ shop.description | json }},
+    "url": {{ shop.url | append: '/' | json }},
+    {%- if settings.logo != blank %}
+    "logo": {{ settings.logo | image_url: width: 400 | prepend: 'https:' | json }},
+    "image": {{ settings.logo | image_url: width: 1200 | prepend: 'https:' | json }},
+    {%- endif %}
+    "email": "ventas@tiendaslupe.cl",
+    "telephone": "+56963855857",
+    "foundingDate": "1957",
+    "priceRange": "$",
+    "currenciesAccepted": "CLP",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. Independencia 395",
+      "addressLocality": "Independencia",
+      "addressRegion": "Región Metropolitana",
+      "addressCountry": "CL"
+    },
+    "areaServed": "CL",
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "18:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "14:00" }
+    ],
+    "sameAs": [{{ lupe_same | strip | remove_last: ',' }}]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": {{ shop.name | json }},
+    "url": {{ shop.url | append: '/' | json }},
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {{ search_target | json }},
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+{%- endif -%}
+{%- comment -%} BreadcrumbList: lo emite snippets/breadcrumbs.liquid junto a las migas visibles (producto y colección). {%- endcomment -%}

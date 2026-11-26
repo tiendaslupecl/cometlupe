@@ -1,0 +1,99 @@
+<style>
+  .lupe-blog { max-width: 1200px; margin: 0 auto; padding: 40px 20px; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif; }
+  .lupe-blog__header { text-align: center; margin-bottom: 48px; }
+  .lupe-blog__header h1 { font-size: 36px; font-weight: 800; color: #1a1a1a; letter-spacing: -0.02em; margin: 0 0 12px; }
+  .lupe-blog__header p { font-size: 16px; color: #666; margin: 0; }
+  .lupe-blog__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px; }
+  .lupe-blog__card { background: #fff; border: 1px solid #e5e5e5; border-radius: 16px; overflow: hidden; transition: box-shadow 0.2s ease; }
+  .lupe-blog__card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+  .lupe-blog__card-img { display: block; width: 100%; height: 200px; object-fit: cover; background: #fafaf9; }
+  .lupe-blog__card-img-placeholder { width: 100%; height: 200px; background: linear-gradient(135deg, #fff1e0 0%, #ffe0c0 100%); display: flex; align-items: center; justify-content: center; }
+  .lupe-blog__card-img-placeholder svg { opacity: 0.3; }
+  .lupe-blog__card-body { padding: 22px; }
+  .lupe-blog__card-tag { display: inline-block; background: #fff1e0; color: #ff6b35; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; margin-bottom: 12px; }
+  .lupe-blog__card-title { font-size: 17px; font-weight: 700; color: #1a1a1a; line-height: 1.35; margin: 0 0 10px; letter-spacing: -0.01em; }
+  .lupe-blog__card-title a { text-decoration: none; color: inherit; }
+  .lupe-blog__card-title a:hover { color: #ff6b35; }
+  .lupe-blog__card-excerpt { font-size: 14px; color: #666; line-height: 1.6; margin: 0 0 18px; }
+  .lupe-blog__card-footer { display: flex; align-items: center; justify-content: space-between; }
+  .lupe-blog__card-date { font-size: 12px; color: #999; }
+  .lupe-blog__card-link { font-size: 13px; font-weight: 600; color: #ff6b35; text-decoration: none; }
+  .lupe-blog__card-link:hover { text-decoration: underline; }
+  .lupe-blog__empty { text-align: center; padding: 80px 20px; color: #999; }
+  .lupe-blog__pagination { display: flex; justify-content: center; gap: 8px; margin-top: 48px; }
+  .lupe-blog__pagination a, .lupe-blog__pagination span { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; border: 1px solid #e5e5e5; color: #1a1a1a; }
+  .lupe-blog__pagination a:hover { background: #fff1e0; border-color: #ff6b35; color: #ff6b35; }
+  .lupe-blog__pagination .current { background: #ff6b35; border-color: #ff6b35; color: #fff; }
+</style>
+
+{% paginate blog.articles by 9 %}
+<div class="lupe-blog">
+  <div class="lupe-blog__header">
+    <h1>{{ blog.title }}</h1>
+    <p>Consejos, gu&iacute;as y novedades para costureras y talleres de confecci&oacute;n</p>
+  </div>
+
+  {% if blog.articles_count > 0 %}
+    <div class="lupe-blog__grid">
+      {% for article in blog.articles %}
+        <article class="lupe-blog__card">
+          <a href="{{ article.url }}">
+            {% if article.image %}
+              <img class="lupe-blog__card-img" src="{{ article.image | img_url: '600x400', crop: 'center' }}" alt="{{ article.image.alt | default: article.title | escape }}" loading="lazy">
+            {% else %}
+              <div class="lupe-blog__card-img-placeholder">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ff6b35" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 10v6M4.22 4.22l4.24 4.24m7.07 7.07l4.24 4.24M1 12h6m10 0h6M4.22 19.78l4.24-4.24m7.07-7.07l4.24-4.24"/></svg>
+              </div>
+            {% endif %}
+          </a>
+          <div class="lupe-blog__card-body">
+            {% if article.tags.size > 0 %}
+              <span class="lupe-blog__card-tag">{{ article.tags.first }}</span>
+            {% else %}
+              <span class="lupe-blog__card-tag">Costura</span>
+            {% endif %}
+            <h2 class="lupe-blog__card-title">
+              <a href="{{ article.url }}">{{ article.title }}</a>
+            </h2>
+            <p class="lupe-blog__card-excerpt">{{ article.excerpt_or_content | strip_html | truncate: 140 }}</p>
+            <div class="lupe-blog__card-footer">
+              <span class="lupe-blog__card-date">{{ article.published_at | date: "%d %b %Y" }}</span>
+              <a class="lupe-blog__card-link" href="{{ article.url }}">Leer m&aacute;s &rarr;</a>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    {% if paginate.pages > 1 %}
+      <div class="lupe-blog__pagination">
+        {% if paginate.previous %}
+          <a href="{{ paginate.previous.url }}">&larr;</a>
+        {% endif %}
+        {% for part in paginate.parts %}
+          {% if part.is_link %}
+            <a href="{{ part.url }}">{{ part.title }}</a>
+          {% else %}
+            <span class="current">{{ part.title }}</span>
+          {% endif %}
+        {% endfor %}
+        {% if paginate.next %}
+          <a href="{{ paginate.next.url }}">&rarr;</a>
+        {% endif %}
+      </div>
+    {% endif %}
+
+  {% else %}
+    <div class="lupe-blog__empty">
+      <p>No hay art&iacute;culos publicados todav&iacute;a.</p>
+    </div>
+  {% endif %}
+</div>
+{% endpaginate %}
+
+{% schema %}
+{
+  "name": "Blog posts",
+  "settings": []
+}
+{% endschema %}

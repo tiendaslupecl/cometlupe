@@ -1,0 +1,81 @@
+{%- comment -%}
+  Portada Tiendas Lupe (13-oct-2026) — paleta del tema:
+  crema #f4efe6 · arena #e8ddcc · celeste #b9cbd4 · azul petroleo #4f7181 ·
+  tinta #241b16 · naranja #ff6b35 solo en el boton de compra.
+  Este archivo define las variables .lupe que usan los demas bloques.
+{%- endcomment -%}
+<style>
+.lupe{--cream:#f4efe6;--sand:#e8ddcc;--sky:#b9cbd4;--petrol:#4f7181;--petrol2:#3f5c69;--ink:#241b16;--ink2:rgba(36,27,22,.7);--ink3:rgba(36,27,22,.5);--olive:#6b7051;--line:#d6c9b5;--line2:rgba(36,27,22,.3);--orange:#ff6b35;--orange2:#e85a26;--paper:#fbf8f2;--milk:#fff8ef;--milk80:rgba(255,248,239,.8);--milk60:rgba(255,248,239,.6);--milk22:rgba(255,248,239,.22);--fh:var(--font-heading--family,Cardo,serif);--fb:var(--font-body--family,Jost,sans-serif);font-family:var(--fb);color:var(--ink);line-height:1.6;font-size:1.5rem}
+.lupe *,.lupe *::before,.lupe *::after{box-sizing:border-box}
+.lupe{width:100%;display:block}
+.layout-panel-flex>div:has(>.spacing>.lupe),.section-content-wrapper>div:has(>.spacing>.lupe){width:100%;max-width:100%;flex:0 0 auto}
+.lupe a{color:inherit;text-decoration:none}
+.lupe h1,.lupe h2,.lupe h3{font-family:var(--fh);font-weight:400;margin:0;line-height:1.1;letter-spacing:-.01em;text-transform:none}
+.lupe h2{font-size:2.8rem}
+.lupe .lupe-in{max-width:140rem;margin:0 auto;padding:0 2rem}
+.lupe .lupe-eyebrow{display:block;font-family:var(--fb);font-weight:500;font-size:1.2rem;letter-spacing:.12em;text-transform:uppercase;color:var(--petrol);margin:0 0 1.2rem}
+.lupe .lupe-btn{display:inline-flex;align-items:center;justify-content:center;gap:.8rem;font-family:var(--fb);font-weight:500;padding:0 2.4rem;height:4.8rem;border-radius:15px;font-size:1.5rem;line-height:1;border:1.5px solid transparent;cursor:pointer;white-space:nowrap;text-transform:none;letter-spacing:0;transition:background-color .15s,color .15s,border-color .15s}
+.lupe .lupe-btn.p{background:var(--orange);color:#fff}.lupe .lupe-btn.p:hover{background:var(--orange2);color:#fff}
+.lupe .lupe-btn.o{background:transparent;color:var(--ink);border-color:var(--line2)}.lupe .lupe-btn.o:hover{border-color:var(--ink)}
+.lupe .lupe-btn.k{background:var(--petrol);color:var(--milk)}.lupe .lupe-btn.k:hover{background:var(--petrol2);color:#fff}
+.lupe .lupe-link{font-weight:500;color:var(--petrol);border-bottom:1px solid currentColor;padding-bottom:.2rem;white-space:nowrap}
+.lupe .lupe-sh{display:flex;align-items:baseline;justify-content:space-between;gap:1.6rem;margin-bottom:2.4rem}
+.lupe .lupe-sh p{margin:.8rem 0 0;color:var(--ink2);font-size:1.45rem;max-width:48ch}
+.lupe .lupe-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.lupe .lupe-lead{color:var(--ink2);font-size:1.55rem;margin:0}
+@media(min-width:990px){.lupe h2{font-size:3.4rem}.lupe .lupe-in{padding:0 4.8rem}}
+@media(min-width:1400px){.lupe h2{font-size:3.8rem}.lupe .lupe-in{padding:0 5.6rem}}
+/* hero */
+.lupe-hero{background:var(--cream);padding:4rem 0 4.4rem;border-bottom:1px solid var(--line)}
+.lupe-hero .lupe-in{display:grid;gap:3.2rem}
+.lupe-hero h1{font-size:4rem;color:var(--ink);margin:0 0 1.6rem;max-width:16ch}
+.lupe-hero .lupe-lead{margin:0 0 2.4rem;max-width:44ch}
+.lupe-hero .lupe-proof{display:flex;flex-wrap:wrap;gap:1rem 2.2rem;margin:2.4rem 0 0;padding:0;list-style:none;font-size:1.35rem;color:var(--ink2)}
+.lupe-hero .lupe-proof b{color:var(--ink);font-weight:500}
+.lupe-hero .lupe-proof li{display:inline-flex;align-items:center;gap:.8rem}
+.lupe-hero .lupe-proof li::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--petrol)}
+.lupe-hero .lupe-drawer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.lupe-hero .lupe-drawer>*{aspect-ratio:1;border-radius:1.6rem;background:#fff;border:1px solid var(--line);overflow:hidden;position:relative;display:block}
+.lupe-hero .lupe-tile img{width:100%;height:100%;object-fit:contain;padding:10%;display:block;transition:transform .3s}
+.lupe-hero .lupe-tile:hover img{transform:scale(1.04)}
+.lupe-hero .lupe-tile__p{position:absolute;left:.8rem;bottom:.8rem;background:var(--milk);color:var(--ink);font-size:1.2rem;font-weight:500;padding:.2rem .8rem;border-radius:99px;border:1px solid var(--line)}
+.lupe-hero .lupe-drawer .lupe-price{display:grid!important;background:var(--petrol);color:var(--milk);display:grid;place-content:center;text-align:center;font-family:var(--fh);line-height:1.05;border:0}
+.lupe-hero .lupe-drawer .lupe-price small{font-family:var(--fb);font-size:1.2rem;color:var(--milk80);display:block;margin-bottom:.6rem}
+.lupe-hero .lupe-drawer .lupe-price span{font-size:2.8rem}
+@media(min-width:990px){.lupe-hero{padding:7.2rem 0}.lupe-hero .lupe-in{grid-template-columns:1.05fr .95fr;gap:6.4rem;align-items:center}.lupe-hero h1{font-size:4.8rem;max-width:15ch}.lupe-hero .lupe-lead{font-size:1.7rem}.lupe-hero .lupe-drawer{gap:1.4rem}.lupe-hero .lupe-drawer>*{border-radius:2rem}.lupe-hero .lupe-drawer .lupe-price span{font-size:3.6rem}}
+@media(min-width:1400px){.lupe-hero h1{font-size:5.4rem}}
+</style>
+<section class="lupe lupe-hero">
+  <div class="lupe-in">
+    <div>
+      <h1><span class="lupe-eyebrow">Mercería en Santiago desde 1957</span>Todo para coser, con stock real y al mejor precio.</h1>
+      <p class="lupe-lead">Más de 500 insumos de costura, confección y manualidades. Pide online y recíbelo en tu casa, o retíralo gratis en nuestra tienda de Independencia.</p>
+      <div class="lupe-ctas">
+        <a class="lupe-btn p" href="/collections/top-65-favoritos">Ver lo más vendido</a>
+        <a class="lupe-btn o" href="/collections">Todas las categorías</a>
+      </div>
+      <ul class="lupe-proof">
+        {%- assign lupe_r = shop.metafields.judgeme.all_reviews_rating.value | times: 1.0 -%}
+        {%- if lupe_r >= 4.5 %}
+        <li><b>{{ lupe_r | round: 1 | replace: '.', ',' }} de 5</b>&nbsp;en reseñas de clientes</li>
+        {%- endif %}
+        <li>Pago con&nbsp;<b>Webpay y Mercado Pago</b></li>
+        <li>Retiro gratis&nbsp;<b>en Independencia 395</b></li>
+      </ul>
+    </div>
+    {%- assign lupe_col = collections['top-65-favoritos'] -%}
+    <div class="lupe-drawer" aria-label="Lo más vendido">
+      {%- assign lupe_n = 0 -%}
+      {%- for p in lupe_col.products -%}
+        {%- if p.available and p.featured_image and lupe_n < 5 -%}
+        <a class="lupe-tile" href="{{ p.url }}">
+          {{ p.featured_image | image_url: width: 400 | image_tag: alt: p.title, loading: 'eager', width: 400, height: 400 }}
+          <span class="lupe-tile__p">{{ p.price | money_without_trailing_zeros }}</span>
+        </a>
+        {%- assign lupe_n = lupe_n | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor -%}
+      <a class="lupe-price" href="/collections/hilos-costura-chile"><small>Hilos desde</small><span>$590</span></a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,70 @@
+{%- comment -%}
+  Lupe (13-oct-2026): la barra dice cuanto cuesta el envio antes del checkout.
+  Telas por pieza y maquinas no entran al envio gratis: se cotizan por peso y region.
+{%- endcomment -%}
+{%- assign lupe_cotiza = false -%}
+{%- if product -%}
+  {%- if product.type == 'Máquinas' or product.tags contains 'cat-tela' -%}{%- assign lupe_cotiza = true -%}{%- endif -%}
+{%- endif -%}
+<div class="lupe-shipping-bar" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:#F5EFE4;border:1px solid #E8DDCC;border-radius:8px;padding:12px 16px;margin:16px 0;font-family:'Public Sans',sans-serif;font-size:13px;color:#2B221C;">
+  {%- if lupe_cotiza %}
+  <span style="display:flex;align-items:center;gap:7px;"><span aria-hidden="true">&#128666;</span> Env&iacute;o seg&uacute;n peso y regi&oacute;n: lo ves antes de pagar</span>
+  <span style="display:flex;align-items:center;gap:7px;white-space:nowrap;"><span aria-hidden="true">&#127978;</span> Retiro gratis &middot; Independencia 395</span>
+  {%- else %}
+  <span style="display:flex;align-items:center;gap:7px;white-space:nowrap;"><span aria-hidden="true">&#128666;</span> Env&iacute;o desde $2.600 en Punto Blue</span>
+  <span style="display:flex;align-items:center;gap:7px;white-space:nowrap;"><span aria-hidden="true">&#127978;</span> Retiro gratis &middot; Independencia 395</span>
+  <span style="display:flex;align-items:center;gap:7px;white-space:nowrap;"><span aria-hidden="true">&#128230;</span> Env&iacute;o gratis sobre $49.900</span>
+  {%- endif %}
+</div>
+
+{%- comment -%}
+  Lupe: parche anti-parpadeo del selector de color.
+  Por defecto el tema, al elegir un color, reemplaza la grilla completa de
+  colores (insertar nueva + esconder vieja + borrar a los 500ms), lo que hace
+  que la ficha "pestanee" varias veces. Este parche, cuando es el MISMO
+  producto, deja la grilla quieta y solo sincroniza: el radio marcado, la
+  etiqueta "Color: X" y el JSON de la variante. Precio, foto, stock y boton se
+  siguen actualizando por sus propias funciones. Si algo no calza (otro
+  producto, otra cantidad de colores, sin radios) vuelve al comportamiento
+  original, asi que no puede romper nada.
+{%- endcomment -%}
+<script>
+  (function () {
+    function patch() {
+      var Cls = customElements.get('product-info');
+      if (!Cls || Cls.prototype.__lupeNoFlicker) return;
+      Cls.prototype.__lupeNoFlicker = true;
+      var orig = Cls.prototype.updateOptionValues;
+      if (typeof orig !== 'function') return;
+      Cls.prototype.updateOptionValues = function (html) {
+        try {
+          var newVS = html && html.querySelector('variant-selects');
+          var curVS = this.variantSelectors;
+          if (!newVS || !curVS) return orig.call(this, html);
+          var newPid = newVS.getAttribute('data-product-id');
+          var curPid = curVS.getAttribute('data-product-id');
+          if (newPid && curPid && newPid !== curPid) return orig.call(this, html);
+          var newInputs = newVS.querySelectorAll('input[type="radio"]');
+          var curInputs = curVS.querySelectorAll('input[type="radio"]');
+          if (!newInputs.length || newInputs.length !== curInputs.length) return orig.call(this, html);
+          for (var i = 0; i < newInputs.length; i++) {
+            if (curInputs[i].checked !== newInputs[i].checked) curInputs[i].checked = newInputs[i].checked;
+          }
+          var newLabels = newVS.querySelectorAll('[data-selected-value]');
+          var curLabels = curVS.querySelectorAll('[data-selected-value]');
+          for (var j = 0; j < newLabels.length; j++) {
+            if (curLabels[j]) curLabels[j].textContent = newLabels[j].textContent;
+          }
+          var newJson = newVS.querySelector('[data-selected-variant]');
+          var curJson = curVS.querySelector('[data-selected-variant]');
+          if (newJson && curJson) curJson.textContent = newJson.textContent;
+        } catch (e) {
+          return orig.call(this, html);
+        }
+      };
+    }
+    if (window.customElements) {
+      customElements.whenDefined('product-info').then(patch).catch(function () {});
+    }
+  })();
+</script>

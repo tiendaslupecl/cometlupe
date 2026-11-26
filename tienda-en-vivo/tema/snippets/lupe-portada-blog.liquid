@@ -1,0 +1,27 @@
+{%- assign lupe_blog = blogs['noticias'] -%}
+{%- if lupe_blog.articles_count > 0 -%}
+<style>
+.lupe-blog{padding:4.8rem 0 .8rem}
+.lupe-blog .lupe-grid{display:grid;gap:2rem}
+.lupe-blog .lupe-art{display:block;background:#fff;border:1px solid var(--line);border-radius:2rem;overflow:hidden;transition:border-color .2s}
+.lupe-blog .lupe-art:hover{border-color:var(--petrol)}
+.lupe-blog .lupe-art .lupe-im{aspect-ratio:16/10;background:var(--sand)}
+.lupe-blog .lupe-art .lupe-im img{width:100%;height:100%;object-fit:cover;display:block}
+.lupe-blog .lupe-art .lupe-tx{padding:1.8rem 2rem 2.2rem}
+.lupe-blog .lupe-art h3{font-size:2rem;margin:0 0 .8rem}
+.lupe-blog .lupe-art p{margin:0;color:var(--ink2);font-size:1.4rem}
+@media(min-width:750px){.lupe-blog .lupe-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:990px){.lupe-blog{padding:6.4rem 0 .8rem}}
+</style>
+<section class="lupe lupe-blog"><div class="lupe-in">
+  <div class="lupe-sh"><div><span class="lupe-eyebrow">Academia de costura</span><h2>Aprende a elegir bien</h2><p>Guías prácticas para escoger hilo, aguja y materiales según tu proyecto.</p></div><a class="lupe-link" href="{{ lupe_blog.url }}">Ver todas</a></div>
+  <div class="lupe-grid">
+    {%- for a in lupe_blog.articles limit: 3 -%}
+      <a class="lupe-art" href="{{ a.url }}">
+        <div class="lupe-im">{%- if a.image -%}{{ a.image | image_url: width: 640 | image_tag: alt: a.title, loading: 'lazy', width: 640, height: 400 }}{%- endif -%}</div>
+        <div class="lupe-tx"><h3>{{ a.title }}</h3><p>{{ a.excerpt_or_content | strip_html | truncatewords: 20 }}</p></div>
+      </a>
+    {%- endfor -%}
+  </div>
+</div></section>
+{%- endif -%}

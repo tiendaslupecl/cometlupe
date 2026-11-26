@@ -1,0 +1,40 @@
+<style>
+.lupe-mayor{padding:4.8rem 0 .8rem}
+.lupe-mayor .lupe-box{background:var(--sand);border-radius:2.4rem;overflow:hidden}
+.lupe-mayor .lupe-im{position:relative;aspect-ratio:16/10;background:var(--paper);overflow:hidden}
+.lupe-mayor .lupe-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.lupe-mayor .lupe-tx{padding:2.6rem 2.2rem 2.8rem}
+.lupe-mayor h2{margin-bottom:1.2rem}
+.lupe-mayor .lupe-lead{margin:0 0 1.6rem;color:var(--olive)}
+.lupe-mayor ul{margin:0 0 2.2rem;padding:0;list-style:none;display:grid;gap:.9rem;font-size:1.45rem;color:var(--ink)}
+.lupe-mayor li{display:flex;gap:1.2rem;align-items:flex-start}
+.lupe-mayor li::before{content:"";flex:none;width:1.8rem;height:1px;background:var(--petrol);margin-top:1.2rem}
+@media(min-width:990px){.lupe-mayor{padding:6.4rem 0 .8rem}.lupe-mayor .lupe-box{display:grid;grid-template-columns:1fr 1fr}.lupe-mayor .lupe-im{aspect-ratio:auto;min-height:100%}.lupe-mayor .lupe-tx{padding:5.2rem 5.6rem}}
+</style>
+{%- assign lupe_f = 'cinta-lona-algodon-2-5cm-x-50m-rollo-industrial-merceria-1224968301.png' -%}
+{%- assign lupe_img = images[lupe_f] -%}
+<section class="lupe lupe-mayor"><div class="lupe-in">
+  <div class="lupe-box">
+    <div class="lupe-im">
+      {%- if lupe_img -%}
+        {{ lupe_img | image_url: width: 1400 | image_tag: alt: 'Rollos de cinta de lona de algodón para talleres — Tiendas Lupe', loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1400' }}
+      {%- else -%}
+        <img src="{{ lupe_f | file_img_url: '1400x' }}" alt="Rollos de cinta de lona de algodón para talleres — Tiendas Lupe" loading="lazy" width="1400" height="1400">
+      {%- endif -%}
+    </div>
+    <div class="lupe-tx">
+      <span class="lupe-eyebrow">Venta por mayor</span>
+      <h2>Precio por mayor para talleres y negocios</h2>
+      <p class="lupe-lead">Abastecemos talleres de confección, tapicerías y costureras profesionales. Cotiza por WhatsApp y te respondemos en horario de tienda.</p>
+      <ul>
+        <li>Precio por mayor desde 6 a 12 unidades, sin mínimo rígido</li>
+        <li>Factura y despacho coordinado a todo Chile</li>
+        <li>Despacho el mismo día si pagas antes de las 14:00</li>
+      </ul>
+      <div class="lupe-ctas">
+        <a class="lupe-btn k" href="https://wa.me/56963855857?text=Hola%2C%20quiero%20cotizar%20por%20mayor" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+        <a class="lupe-btn o" href="/pages/venta-por-mayor">Cómo funciona</a>
+      </div>
+    </div>
+  </div>
+</div></section>

@@ -1,0 +1,93 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "media-gallery": {
+          "type": "_product-media-gallery",
+          "static": true,
+          "settings": {}
+        },
+        "product-details": {
+          "type": "_product-details",
+          "static": true,
+          "settings": {},
+          "blocks": {
+            "title": {
+              "type": "text",
+              "settings": {
+                "text": "<h1>{{ closest.product.title }}</h1>"
+              }
+            },
+            "medida": {
+              "type": "custom-liquid",
+              "settings": {
+                "custom_liquid": "{%- if closest.product.metafields.custom.medida.value != blank -%}<div class=\"lupe-medida\"><span class=\"lupe-medida__ico\" aria-hidden=\"true\">&#128207;</span>{{ closest.product.metafields.custom.medida.value }}</div>{%- endif -%}"
+              }
+            },
+            "price": {
+              "type": "price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "h5",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-heading--family)",
+                "font_size": "1.8rem",
+                "font_weight": "default",
+                "color": "var(--color-foreground)"
+              }
+            },
+            "aviso": {
+              "type": "text",
+              "settings": {
+                "text": "<p><strong>🎨 Elige tus colores abajo:</strong> pon la cantidad de cada color que quieras y agrégalos todos al carrito de una sola vez.</p>"
+              }
+            },
+            "ficha": {
+              "type": "custom-liquid",
+              "settings": {
+                "custom_liquid": "{%- liquid\n  assign reset_from = '*{box-sizing:border-box;margin:0;padding:0}'\n  assign reset_to = '.fp *{box-sizing:border-box;margin:0;padding:0}'\n  assign fp = closest.product.metafields.custom.ficha_tecnica.value | replace: reset_from, reset_to\n-%}\n<div class=\"fp\">{{ fp }}</div>"
+              }
+            }
+          },
+          "block_order": ["title", "medida", "price", "aviso", "ficha"]
+        }
+      },
+      "settings": {}
+    },
+    "colores": {
+      "type": "quick-order-list",
+      "settings": {
+        "show_image": true,
+        "show_sku": false,
+        "color_scheme": "scheme-1",
+        "section_width": "page-width",
+        "font_size_heading": "1.6rem",
+        "font_size_info": "1.4rem",
+        "padding_left": 0,
+        "padding_right": 0,
+        "padding_top": 8,
+        "padding_bottom": 24
+      }
+    },
+    "related": {
+      "type": "product-recommendations",
+      "settings": {
+        "show_more_product_text": "Ver más productos"
+      }
+    }
+  },
+  "order": ["main", "colores", "related"]
+}

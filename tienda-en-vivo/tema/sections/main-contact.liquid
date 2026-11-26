@@ -1,0 +1,150 @@
+<style>
+  .lc { max-width: 960px; margin: 0 auto; padding: 40px 20px 60px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1a1a1a; }
+  .lc-hero { text-align: center; margin-bottom: 40px; }
+  .lc-hero-tag { display: inline-block; background: #ff6b35; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; margin-bottom: 14px; }
+  .lc-hero h1 { font-size: 26px; font-weight: 800; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .lc-hero p { font-size: 15px; color: #666; margin: 0; line-height: 1.55; }
+  .lc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  @media (max-width: 680px) { .lc-grid { grid-template-columns: 1fr; } }
+  .lc-channels { display: flex; flex-direction: column; gap: 12px; }
+  .lc-card { display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid #e8e8e8; border-radius: 12px; padding: 16px 18px; text-decoration: none; color: inherit; transition: border-color 0.15s, box-shadow 0.15s; }
+  .lc-card:hover { border-color: #ff6b35; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+  .lc-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .lc-icon--wa { background: #e8faf0; }
+  .lc-icon--mail { background: #fff1e0; }
+  .lc-icon--pin { background: #fff1e0; }
+  .lc-icon--clock { background: #f4f4f4; }
+  .lc-card-text { flex: 1; }
+  .lc-card-label { font-size: 11px; font-weight: 600; color: #999; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 2px; }
+  .lc-card-value { font-size: 14px; font-weight: 700; color: #1a1a1a; }
+  .lc-card-sub { font-size: 12px; color: #888; margin-top: 1px; }
+  .lc-arrow { color: #ff6b35; font-size: 16px; }
+  .lc-form-box { background: #fff; border: 1px solid #e8e8e8; border-radius: 12px; padding: 24px 22px; }
+  .lc-form-box h2 { font-size: 16px; font-weight: 700; margin: 0 0 20px; }
+  .lc-field { margin-bottom: 14px; }
+  .lc-field label { display: block; font-size: 12px; font-weight: 600; color: #555; margin-bottom: 5px; }
+  .lc-field input, .lc-field textarea, .lc-field select { width: 100%; padding: 9px 12px; border: 1px solid #e0e0e0; border-radius: 8px; font-size: 13px; color: #1a1a1a; background: #fafaf9; box-sizing: border-box; font-family: inherit; outline: none; transition: border-color 0.15s; }
+  .lc-field input:focus, .lc-field textarea:focus, .lc-field select:focus { border-color: #ff6b35; background: #fff; }
+  .lc-field textarea { min-height: 100px; resize: vertical; }
+  .lc-btn { width: 100%; background: #ff6b35; color: #fff; border: none; border-radius: 24px; padding: 12px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; margin-top: 4px; transition: background 0.15s; }
+  .lc-btn:hover { background: #e85c28; }
+  .lc-success { background: #e8faf0; border: 1px solid #b7efd1; border-radius: 8px; padding: 12px 14px; margin-bottom: 16px; color: #1a6b3a; font-size: 13px; font-weight: 600; }
+  .lc-error { background: #fff0f0; border: 1px solid #ffd0d0; border-radius: 8px; padding: 12px 14px; margin-bottom: 16px; color: #b91c1c; font-size: 13px; }
+  .lc-map { margin-top: 28px; border-radius: 12px; overflow: hidden; border: 1px solid #e8e8e8; }
+  .lc-map iframe { display: block; width: 100%; height: 240px; border: none; }
+</style>
+
+<div class="lc">
+
+  <div class="lc-hero">
+    <div class="lc-hero-tag">Cont&aacute;ctanos</div>
+    <h1>Estamos para ayudarte</h1>
+    <p>Consultas de productos, cotizaciones mayoristas o asesor&iacute;a t&eacute;cnica &mdash; respondemos r&aacute;pido.</p>
+  </div>
+
+  <div class="lc-grid">
+
+    <div class="lc-channels">
+
+      <a href="https://wa.me/56963855857?text=Hola,%20necesito%20ayuda" class="lc-card">
+        <div class="lc-icon lc-icon--wa">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#25d366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        </div>
+        <div class="lc-card-text">
+          <div class="lc-card-label">WhatsApp</div>
+          <div class="lc-card-value">+56 9 6385 5857</div>
+          <div class="lc-card-sub">Respuesta r&aacute;pida en horario h&aacute;bil</div>
+        </div>
+        <span class="lc-arrow">&rarr;</span>
+      </a>
+
+      <a href="mailto:contacto@tiendaslupe.cl" class="lc-card">
+        <div class="lc-icon lc-icon--mail">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff6b35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="lc-card-text">
+          <div class="lc-card-label">Correo</div>
+          <div class="lc-card-value">contacto@tiendaslupe.cl</div>
+          <div class="lc-card-sub">Respondemos en 24&ndash;48 h h&aacute;biles</div>
+        </div>
+        <span class="lc-arrow">&rarr;</span>
+      </a>
+
+      <div class="lc-card">
+        <div class="lc-icon lc-icon--pin">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff6b35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="lc-card-text">
+          <div class="lc-card-label">Tienda f&iacute;sica</div>
+          <div class="lc-card-value">Av. Independencia 395, Santiago</div>
+          <div class="lc-card-sub">Retiro inmediato &middot; Sin intermediarios</div>
+        </div>
+      </div>
+
+      <div class="lc-card">
+        <div class="lc-icon lc-icon--clock">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="lc-card-text">
+          <div class="lc-card-label">Horario</div>
+          <div class="lc-card-value">Lunes a Viernes</div>
+          <div class="lc-card-sub">Horario comercial &middot; S&aacute;bado con horario reducido</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="lc-form-box">
+      <h2>Env&iacute;anos un mensaje</h2>
+      {% form 'contact' %}
+        {% if form.posted_successfully? %}
+          <div class="lc-success">&#10003; &iexcl;Mensaje enviado! Te responderemos pronto.</div>
+        {% endif %}
+        {% if form.errors %}
+          <div class="lc-error">{{ form.errors | default_errors }}</div>
+        {% endif %}
+        <div class="lc-field">
+          <label>Nombre</label>
+          <input type="text" name="contact[name]" placeholder="Tu nombre" value="{% if form.name %}{{ form.name }}{% endif %}">
+        </div>
+        <div class="lc-field">
+          <label>Correo <span style="color:#ff6b35">*</span></label>
+          <input type="email" name="contact[email]" required placeholder="tucorreo@ejemplo.cl" value="{% if form.email %}{{ form.email }}{% endif %}">
+        </div>
+        <div class="lc-field">
+          <label>Tel&eacute;fono</label>
+          <input type="tel" name="contact[phone]" placeholder="+56 9 XXXX XXXX">
+        </div>
+        <div class="lc-field">
+          <label>Asunto</label>
+          <select name="contact[subject]">
+            <option value="">Selecciona...</option>
+            <option>Cotizaci&oacute;n mayorista</option>
+            <option>Consulta de producto</option>
+            <option>Asesor&iacute;a t&eacute;cnica</option>
+            <option>Seguimiento de pedido</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="lc-field">
+          <label>Mensaje <span style="color:#ff6b35">*</span></label>
+          <textarea name="contact[body]" required placeholder="&iquest;En qu&eacute; te podemos ayudar?">{% if form.body %}{{ form.body }}{% endif %}</textarea>
+        </div>
+        <button class="lc-btn" type="submit">Enviar mensaje</button>
+      {% endform %}
+    </div>
+
+  </div>
+
+  <div class="lc-map">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3330.8!2d-70.6525!3d-33.4282!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sAv.+Independencia+395%2C+Santiago!5e0!3m2!1ses!2scl!4v1" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Contacto",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,40 @@
+<style>
+.lupe-envio{background:var(--petrol);color:var(--milk);padding:4.8rem 0 3.2rem}
+.lupe-envio h2{color:var(--milk)}
+.lupe-envio .lupe-sh p{color:var(--milk80)}
+.lupe-envio .lupe-link{color:var(--milk)}
+.lupe-envio .lupe-meter-box{border:1px solid var(--milk22);border-radius:1.6rem;padding:1.8rem 2rem 2rem}
+.lupe-envio .lupe-t{display:flex;justify-content:space-between;align-items:baseline;gap:1.2rem;font-size:1.4rem;color:var(--milk80);margin-bottom:1.2rem}
+.lupe-envio .lupe-t b{color:var(--milk);font-weight:400;font-family:var(--fh);font-size:2.2rem}
+.lupe-envio .lupe-bar{position:relative;height:.6rem;border-radius:999px;background:var(--milk22);overflow:hidden}
+.lupe-envio .lupe-fill{position:absolute;inset:0;width:0;background:var(--milk);border-radius:999px;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.lupe-envio .lupe-lbl{display:flex;justify-content:space-between;font-size:1.25rem;color:var(--milk60);margin-top:1rem}
+@media(min-width:990px){.lupe-envio{padding:6.4rem 0 3.6rem}.lupe-envio .lupe-meter-box{padding:2.2rem 2.6rem 2.4rem}.lupe-envio .lupe-t{font-size:1.5rem}.lupe-envio .lupe-t b{font-size:2.4rem}}
+</style>
+<section class="lupe lupe-envio"><div class="lupe-in">
+  <div class="lupe-sh"><div><h2>Con $49.900 el envío va gratis</h2><p>A todo Chile. Con estos productos llegas de una vez, o quedas muy cerca.</p></div><a class="lupe-link" href="/collections/paga-una-vez-el-envio-va-gratis">Ver todos</a></div>
+  <div class="lupe-meter-box" id="lupe-meter" data-umbral="49900" data-total="{{ cart.total_price }}">
+    <div class="lupe-t"><span>En tu carro <b data-cart></b></span><span data-msg>Te faltan <b data-falta></b></span></div>
+    <div class="lupe-bar"><div class="lupe-fill" data-fill></div></div>
+    <div class="lupe-lbl"><span>Envío pagado</span><span>Envío gratis desde $49.900</span></div>
+  </div>
+</div></section>
+<script>
+(function(){
+  var m=document.getElementById('lupe-meter');if(!m)return;
+  var U=parseInt(m.dataset.umbral,10);
+  function clp(n){return '$'+Math.round(n).toLocaleString('es-CL');}
+  function paint(total){
+    var t=Math.max(0,total/100), f=Math.max(0,U-t), pct=Math.min(100,Math.round(t/U*100));
+    m.querySelector('[data-cart]').textContent=clp(t);
+    var msg=m.querySelector('[data-msg]');
+    if(f<=0){msg.innerHTML='<b>Tu envío es gratis</b>';}else{msg.innerHTML='Te faltan <b>'+clp(f)+'</b>';}
+    requestAnimationFrame(function(){m.querySelector('[data-fill]').style.width=pct+'%';});
+  }
+  paint(parseInt(m.dataset.total||'0',10));
+  function refresh(){fetch('/cart.js',{credentials:'same-origin'}).then(function(r){return r.json();}).then(function(c){paint(c.total_price);}).catch(function(){});}
+  document.addEventListener('cart:updated',refresh);
+  var drawer=document.querySelector('cart-drawer');
+  if(drawer&&'MutationObserver' in window){var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(refresh,400);}).observe(drawer,{childList:true,subtree:true});}
+})();
+</script>

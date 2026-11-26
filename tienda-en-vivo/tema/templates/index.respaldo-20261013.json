@@ -1,0 +1,596 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "lupe_hero": {
+      "type": "section",
+      "name": "Portada: hero",
+      "blocks": {
+        "lupe_hero_liquid": {
+          "type": "custom-liquid",
+          "settings": {
+            "custom_liquid": "<style>\n.lupe{--cream:#f4efe6;--sand:#e8ddcc;--cocoa:#241b16;--cocoa2:#2f241e;--orange:#ff6b35;--orange2:#e85c28;--paper:#fbf8f2;--ink2:rgba(36,27,22,.68);--ink3:rgba(36,27,22,.48);--line:rgba(36,27,22,.12);--line2:rgba(36,27,22,.28);--c70:rgba(244,239,230,.72);--c40:rgba(244,239,230,.4);--c16:rgba(244,239,230,.16);--fh:var(--font-heading--family,Cardo,serif);--fb:var(--font-body--family,Jost,sans-serif);font-family:var(--fb);color:var(--cocoa);line-height:1.6;font-size:1.5rem}\n.lupe *,.lupe *::before,.lupe *::after{box-sizing:border-box}\n.lupe{width:100%;display:block}\n.layout-panel-flex>div:has(>.spacing>.lupe),.section-content-wrapper>div:has(>.spacing>.lupe){width:100%;max-width:100%;flex:0 0 auto}\n.lupe a{color:inherit;text-decoration:none}\n.lupe h1,.lupe h2,.lupe h3{font-family:var(--fh);font-weight:400;margin:0;line-height:1.08;letter-spacing:-.012em;text-transform:none}\n.lupe h2{font-size:3rem}\n.lupe .lupe-in{max-width:140rem;margin:0 auto;padding:0 2rem}\n.lupe .lupe-btn{display:inline-flex;align-items:center;justify-content:center;gap:.8rem;font-family:var(--fb);font-weight:500;padding:0 2.4rem;height:4.8rem;border-radius:999px;font-size:1.5rem;line-height:1;border:1.5px solid transparent;cursor:pointer;white-space:nowrap;text-transform:none;letter-spacing:0;transition:background-color .15s,color .15s,border-color .15s}\n.lupe .lupe-btn.p{background:var(--orange);color:#fff}.lupe .lupe-btn.p:hover{background:var(--orange2);color:#fff}\n.lupe .lupe-btn.o{background:transparent;color:var(--cocoa);border-color:var(--line2)}.lupe .lupe-btn.o:hover{border-color:var(--cocoa)}\n.lupe .lupe-btn.oc{background:transparent;color:#f4efe6;border-color:var(--c40)}.lupe .lupe-btn.oc:hover{border-color:#f4efe6;color:#fff}\n.lupe .lupe-btn.k{background:var(--cocoa);color:#fff}.lupe .lupe-btn.k:hover{background:var(--cocoa2);color:#fff}\n.lupe .lupe-link{font-weight:500;color:inherit;border-bottom:1px solid var(--line2);padding-bottom:.2rem;white-space:nowrap}\n.lupe .lupe-sh{display:flex;align-items:baseline;justify-content:space-between;gap:1.6rem;margin-bottom:2.2rem}\n.lupe .lupe-sh p{margin:.8rem 0 0;color:var(--ink2);font-size:1.45rem;max-width:48ch}\n.lupe .lupe-ctas{display:flex;gap:1rem;flex-wrap:wrap}\n.lupe .lupe-lead{color:var(--ink2);font-size:1.55rem;margin:0}\n@media(min-width:990px){.lupe h2{font-size:3.6rem}.lupe .lupe-in{padding:0 4.8rem}}\n@media(min-width:1400px){.lupe h2{font-size:4rem}.lupe .lupe-in{padding:0 5.6rem}.lupe-hero h1{font-size:6rem!important}}\n/* hero */\n.lupe-hero{background:var(--cocoa);color:#f4efe6;padding:4rem 0 4.4rem}\n.lupe-hero .lupe-in{display:grid;gap:2.8rem}\n.lupe-hero h1{font-size:4.4rem;color:#fff;margin:0 0 1.6rem;max-width:14ch}\n.lupe-hero .lupe-lead{color:var(--c70);font-size:1.65rem;margin:0 0 2.4rem;max-width:42ch}\n.lupe-hero .lupe-proof{display:flex;flex-wrap:wrap;gap:1rem 2.2rem;margin:2.2rem 0 0;padding:0;list-style:none;font-size:1.35rem;color:var(--c70)}\n.lupe-hero .lupe-proof b{color:#fff;font-weight:500}\n.lupe-hero .lupe-proof li{display:inline-flex;align-items:center;gap:.8rem}\n.lupe-hero .lupe-proof li::before{content:\"\";width:.5rem;height:.5rem;border-radius:50%;background:var(--orange)}\n.lupe-hero .lupe-drawer{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}\n.lupe-hero .lupe-drawer>*{aspect-ratio:1;border-radius:1.2rem;background:var(--paper) center/cover no-repeat;border:1px solid var(--c16)}\n.lupe-hero .lupe-drawer .lupe-price{background:var(--cream);color:var(--cocoa);display:grid;place-content:center;text-align:center;font-family:var(--fh);line-height:1.05;border:0}\n.lupe-hero .lupe-drawer .lupe-price small{font-family:var(--fb);font-size:1.2rem;color:var(--ink2);display:block;margin-bottom:.6rem}\n.lupe-hero .lupe-drawer .lupe-price span{font-size:2.8rem}\n.lupe-hero .lupe-seal{position:absolute;top:-1.6rem;right:-.6rem;width:7rem;height:7rem;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-content:center;text-align:center;font-family:var(--fh);line-height:1;box-shadow:0 1rem 2.4rem rgba(0,0,0,.25);aspect-ratio:auto;border:0}\n.lupe-hero .lupe-seal small{font-family:var(--fb);font-size:.95rem;letter-spacing:.04em;display:block;margin-bottom:.3rem;opacity:.9}\n.lupe-hero .lupe-seal span{font-size:2.2rem}\n@media(min-width:990px){.lupe-hero{padding:7.2rem 0}.lupe-hero .lupe-in{grid-template-columns:1.05fr .95fr;gap:6.4rem;align-items:center}.lupe-hero h1{font-size:5rem;max-width:13ch}.lupe-hero .lupe-lead{font-size:1.75rem}.lupe-hero .lupe-drawer{gap:1.4rem}.lupe-hero .lupe-drawer>*{border-radius:1.6rem}.lupe-hero .lupe-drawer .lupe-price span{font-size:3.8rem}.lupe-hero .lupe-seal{width:9.6rem;height:9.6rem;top:-2.4rem;right:-1.4rem}.lupe-hero .lupe-seal small{font-size:1.1rem}.lupe-hero .lupe-seal span{font-size:3rem}}\n</style>\n<section class=\"lupe lupe-hero\">\n  <div class=\"lupe-in\">\n    <div>\n      <h1>Todo para coser, con stock real y al mejor precio.</h1>\n      <p class=\"lupe-lead\">Más de 500 insumos de costura, confección y manualidades. Pide online y recíbelo en tu casa, o retíralo gratis en nuestra tienda de Independencia.</p>\n      <div class=\"lupe-ctas\">\n        <a class=\"lupe-btn p\" href=\"/collections/top-65-favoritos\">Ver lo más vendido</a>\n        <a class=\"lupe-btn oc\" href=\"/collections\">Todas las categorías</a>\n      </div>\n      <ul class=\"lupe-proof\">\n        <li><b>4.9 de 5</b>&nbsp;en reseñas de clientes</li>\n        <li>Pago con&nbsp;<b>Webpay y Mercado Pago</b></li>\n        <li>Tienda física&nbsp;<b>en Santiago</b></li>\n      </ul>\n    </div>\n    <div class=\"lupe-drawer\" aria-label=\"Productos destacados\">\n      <a href=\"/collections/hilos-costura-chile\" style=\"background-image:url({{ 'hilo-blanco-2000-yardas-lama-40-2-para-confeccion-profesional-1224968272.png' | file_img_url: '600x' }})\" aria-label=\"Hilos\"></a>\n      <a href=\"/collections/tijeras-profesionales-para-costura\" style=\"background-image:url({{ 'tijeras-industriales-acero-inoxidable-12-para-precision-1229460122.jpg' | file_img_url: '600x' }})\" aria-label=\"Tijeras\"></a>\n      <div class=\"lupe-price\"><small>Hilos desde</small><span>$590</span></div>\n      <a href=\"/collections/sesgo-bies\" style=\"background-image:url({{ 'sesgo-o-cinta-al-bies-celeste-25-cm-20-m-29-colores-1748234.jpg' | file_img_url: '600x' }})\" aria-label=\"Sesgo al bies\"></a>\n      <a href=\"/collections/aguja-maquina-casera\" style=\"background-image:url({{ 'aguja-schmetz-110-18-ideal-para-telas-gruesas-1229471300.jpg' | file_img_url: '600x' }})\" aria-label=\"Agujas\"></a>\n      <a href=\"/collections/fiestas-patrias\" style=\"background-image:url({{ 'boa-de-plumas-blanca-180-cm-decoracion-para-disfraces-y-eventos-3304538.jpg' | file_img_url: '600x' }})\" aria-label=\"Boas y fiestas\"></a>\n      <div class=\"lupe-seal\" aria-label=\"Desde 1957\"><small>desde</small><span>1957</span></div>\n    </div>\n  </div>\n</section>\n",
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        }
+      },
+      "block_order": [
+        "lupe_hero_liquid"
+      ],
+      "settings": {
+        "section_width": "full-width",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 0,
+        "padding-block-end": 0,
+        "padding-inline-start": 0,
+        "padding-inline-end": 0
+      }
+    },
+    "lupe_cats": {
+      "type": "section",
+      "name": "Portada: categorías",
+      "blocks": {
+        "lupe_cats_liquid": {
+          "type": "custom-liquid",
+          "settings": {
+            "custom_liquid": "<style>\n.lupe-cats{padding:4.8rem 0 .8rem}\n.lupe-cats .lupe-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem 1rem}\n.lupe-cats .lupe-cat{text-align:center;display:block}\n.lupe-cats .lupe-cat .lupe-im{aspect-ratio:1;border-radius:50%;background:#fff center/cover no-repeat;margin:0 auto 1rem;width:100%;max-width:9.2rem;box-shadow:0 0 0 1px var(--line),0 0 0 6px var(--cream),0 0 0 7px var(--line);transition:box-shadow .2s}\n.lupe-cats .lupe-cat:hover .lupe-im{box-shadow:0 0 0 1px var(--line),0 0 0 6px var(--cream),0 0 0 7px var(--cocoa)}\n.lupe-cats .lupe-cat b{display:block;font-weight:500;font-size:1.35rem;line-height:1.2}\n.lupe-cats .lupe-cat small{display:none;color:var(--ink3);font-size:1.25rem;margin-top:.3rem}\n@media(min-width:990px){.lupe-cats{padding:6.4rem 0 1.6rem}.lupe-cats .lupe-grid{grid-template-columns:repeat(8,1fr);gap:1.8rem}.lupe-cats .lupe-cat .lupe-im{max-width:12.4rem}.lupe-cats .lupe-cat b{font-size:1.55rem}.lupe-cats .lupe-cat small{display:block}}\n</style>\n<section class=\"lupe lupe-cats\"><div class=\"lupe-in\">\n  <div class=\"lupe-sh\"><div><h2>Compra por categoría</h2><p>Las ocho secciones que más se llevan.</p></div><a class=\"lupe-link\" href=\"/collections\">Ver todas</a></div>\n  <div class=\"lupe-grid\">\n    {%- assign cats = \"hilos-costura-chile|Hilos|desde $590,telas|Telas|por metro y pieza,aguja-maquina-casera|Agujas|Singer y Schmetz,cintas-satin|Cintas|satín · falla · lona,pasamaneria|Pasamanería|encajes y flecos,cordones-macrame-tejido-manualidades-chile|Cordones|macramé y trapillo,tijeras-profesionales-para-costura|Tijeras|Mundial y Pin,elasticos-costura-chile|Elásticos|todos los anchos\" | split: \",\" -%}\n    {%- for c in cats -%}\n      {%- assign parts = c | split: \"|\" -%}\n      {%- assign col = collections[parts[0]] -%}\n      <a class=\"lupe-cat\" href=\"{{ col.url | default: '/collections/all' }}\">\n        <div class=\"lupe-im\" style=\"background-image:url({% if col.image %}{{ col.image | image_url: width: 400 }}{% endif %})\"></div>\n        <b>{{ parts[1] }}</b><small>{{ parts[2] }}</small>\n      </a>\n    {%- endfor -%}\n  </div>\n</div></section>\n",
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        }
+      },
+      "block_order": [
+        "lupe_cats_liquid"
+      ],
+      "settings": {
+        "section_width": "full-width",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 0,
+        "padding-block-end": 0,
+        "padding-inline-start": 0,
+        "padding-inline-end": 0
+      }
+    },
+    "featured_collection_K6caLk": {
+      "type": "featured-collection",
+      "blocks": {
+        "section-header": {
+          "type": "_section-header",
+          "static": true,
+          "settings": {
+            "horizontal_alignment_flex_direction_column_mobile": "center",
+            "gap": 16,
+            "scheme_background": "#ffffff",
+            "scheme_background_gradient": "",
+            "scheme_primary": "#000f9f",
+            "scheme_border": "#e6e6e6",
+            "padding-block-end": 16
+          },
+          "blocks": {
+            "collection_title_fKXcqM": {
+              "type": "_collection_title",
+              "settings": {
+                "text": "<h4>{{ closest.collection.title }}</h4>",
+                "width": "100%",
+                "alignment": "center",
+                "wrap": "pretty",
+                "border": "solid"
+              },
+              "blocks": {}
+            },
+            "view_all_button_Rizbmk": {
+              "type": "_view_all_button",
+              "settings": {
+                "label": "Ver todos",
+                "collection": "{{ closest.collection }}",
+                "style_class": "link",
+                "link_underline": true
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "collection_title_fKXcqM",
+            "view_all_button_Rizbmk"
+          ]
+        },
+        "product-slide-item": {
+          "type": "card-product-flex",
+          "name": "Product card",
+          "static": true,
+          "settings": {
+            "product": "{{ closest.product }}",
+            "scheme_background": "#ffffff",
+            "scheme_background_gradient": "",
+            "scheme_primary": "#000f9f",
+            "scheme_border": "#e6e6e6"
+          },
+          "blocks": {
+            "card_product_media_flex_DbJrwP": {
+              "type": "_card-product-media-flex",
+              "name": "Group: Product media",
+              "settings": {
+                "product": "{{ closest.product }}",
+                "image_ratio": "square"
+              },
+              "blocks": {}
+            },
+            "spacer_bmhNVt": {
+              "type": "spacer",
+              "settings": {
+                "spacer_height": 16
+              },
+              "blocks": {}
+            },
+            "card_product_information_T7qjWW": {
+              "type": "_card-product-information",
+              "name": "Group: Information",
+              "settings": {
+                "wrap": "wrap",
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6"
+              },
+              "blocks": {
+                "card_product_vendor_flex_KdpnCm": {
+                  "type": "_card-product-vendor-flex",
+                  "settings": {
+                    "product": "{{ closest.product }}",
+                    "wrap": "pretty"
+                  },
+                  "blocks": {}
+                },
+                "spacer_my38g8": {
+                  "type": "spacer",
+                  "settings": {
+                    "spacer_height": 2
+                  },
+                  "blocks": {}
+                },
+                "card_product_title_flex_ngrppe": {
+                  "type": "_card-product-title-flex",
+                  "settings": {
+                    "product": "{{ closest.product }}",
+                    "wrap": "pretty"
+                  },
+                  "blocks": {}
+                },
+                "spacer_zYWF7R": {
+                  "type": "spacer",
+                  "settings": {
+                    "spacer_height": 2
+                  },
+                  "blocks": {}
+                },
+                "card_product_price_flex_yQRQMU": {
+                  "type": "_card-product-price-flex",
+                  "settings": {
+                    "product": "{{ closest.product }}",
+                    "type_preset": ""
+                  },
+                  "blocks": {}
+                },
+                "spacer_qJUaq9": {
+                  "type": "spacer",
+                  "settings": {
+                    "spacer_height": 16
+                  },
+                  "blocks": {}
+                },
+                "card_product_variant_flex_NpjnFN": {
+                  "type": "_card-product-variant-flex",
+                  "settings": {
+                    "product": "{{ closest.product }}"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "card_product_vendor_flex_KdpnCm",
+                "spacer_my38g8",
+                "card_product_title_flex_ngrppe",
+                "spacer_zYWF7R",
+                "card_product_price_flex_yQRQMU",
+                "spacer_qJUaq9",
+                "card_product_variant_flex_NpjnFN"
+              ]
+            }
+          },
+          "block_order": [
+            "card_product_media_flex_DbJrwP",
+            "spacer_bmhNVt",
+            "card_product_information_T7qjWW"
+          ]
+        }
+      },
+      "name": "t:names.product_list_grid",
+      "settings": {
+        "collection": "top-65-favoritos",
+        "layout_type": "grid",
+        "products_to_show": 10,
+        "columns_desktop": 5,
+        "columns_gap": 30,
+        "rows_gap": 30,
+        "link": "",
+        "video_url": "",
+        "alt": "",
+        "content_heading": "",
+        "heading_wrap": "pretty",
+        "content_subheading": "",
+        "subheading_wrap": "pretty",
+        "content_text": "",
+        "text_wrap": "pretty",
+        "content_button_label": "",
+        "content_button_link": "",
+        "color_scheme": "",
+        "swipe_on_mobile": true,
+        "show_arrows": false,
+        "show_dots": true
+      }
+    },
+    "lupe_band": {
+      "type": "section",
+      "name": "Portada: beneficios",
+      "blocks": {
+        "lupe_band_liquid": {
+          "type": "custom-liquid",
+          "settings": {
+            "custom_liquid": "<style>\n.lupe-band{background:var(--sand);padding:3rem 0}\n.lupe-band .lupe-in{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem 1.6rem}\n.lupe-band .lupe-it{display:flex;flex-direction:column;gap:.8rem}\n.lupe-band svg{width:2.6rem;height:2.6rem;stroke:var(--cocoa);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}\n.lupe-band b{font-family:var(--fh);font-weight:400;font-size:1.9rem;line-height:1.15;letter-spacing:-.01em}\n.lupe-band span{font-size:1.35rem;color:var(--ink2)}\n@media(min-width:990px){.lupe-band{padding:3.6rem 0}.lupe-band .lupe-in{grid-template-columns:repeat(4,1fr);gap:3.2rem}.lupe-band .lupe-it{padding-left:1.8rem;border-left:1px solid var(--line2)}}\n</style>\n<section class=\"lupe lupe-band\" aria-label=\"Beneficios\"><div class=\"lupe-in\">\n  <div class=\"lupe-it\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 7h11v9H3zM14 10h4l3 3v3h-7\"/><circle cx=\"7\" cy=\"18\" r=\"2\"/><circle cx=\"17\" cy=\"18\" r=\"2\"/></svg><b>Despacho a todo Chile</b><span>Pedidos antes de las 14:00 salen el mismo día con Blue Express.</span></div>\n  <div class=\"lupe-it\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 10 12 4l8 6v10H4z\"/><path d=\"M9 20v-6h6v6\"/></svg><b>Retiro gratis en tienda</b><span>Independencia 395. Lunes a viernes 10 a 18, sábado 10 a 14.</span></div>\n  <div class=\"lupe-it\"><svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 10h18\"/></svg><b>Pago seguro</b><span>Webpay, Mercado Pago o transferencia.</span></div>\n  <div class=\"lupe-it\"><svg viewBox=\"0 0 24 24\"><path d=\"M20 12a8 8 0 0 1-11.6 7.1L4 20l.9-4.4A8 8 0 1 1 20 12z\"/></svg><b>Te ayudamos a elegir</b><span>Escríbenos por WhatsApp en horario de tienda.</span></div>\n</div></section>\n",
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        }
+      },
+      "block_order": [
+        "lupe_band_liquid"
+      ],
+      "settings": {
+        "section_width": "full-width",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 0,
+        "padding-block-end": 0,
+        "padding-inline-start": 0,
+        "padding-inline-end": 0
+      }
+    },
+    "lupe_envio": {
+      "type": "section",
+      "name": "Portada: envío gratis",
+      "blocks": {
+        "lupe_envio_liquid": {
+          "type": "custom-liquid",
+          "settings": {
+            "custom_liquid": "<style>\n.lupe-envio{background:var(--cocoa);color:#f4efe6;padding:4.8rem 0 3.2rem}\n.lupe-envio h2{color:#fff}\n.lupe-envio .lupe-sh p{color:var(--c70)}\n.lupe-envio .lupe-link{color:#f4efe6;border-color:var(--c40)}\n.lupe-envio .lupe-meter-box{border:1px solid var(--c16);border-radius:1.6rem;padding:1.8rem 2rem 2rem}\n.lupe-envio .lupe-t{display:flex;justify-content:space-between;align-items:baseline;gap:1.2rem;font-size:1.4rem;color:var(--c70);margin-bottom:1.2rem}\n.lupe-envio .lupe-t b{color:#fff;font-weight:400;font-family:var(--fh);font-size:2.2rem}\n.lupe-envio .lupe-bar{position:relative;height:.6rem;border-radius:999px;background:var(--c16);overflow:hidden}\n.lupe-envio .lupe-fill{position:absolute;inset:0;width:0;background:var(--orange);border-radius:999px;transition:width .9s cubic-bezier(.2,.7,.2,1)}\n.lupe-envio .lupe-lbl{display:flex;justify-content:space-between;font-size:1.25rem;color:var(--c40);margin-top:1rem}\n@media(min-width:990px){.lupe-envio{padding:6.4rem 0 3.6rem}.lupe-envio .lupe-meter-box{padding:2.2rem 2.6rem 2.4rem}.lupe-envio .lupe-t{font-size:1.5rem}.lupe-envio .lupe-t b{font-size:2.4rem}}\n</style>\n<section class=\"lupe lupe-envio\"><div class=\"lupe-in\">\n  <div class=\"lupe-sh\"><div><h2>Con $35.000 el envío va gratis</h2><p>A todo Chile. Los productos de abajo completan el carro de una sola vez.</p></div><a class=\"lupe-link\" href=\"/collections/paga-una-vez-el-envio-va-gratis\">Ver todos</a></div>\n  <div class=\"lupe-meter-box\" id=\"lupe-meter\" data-umbral=\"35000\" data-total=\"{{ cart.total_price }}\">\n    <div class=\"lupe-t\"><span>En tu carro <b data-cart></b></span><span data-msg>Te faltan <b data-falta></b></span></div>\n    <div class=\"lupe-bar\"><div class=\"lupe-fill\" data-fill></div></div>\n    <div class=\"lupe-lbl\"><span>Envío pagado</span><span>Envío gratis desde $35.000</span></div>\n  </div>\n</div></section>\n<script>\n(function(){\n  var m=document.getElementById('lupe-meter');if(!m)return;\n  var U=parseInt(m.dataset.umbral,10);\n  function clp(n){return '$'+Math.round(n).toLocaleString('es-CL');}\n  function paint(total){\n    var t=Math.max(0,total/100), f=Math.max(0,U-t), pct=Math.min(100,Math.round(t/U*100));\n    m.querySelector('[data-cart]').textContent=clp(t);\n    var msg=m.querySelector('[data-msg]');\n    if(f<=0){msg.innerHTML='<b>Tu envío es gratis</b>';}else{msg.innerHTML='Te faltan <b>'+clp(f)+'</b>';}\n    requestAnimationFrame(function(){m.querySelector('[data-fill]').style.width=pct+'%';});\n  }\n  paint(parseInt(m.dataset.total||'0',10));\n  function refresh(){fetch('/cart.js',{credentials:'same-origin'}).then(function(r){return r.json();}).then(function(c){paint(c.total_price);}).catch(function(){});}\n  document.addEventListener('cart:updated',refresh);\n  var drawer=document.querySelector('cart-drawer');\n  if(drawer&&'MutationObserver' in window){var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(refresh,400);}).observe(drawer,{childList:true,subtree:true});}\n})();\n</script>\n",
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        }
+      },
+      "block_order": [
+        "lupe_envio_liquid"
+      ],
+      "settings": {
+        "section_width": "full-width",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 0,
+        "padding-block-end": 0,
+        "padding-inline-start": 0,
+        "padding-inline-end": 0
+      }
+    },
+    "featured_collection_GVGEaj": {
+      "type": "featured-collection",
+      "blocks": {
+        "section-header": {
+          "type": "_section-header",
+          "static": true,
+          "settings": {
+            "content_direction": "column",
+            "horizontal_alignment_flex_direction_column": "center",
+            "horizontal_alignment_flex_direction_column_mobile": "center",
+            "gap": 16,
+            "scheme_background": "#ffffff",
+            "scheme_background_gradient": "",
+            "scheme_primary": "#000f9f",
+            "scheme_border": "#e6e6e6",
+            "padding-block-end": 16
+          },
+          "blocks": {
+            "collection_title_riPK7m": {
+              "type": "_collection_title",
+              "settings": {
+                "text": "<h4>{{ closest.collection.title }}</h4>",
+                "width": "100%",
+                "alignment": "center",
+                "wrap": "pretty",
+                "border": "solid"
+              },
+              "blocks": {},
+              "disabled": true
+            },
+            "view_all_button_98dnhj": {
+              "type": "_view_all_button",
+              "settings": {
+                "label": "Ver todos",
+                "collection": "{{ closest.collection }}",
+                "style_class": "link",
+                "link_underline": true
+              },
+              "blocks": {},
+              "disabled": true
+            }
+          },
+          "block_order": [
+            "collection_title_riPK7m",
+            "view_all_button_98dnhj"
+          ]
+        },
+        "product-slide-item": {
+          "type": "card-product-flex",
+          "name": "Product card",
+          "static": true,
+          "settings": {
+            "product": "{{ closest.product }}",
+            "scheme_background": "#ffffff",
+            "scheme_background_gradient": "",
+            "scheme_primary": "#000f9f",
+            "scheme_border": "#e6e6e6"
+          },
+          "blocks": {
+            "card_product_media_flex_4GWzcd": {
+              "type": "_card-product-media-flex",
+              "name": "Group: Product media",
+              "settings": {
+                "product": "{{ closest.product }}",
+                "image_ratio": "square"
+              },
+              "blocks": {}
+            },
+            "spacer_aR4agg": {
+              "type": "spacer",
+              "settings": {
+                "spacer_height": 16
+              },
+              "blocks": {}
+            },
+            "card_product_information_f4mHRf": {
+              "type": "_card-product-information",
+              "name": "Group: Information",
+              "settings": {
+                "wrap": "wrap",
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6"
+              },
+              "blocks": {
+                "card_product_vendor_flex_hPKrpY": {
+                  "type": "_card-product-vendor-flex",
+                  "settings": {
+                    "product": "{{ closest.product }}",
+                    "wrap": "pretty"
+                  },
+                  "blocks": {}
+                },
+                "spacer_nHNh3M": {
+                  "type": "spacer",
+                  "settings": {
+                    "spacer_height": 2
+                  },
+                  "blocks": {}
+                },
+                "card_product_title_flex_cGmaCG": {
+                  "type": "_card-product-title-flex",
+                  "settings": {
+                    "product": "{{ closest.product }}",
+                    "wrap": "pretty"
+                  },
+                  "blocks": {}
+                },
+                "spacer_YNAQH3": {
+                  "type": "spacer",
+                  "settings": {
+                    "spacer_height": 2
+                  },
+                  "blocks": {}
+                },
+                "card_product_price_flex_fT4BdW": {
+                  "type": "_card-product-price-flex",
+                  "settings": {
+                    "product": "{{ closest.product }}",
+                    "type_preset": ""
+                  },
+                  "blocks": {}
+                },
+                "spacer_dagNeR": {
+                  "type": "spacer",
+                  "settings": {
+                    "spacer_height": 16
+                  },
+                  "blocks": {}
+                },
+                "card_product_variant_flex_DyHxED": {
+                  "type": "_card-product-variant-flex",
+                  "settings": {
+                    "product": "{{ closest.product }}"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "card_product_vendor_flex_hPKrpY",
+                "spacer_nHNh3M",
+                "card_product_title_flex_cGmaCG",
+                "spacer_YNAQH3",
+                "card_product_price_flex_fT4BdW",
+                "spacer_dagNeR",
+                "card_product_variant_flex_DyHxED"
+              ]
+            }
+          },
+          "block_order": [
+            "card_product_media_flex_4GWzcd",
+            "spacer_aR4agg",
+            "card_product_information_f4mHRf"
+          ]
+        }
+      },
+      "name": "t:names.product_list_grid",
+      "settings": {
+        "collection": "paga-una-vez-el-envio-va-gratis",
+        "layout_type": "grid",
+        "products_to_show": 5,
+        "columns_desktop": 5,
+        "columns_gap": 30,
+        "rows_gap": 30,
+        "link": "",
+        "video_url": "",
+        "alt": "",
+        "content_heading": "",
+        "heading_wrap": "pretty",
+        "content_subheading": "",
+        "subheading_wrap": "pretty",
+        "content_text": "",
+        "text_wrap": "pretty",
+        "content_button_label": "",
+        "content_button_link": "",
+        "color_scheme": "",
+        "swipe_on_mobile": true,
+        "show_arrows": false,
+        "show_dots": true
+      }
+    },
+    "lupe_mayor": {
+      "type": "section",
+      "name": "Portada: venta por mayor",
+      "blocks": {
+        "lupe_mayor_liquid": {
+          "type": "custom-liquid",
+          "settings": {
+            "custom_liquid": "<style>\n.lupe-mayor{padding:4.8rem 0 .8rem}\n.lupe-mayor .lupe-box{background:var(--sand);border-radius:2.4rem;overflow:hidden}\n.lupe-mayor .lupe-im{aspect-ratio:16/10;background:var(--paper) center/cover no-repeat}\n.lupe-mayor .lupe-tx{padding:2.6rem 2.2rem 2.8rem}\n.lupe-mayor h2{margin-bottom:1.2rem}\n.lupe-mayor .lupe-lead{margin:0 0 1.6rem}\n.lupe-mayor ul{margin:0 0 2.2rem;padding:0;list-style:none;display:grid;gap:.9rem;font-size:1.45rem}\n.lupe-mayor li{display:flex;gap:1.2rem;align-items:flex-start}\n.lupe-mayor li::before{content:\"\";flex:none;width:1.8rem;height:1px;background:var(--cocoa);margin-top:1.2rem;opacity:.6}\n@media(min-width:990px){.lupe-mayor{padding:6.4rem 0 .8rem}.lupe-mayor .lupe-box{display:grid;grid-template-columns:1fr 1fr}.lupe-mayor .lupe-im{aspect-ratio:auto;min-height:100%}.lupe-mayor .lupe-tx{padding:5.2rem 5.6rem}}\n</style>\n<section class=\"lupe lupe-mayor\"><div class=\"lupe-in\">\n  <div class=\"lupe-box\">\n    <div class=\"lupe-im\" style=\"background-image:url({{ 'cinta-lona-algodon-2-5cm-x-50m-rollo-industrial-merceria-1224968301.png' | file_img_url: '1200x' }})\" role=\"img\" aria-label=\"Rollos de cinta de lona\"></div>\n    <div class=\"lupe-tx\">\n      <h2>Precio por mayor para talleres y negocios</h2>\n      <p class=\"lupe-lead\">Abastecemos talleres de confección, colegios y empresas desde 1957. Cotiza por WhatsApp y te respondemos en horario de tienda.</p>\n      <ul>\n        <li>Precio escalonado por cantidad en hilos, cintas, elásticos, telas y agujas</li>\n        <li>Factura y despacho coordinado a todo Chile</li>\n        <li>Stock permanente de los básicos de taller</li>\n      </ul>\n      <div class=\"lupe-ctas\">\n        <a class=\"lupe-btn p\" href=\"https://wa.me/56963855857?text=Hola%2C%20quiero%20cotizar%20por%20mayor\" target=\"_blank\" rel=\"noopener\">Cotizar por WhatsApp</a>\n        <a class=\"lupe-btn o\" href=\"/pages/venta-por-mayor\">Cómo funciona</a>\n      </div>\n    </div>\n  </div>\n</div></section>\n",
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        }
+      },
+      "block_order": [
+        "lupe_mayor_liquid"
+      ],
+      "settings": {
+        "section_width": "full-width",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 0,
+        "padding-block-end": 0,
+        "padding-inline-start": 0,
+        "padding-inline-end": 0
+      }
+    },
+    "lupe_store": {
+      "type": "section",
+      "name": "Portada: tienda",
+      "blocks": {
+        "lupe_store_liquid": {
+          "type": "custom-liquid",
+          "settings": {
+            "custom_liquid": "<style>\n.lupe-store{padding:4.8rem 0 4.8rem}\n.lupe-store .lupe-in{display:grid;gap:2rem}\n.lupe-store .lupe-im{aspect-ratio:4/3;border-radius:2.4rem;background:var(--sand) center/cover no-repeat}\n.lupe-store h2{margin-bottom:1.2rem}\n.lupe-store .lupe-lead{margin:0 0 1.6rem}\n.lupe-store .lupe-hrs{display:grid;grid-template-columns:auto 1fr;gap:.8rem 1.8rem;margin:0 0 2rem;font-size:1.45rem;border-top:1px solid var(--line);padding-top:1.4rem}\n.lupe-store .lupe-hrs b{font-weight:500}\n@media(min-width:990px){.lupe-store{padding:6.4rem 0}.lupe-store .lupe-in{grid-template-columns:1fr 1fr;gap:6.4rem;align-items:center}.lupe-store .lupe-im{aspect-ratio:5/4}}\n</style>\n<section class=\"lupe lupe-store\"><div class=\"lupe-in\">\n  <div class=\"lupe-im\" style=\"background-image:url({{ 'ChatGPT_Image_24_abr_2026_02_59_44_p.m..png' | file_img_url: '1200x' }})\" role=\"img\" aria-label=\"Tienda Lupe en Independencia 395\"></div>\n  <div>\n    <h2>La tienda de Independencia, desde 1957</h2>\n    <p class=\"lupe-lead\">Si prefieres ver y tocar antes de comprar, ven a vernos. Y si pides online, retiras sin costo en el mesón.</p>\n    <div class=\"lupe-hrs\"><b>Lunes a viernes</b><span>10:00 a 18:00</span><b>Sábado</b><span>10:00 a 14:00</span><b>Dirección</b><span>Av. Independencia 395, Independencia, Santiago</span></div>\n    <div class=\"lupe-ctas\"><a class=\"lupe-btn k\" href=\"https://www.google.com/maps/search/?api=1&query=Av.+Independencia+395%2C+Santiago\" target=\"_blank\" rel=\"noopener\">Cómo llegar</a><a class=\"lupe-btn o\" href=\"/pages/despacho\">Despacho y retiro</a></div>\n  </div>\n</div></section>\n",
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        }
+      },
+      "block_order": [
+        "lupe_store_liquid"
+      ],
+      "settings": {
+        "section_width": "full-width",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 0,
+        "padding-block-end": 0,
+        "padding-inline-start": 0,
+        "padding-inline-end": 0
+      }
+    },
+    "178460108882e7518b": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_cards_carousel_96G3AB": {
+          "type": "shopify://apps/judge-me-reviews/blocks/cards_carousel/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "show_sample_reviews": false,
+            "reviews_selection": "all",
+            "products": [],
+            "filter_pinned": false,
+            "filter_featured": false,
+            "filter_custom_tags": "",
+            "star_rating": "5",
+            "show_review_media": true,
+            "display_order": "media_first",
+            "no_image_fallback": "review_text_only",
+            "max_reviews": 12,
+            "review_length": "medium",
+            "text_size": "medium",
+            "image_ratio": "1",
+            "reviews_shown": 3,
+            "show_reviewer_name": true,
+            "show_product_name": true,
+            "hide_arrows_mobile": true,
+            "arrows_position": "sides",
+            "max_width": 1100,
+            "corner_styling": "soft",
+            "header_text_color": "#241b16",
+            "text_color": "#241b16",
+            "card_color": "#ffffff",
+            "stars_color": "#241b16",
+            "arrows_color": "#241b16",
+            "transition_speed": 5,
+            "header_text": "Lo que dicen nuestras clientas",
+            "show_average_rating": true,
+            "rating_display": "default"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_cards_carousel_96G3AB"
+      ],
+      "settings": {}
+    },
+    "17846019396b855ac5": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_featured_carousel_4FqgAF": {
+          "type": "shopify://apps/judge-me-reviews/blocks/featured_carousel/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "disabled": true,
+          "settings": {
+            "maxwidth": 1080
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_featured_carousel_4FqgAF"
+      ],
+      "settings": {},
+      "disabled": true
+    }
+  },
+  "order": [
+    "lupe_hero",
+    "lupe_cats",
+    "featured_collection_K6caLk",
+    "lupe_band",
+    "lupe_envio",
+    "featured_collection_GVGEaj",
+    "lupe_mayor",
+    "lupe_store",
+    "178460108882e7518b",
+    "17846019396b855ac5"
+  ]
+}

@@ -1,0 +1,187 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-list-collections",
+      "blocks": {
+        "static-breadcrumb": {
+          "type": "_breadcrumb",
+          "static": true,
+          "settings": {
+            "separator": "slash",
+            "horizontal_alignment": "start",
+            "gap": 12,
+            "font_size": "1.6rem",
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "inherit_color_scheme": true,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "static-header": {
+          "type": "text",
+          "name": "Encabezado",
+          "static": true,
+          "settings": {
+            "text": "<p><strong>Nuestras Categor\u00edas</strong></p>",
+            "width": "fit-content",
+            "alignment": "left",
+            "type_preset": "custom",
+            "font": "var(--font-heading--family)",
+            "font_size": "2.4rem",
+            "color": "var(--color-foreground)",
+            "padding-block-start": 24,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "static-collection-card": {
+          "type": "_collection-card",
+          "static": true,
+          "settings": {
+            "placement": "below_image",
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "flex-end",
+            "collection_card_gap": 30,
+            "inherit_color_scheme": true,
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "collection_title_YRDXk4": {
+              "type": "_collection-title",
+              "name": "Nombre colecci\u00f3n",
+              "settings": {
+                "width": "fit-content",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-heading--family)",
+                "font_size": "2.0rem",
+                "case": "uppercase",
+                "color": "var(--color-foreground)",
+                "padding-block-start": 0,
+                "padding-block-end": 15,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "collection_product_count_3Dj38P": {
+              "type": "_collection-product-count",
+              "name": "Cantidad productos",
+              "settings": {
+                "width": "fit-content",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "1.6rem",
+                "color": "var(--color-foreground)",
+                "padding-block-start": 0,
+                "padding-block-end": 15,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "collection_button_cYWRnU": {
+              "type": "_collection-button",
+              "name": "Bot\u00f3n colecci\u00f3n",
+              "settings": {
+                "label": "Ver productos",
+                "open_in_new_tab": false,
+                "style_class": "button-secondary",
+                "button_border_radius": 100,
+                "font_size": "1.6rem",
+                "custom_width_pixel": 190,
+                "buttons_padding_vertical": 12,
+                "buttons_padding_horizontal": 20
+              },
+              "blocks": {}
+            },
+            "collection-card-image-page": {
+              "type": "_collection-card-image-page",
+              "static": true,
+              "settings": {
+                "image_ratio": "portrait",
+                "toggle_overlay": false,
+                "border": "none",
+                "border_width": 1,
+                "border_radius": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "collection_title_YRDXk4",
+            "collection_product_count_3Dj38P",
+            "collection_button_cYWRnU"
+          ]
+        }
+      },
+      "settings": {
+        "render_type": "custom",
+        "collection_list": [
+          "gid://shopify/Collection/322513305751",
+          "gid://shopify/Collection/321220051095",
+          "gid://shopify/Collection/321219920023",
+          "gid://shopify/Collection/315526086807",
+          "gid://shopify/Collection/322514387095",
+          "gid://shopify/Collection/318150672535",
+          "gid://shopify/Collection/314252263575",
+          "gid://shopify/Collection/321220083863",
+          "gid://shopify/Collection/316875407511",
+          "gid://shopify/Collection/316708814999",
+          "gid://shopify/Collection/318426611863",
+          "gid://shopify/Collection/321257341079",
+          "gid://shopify/Collection/316063285399",
+          "gid://shopify/Collection/318501912727",
+          "gid://shopify/Collection/316737978519",
+          "gid://shopify/Collection/316707438743",
+          "gid://shopify/Collection/323205562519",
+          "gid://shopify/Collection/321220182167",
+          "gid://shopify/Collection/316288008343",
+          "gid://shopify/Collection/315165147287"
+        ],
+        "layout_type": "grid",
+        "collections_to_show": 20,
+        "columns": 3,
+        "mobile_columns": "2",
+        "columns_gap": 30,
+        "rows_gap": 60,
+        "show_more": "Ver m\u00e1s categor\u00edas",
+        "style_class": "button-secondary",
+        "section_width": "page-width",
+        "page_width_custom": 1170,
+        "gap": 50,
+        "color_scheme": "scheme-1",
+        "padding-block-start": 50,
+        "padding-block-end": 50
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

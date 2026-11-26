@@ -1,0 +1,3905 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "slideshow_tyrRgz": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_3UKqHy": {
+          "type": "_slide",
+          "name": "Slide",
+          "settings": {
+            "link": "",
+            "container": "page-width",
+            "image_1": "shopify://shop_images/ChatGPT_Image_23_abr_2026_10_26_30_p.m..png",
+            "image_mb_1": "shopify://shop_images/ChatGPT_Image_24_abr_2026_10_45_09_a.m._eaf712e8-253d-4c31-8303-36a587fa466d.png",
+            "inherit_color_scheme": false,
+            "scheme_background": "#ffffff",
+            "scheme_background_gradient": "",
+            "scheme_primary": "#000f9f",
+            "scheme_border": "#e6e6e6"
+          },
+          "blocks": {
+            "group_cgxUxT": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "link": "",
+                "horizontal_alignment_flex_direction_column": "center",
+                "height": "fill",
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "toggle_overlay": false,
+                "overlay_color": "#ffffff59",
+                "enable_parallax": "false",
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "logo_c8GWYN": {
+                  "type": "logo",
+                  "name": "t:names.logo",
+                  "disabled": true,
+                  "settings": {
+                    "inverse": true,
+                    "unit": "pixel",
+                    "pixel_height": 336
+                  },
+                  "blocks": {}
+                },
+                "group_ai7ML8": {
+                  "type": "group",
+                  "name": "t:names.group",
+                  "settings": {
+                    "link": "",
+                    "horizontal_alignment_flex_direction_column": "center",
+                    "vertical_alignment_flex_direction_column_mobile": "flex-end",
+                    "gap": 25,
+                    "width": "custom",
+                    "custom_width": 60,
+                    "inherit_color_scheme": false,
+                    "scheme_background": "#ffffff",
+                    "scheme_background_gradient": "",
+                    "scheme_foreground_heading": "#ffffff",
+                    "scheme_primary": "#000f9f",
+                    "scheme_border": "#e6e6e6",
+                    "toggle_overlay": false,
+                    "enable_parallax": "false",
+                    "shadow_color": "rgba(0,0,0,0)"
+                  },
+                  "blocks": {
+                    "text_AMqry8": {
+                      "type": "text",
+                      "name": "t:names.heading",
+                      "settings": {
+                        "text": "<h1>Todo para costura y confección</h1>",
+                        "primary_text": "Todo para costura y confeccion",
+                        "highlight_text_content": "costura, confección",
+                        "underline_width": 120,
+                        "underline_height": 9,
+                        "underline_offset": 0,
+                        "highlight_text_color": "#d62828",
+                        "spacing_text_content": "",
+                        "stroke_text_content": "costura",
+                        "rotate": 22,
+                        "width": "100%",
+                        "custom_width": 60,
+                        "type_preset": "h1",
+                        "font": "var(--font-heading--family)",
+                        "font_size": "6.0rem",
+                        "case": "uppercase",
+                        "background_gradient": ""
+                      },
+                      "blocks": {}
+                    },
+                    "text_86QwU7": {
+                      "type": "text",
+                      "name": "t:names.text",
+                      "settings": {
+                        "text": "<p>Desde 1957</p>",
+                        "highlight_text_content": "",
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "background_gradient": ""
+                      },
+                      "blocks": {}
+                    },
+                    "button_Qef7Ch": {
+                      "type": "button",
+                      "name": "t:names.button",
+                      "settings": {
+                        "label": "Ver la tienda",
+                        "link": "shopify://collections/all",
+                        "wrap": "pretty"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_AMqry8",
+                    "text_86QwU7",
+                    "button_Qef7Ch"
+                  ]
+                }
+              },
+              "block_order": [
+                "logo_c8GWYN",
+                "group_ai7ML8"
+              ]
+            }
+          },
+          "block_order": [
+            "group_cgxUxT"
+          ]
+        }
+      },
+      "block_order": [
+        "slide_3UKqHy"
+      ],
+      "name": "Hero",
+      "settings": {
+        "section_width": "full-width",
+        "slide_height": "small",
+        "section_height_custom": 90,
+        "slide_height_mb": "full-screen",
+        "m_link_1": "",
+        "m_link_2": "",
+        "m_link_3": "",
+        "m_link_4": "",
+        "m_link_5": "",
+        "m_link_6": "",
+        "m_link_7": "",
+        "m_link_8": "",
+        "m_link_9": "",
+        "left_categories_title_background": "#fd6506",
+        "left_categories_menu": "",
+        "right_banner_link_1": "",
+        "right_banner_link_2": "",
+        "right_banner_link_3": "",
+        "right_banner_link_4": "",
+        "color_scheme": "scheme-3",
+        "color_scheme_mobile": "scheme-9",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "section_a4zVXh": {
+      "type": "section",
+      "blocks": {
+        "multicolumn_whR3Dq": {
+          "type": "multicolumn",
+          "name": "t:names.multicolumn",
+          "settings": {
+            "columns_grid": 4,
+            "vertical_gap": 24,
+            "column_gap": 16,
+            "gap": 16,
+            "width": "fit-content",
+            "width_mobile": "fit-content",
+            "inherit_color_scheme": false,
+            "scheme_background": "#e8ddcc",
+            "scheme_background_gradient": "",
+            "scheme_foreground_heading": "#241b16",
+            "scheme_foreground": "#241b16",
+            "scheme_primary": "#241b16",
+            "scheme_border": "#d6c9b5",
+            "toggle_overlay": false,
+            "padding-block-start": 48,
+            "padding-block-end": 48
+          },
+          "blocks": {
+            "group_wfLRni": {
+              "type": "group",
+              "settings": {
+                "link": "/pages/despacho",
+                "horizontal_alignment_flex_direction_column": "center",
+                "horizontal_alignment_flex_direction_column_mobile": "center",
+                "gap": 16,
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "icon_kebWjL": {
+                  "type": "icon",
+                  "settings": {
+                    "icon": "truck",
+                    "svg_upload": "",
+                    "link": "",
+                    "icon_color": "#241b16"
+                  },
+                  "blocks": {}
+                },
+                "text_JfeN4K": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h4>Despacho rápido a todo Chile. <strong>Gratis sobre $35.000</strong></h4>",
+                    "highlight_text_content": "",
+                    "spacing_text_content": "",
+                    "stroke_text_content": "",
+                    "width": "100%",
+                    "alignment": "center",
+                    "type_preset": "h5",
+                    "font": "var(--font-heading--family)",
+                    "font_size": "2.0rem",
+                    "background_gradient": ""
+                  },
+                  "blocks": {}
+                },
+                "text_WKEYMB": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Recibe tus productos de costura directo en tu casa o taller.</p>",
+                    "highlight_text_content": "",
+                    "spacing_text_content": "",
+                    "stroke_text_content": "",
+                    "width": "100%",
+                    "alignment": "center",
+                    "font_size": "1.4rem",
+                    "background_gradient": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "icon_kebWjL",
+                "text_JfeN4K",
+                "text_WKEYMB"
+              ]
+            },
+            "group_DkHjmA": {
+              "type": "group",
+              "settings": {
+                "link": "/pages/despacho",
+                "horizontal_alignment_flex_direction_column": "center",
+                "horizontal_alignment_flex_direction_column_mobile": "center",
+                "gap": 16,
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "icon_wy9X8r": {
+                  "type": "icon",
+                  "settings": {
+                    "icon": "map_pin",
+                    "svg_upload": "",
+                    "link": "",
+                    "icon_color": "#241b16"
+                  },
+                  "blocks": {}
+                },
+                "text_hqhLkg": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h4>Retiro <strong>gratis</strong> en tienda</h4>",
+                    "highlight_text_content": "",
+                    "spacing_text_content": "",
+                    "stroke_text_content": "",
+                    "width": "100%",
+                    "alignment": "center",
+                    "type_preset": "h5",
+                    "font": "var(--font-heading--family)",
+                    "font_size": "2.0rem",
+                    "background_gradient": ""
+                  },
+                  "blocks": {}
+                },
+                "text_eNNyhz": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Compra online y retira en nuestra tienda de siempre. Lunes a Viernes de 10:00 a 18:00 hrs.</p>",
+                    "highlight_text_content": "",
+                    "spacing_text_content": "",
+                    "stroke_text_content": "",
+                    "width": "100%",
+                    "alignment": "center",
+                    "font_size": "1.4rem",
+                    "background_gradient": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "icon_wy9X8r",
+                "text_hqhLkg",
+                "text_eNNyhz"
+              ]
+            },
+            "group_iNCjrW": {
+              "type": "group",
+              "settings": {
+                "link": "/pages/venta-por-mayor",
+                "horizontal_alignment_flex_direction_column": "center",
+                "horizontal_alignment_flex_direction_column_mobile": "center",
+                "gap": 16,
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "icon_axgCUb": {
+                  "type": "icon",
+                  "settings": {
+                    "icon": "box",
+                    "svg_upload": "",
+                    "link": "",
+                    "icon_color": "#241b16"
+                  },
+                  "blocks": {}
+                },
+                "text_n3FDYM": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h4>Compra por mayor</h4>",
+                    "highlight_text_content": "",
+                    "spacing_text_content": "",
+                    "stroke_text_content": "",
+                    "width": "100%",
+                    "alignment": "center",
+                    "type_preset": "h5",
+                    "font": "var(--font-heading--family)",
+                    "font_size": "2.0rem",
+                    "background_gradient": ""
+                  },
+                  "blocks": {}
+                },
+                "text_LKJjdn": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Opciones especiales para talleres, emprendedores y negocios.</p>",
+                    "highlight_text_content": "",
+                    "spacing_text_content": "",
+                    "stroke_text_content": "",
+                    "width": "100%",
+                    "alignment": "center",
+                    "font_size": "1.4rem",
+                    "background_gradient": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "icon_axgCUb",
+                "text_n3FDYM",
+                "text_LKJjdn"
+              ]
+            },
+            "group_tzabg6": {
+              "type": "group",
+              "settings": {
+                "link": "https://wa.me/56963855857?text=Hola%2C%20necesito%20ayuda%20para%20elegir%20un%20producto",
+                "open_in_new_tab": true,
+                "horizontal_alignment_flex_direction_column": "center",
+                "horizontal_alignment_flex_direction_column_mobile": "center",
+                "gap": 16,
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "icon_kcHPjH": {
+                  "type": "icon",
+                  "settings": {
+                    "icon": "chat_bubble",
+                    "svg_upload": "",
+                    "link": "",
+                    "icon_color": "#241b16"
+                  },
+                  "blocks": {}
+                },
+                "text_i7LFeK": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h4>Atención por WhatsApp</h4>",
+                    "highlight_text_content": "",
+                    "spacing_text_content": "",
+                    "stroke_text_content": "",
+                    "width": "100%",
+                    "alignment": "center",
+                    "type_preset": "h5",
+                    "font": "var(--font-heading--family)",
+                    "font_size": "2.0rem",
+                    "background_gradient": ""
+                  },
+                  "blocks": {}
+                },
+                "text_taMxNF": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Te ayudamos a encontrar el hilo, aguja o insumo que necesitas.</p>",
+                    "highlight_text_content": "",
+                    "spacing_text_content": "",
+                    "stroke_text_content": "",
+                    "width": "100%",
+                    "alignment": "center",
+                    "font_size": "1.4rem",
+                    "background_gradient": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "icon_kcHPjH",
+                "text_i7LFeK",
+                "text_taMxNF"
+              ]
+            }
+          },
+          "block_order": [
+            "group_wfLRni",
+            "group_DkHjmA",
+            "group_iNCjrW",
+            "group_tzabg6"
+          ]
+        }
+      },
+      "block_order": [
+        "multicolumn_whR3Dq"
+      ],
+      "name": "t:names.custom_section",
+      "settings": {
+        "horizontal_alignment_flex_direction_column": "center",
+        "gap": 8,
+        "color_scheme": "scheme-4",
+        "toggle_overlay": false,
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "marquee_cbrgCX": {
+      "type": "marquee",
+      "blocks": {
+        "text_ieAa8P": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>Explora nuestros productos</h2>",
+            "highlight_text_content": "",
+            "underline_offset": -20,
+            "spacing_text_content": "",
+            "stroke_text_content": "",
+            "type_preset": "custom",
+            "font": "var(--font-subheading--family)",
+            "font_size": "2.2rem",
+            "font_weight": "400",
+            "line_height": "tight",
+            "letter_spacing": "tight",
+            "case": "uppercase",
+            "background_gradient": ""
+          },
+          "blocks": {}
+        },
+        "icon_CAe8n4": {
+          "type": "icon",
+          "name": "t:names.icon",
+          "settings": {
+            "icon": "price_tag",
+            "icon_custom": "svg",
+            "svg_upload": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"12\" viewBox=\"0 0 13 12\" fill=\"none\">\n  <circle cx=\"6.5\" cy=\"6\" r=\"6\" fill=\"white\"/>\n</svg>",
+            "link": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "text_ieAa8P",
+        "icon_CAe8n4"
+      ],
+      "name": "t:names.marquee",
+      "settings": {
+        "movement_direction": "reverse",
+        "gap_between_elements": 60,
+        "color_scheme": "scheme-4",
+        "toggle_overlay": false,
+        "padding-block-start": 20,
+        "padding-block-end": 20
+      }
+    },
+    "media_gallery_d6yh4R": {
+      "type": "media-gallery",
+      "blocks": {
+        "static-header": {
+          "type": "_product-list-content",
+          "disabled": true,
+          "static": true,
+          "settings": {
+            "content_direction": "row",
+            "horizontal_alignment": "center",
+            "horizontal_alignment_flex_direction_column": "center",
+            "scheme_background": "#ffffff",
+            "scheme_background_gradient": "",
+            "scheme_primary": "#000f9f",
+            "scheme_border": "#e6e6e6",
+            "toggle_overlay": false,
+            "enable_parallax": "false",
+            "shadow_color": "rgba(0,0,0,0)"
+          },
+          "blocks": {}
+        },
+        "static-media-gallery": {
+          "type": "_media-gallery",
+          "static": true,
+          "settings": {
+            "icon_more_background": "rgba(0,0,0,0)",
+            "icon_more_border": "rgba(0,0,0,0)",
+            "columns_grid": 6,
+            "columns_carousel": 6,
+            "mobile_columns_carousel": 1.5,
+            "gap": 20,
+            "inherit_color_scheme": false,
+            "scheme_background": "#ffffff",
+            "scheme_background_gradient": "",
+            "scheme_foreground_heading": "#ffffff",
+            "scheme_foreground": "#ffffff",
+            "scheme_primary": "#ffffff",
+            "scheme_primary_hover": "#dedede",
+            "scheme_border": "#e6e6e6",
+            "toggle_overlay": false
+          },
+          "blocks": {
+            "instagram_item_YHQmwW": {
+              "type": "_instagram-item",
+              "name": "Instagram item",
+              "settings": {
+                "background_image": "shopify://shop_images/hilo-de-pesca-resistente-1mm-para-proyectos-duraderos-1229471260.jpg",
+                "link": "",
+                "instagram_radius": 50,
+                "icon": "none",
+                "icon_custom": "svg",
+                "svg_upload": "",
+                "icon_text": "",
+                "icon_link": "",
+                "hover_plus_icon": false,
+                "overlay_color": "#0000004d",
+                "center_button": true,
+                "center_button_text": "HILOS",
+                "center_button_link": "#",
+                "style_class": "link",
+                "button_type_size_link": "2.2rem",
+                "button_font_weight_link": "600",
+                "case": "uppercase",
+                "link_underline": true,
+                "animation_type": "reveal_on_scroll"
+              },
+              "blocks": {
+                "content_hover_qqR9kp": {
+                  "type": "_content-hover",
+                  "name": "Content hover",
+                  "disabled": true,
+                  "settings": {
+                    "content_type": "custom"
+                  },
+                  "blocks": {
+                    "text_h7mDPM": {
+                      "type": "text",
+                      "name": "t:names.text",
+                      "settings": {
+                        "text": "<p>Materiales de costura de calidad</p>",
+                        "highlight_text_content": "",
+                        "underline_offset": -20,
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "type_preset": "custom",
+                        "font_size": "2.0rem",
+                        "background_gradient": ""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_h7mDPM"
+                  ]
+                }
+              },
+              "block_order": [
+                "content_hover_qqR9kp"
+              ]
+            },
+            "instagram_item_tydkLk": {
+              "type": "_instagram-item",
+              "name": "Instagram item",
+              "settings": {
+                "background_image": "shopify://shop_images/aguja-schmetz-para-telas-gruesas-universal-1229471272.jpg",
+                "link": "",
+                "instagram_radius": 50,
+                "icon": "none",
+                "icon_custom": "svg",
+                "svg_upload": "",
+                "icon_text": "",
+                "icon_link": "",
+                "hover_plus_icon": false,
+                "overlay_color": "#0000004d",
+                "center_button": true,
+                "center_button_text": "AGUJAS",
+                "center_button_link": "#",
+                "style_class": "link",
+                "button_type_size_link": "2.2rem",
+                "button_font_weight_link": "600",
+                "case": "uppercase",
+                "link_underline": true,
+                "animation_type": "reveal_on_scroll"
+              },
+              "blocks": {
+                "content_hover_rQ36wx": {
+                  "type": "_content-hover",
+                  "name": "Content hover",
+                  "disabled": true,
+                  "settings": {
+                    "content_type": "custom"
+                  },
+                  "blocks": {
+                    "text_kwWwPn": {
+                      "type": "text",
+                      "name": "t:names.text",
+                      "settings": {
+                        "text": "<p>Todo para tu máquina de coser</p>",
+                        "highlight_text_content": "",
+                        "underline_offset": -20,
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "type_preset": "custom",
+                        "font_size": "2.0rem",
+                        "background_gradient": ""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_kwWwPn"
+                  ]
+                }
+              },
+              "block_order": [
+                "content_hover_rQ36wx"
+              ]
+            },
+            "instagram_item_nRqNcG": {
+              "type": "_instagram-item",
+              "name": "Instagram item",
+              "settings": {
+                "background_image": "shopify://shop_images/cierres-nylon-n-5-pack-100-unidades-colores-surtidos-1224968377.png",
+                "link": "",
+                "instagram_radius": 50,
+                "icon": "none",
+                "icon_custom": "svg",
+                "svg_upload": "",
+                "icon_text": "",
+                "icon_link": "",
+                "hover_plus_icon": false,
+                "overlay_color": "#0000004d",
+                "center_button": true,
+                "center_button_text": "INSUMOS",
+                "center_button_link": "#",
+                "style_class": "link",
+                "button_type_size_link": "2.2rem",
+                "button_font_weight_link": "600",
+                "case": "uppercase",
+                "link_underline": true,
+                "animation_type": "reveal_on_scroll"
+              },
+              "blocks": {
+                "content_hover_a3VqfF": {
+                  "type": "_content-hover",
+                  "name": "Content hover",
+                  "disabled": true,
+                  "settings": {
+                    "content_type": "custom"
+                  },
+                  "blocks": {
+                    "text_KnLaik": {
+                      "type": "text",
+                      "name": "t:names.text",
+                      "settings": {
+                        "text": "<p>Hilos, agujas y accesorios</p>",
+                        "highlight_text_content": "",
+                        "underline_offset": -20,
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "type_preset": "custom",
+                        "font_size": "2.0rem",
+                        "background_gradient": ""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_KnLaik"
+                  ]
+                }
+              },
+              "block_order": [
+                "content_hover_a3VqfF"
+              ]
+            },
+            "instagram_item_XQ9Fhm": {
+              "type": "_instagram-item",
+              "name": "Instagram item",
+              "settings": {
+                "background_image": "shopify://shop_images/cinta-espiga-algodon-costura-2-cm-x-50-mts-para-proyectos-1224968359.png",
+                "link": "",
+                "instagram_radius": 50,
+                "icon": "none",
+                "icon_custom": "svg",
+                "svg_upload": "",
+                "icon_text": "",
+                "icon_link": "",
+                "hover_plus_icon": false,
+                "overlay_color": "#0000004d",
+                "center_button": true,
+                "center_button_text": "CINTAS & CORDONES",
+                "center_button_link": "#",
+                "style_class": "link",
+                "button_type_size_link": "2.2rem",
+                "button_font_weight_link": "600",
+                "case": "uppercase",
+                "link_underline": true,
+                "animation_type": "reveal_on_scroll"
+              },
+              "blocks": {
+                "content_hover_fcEgFM": {
+                  "type": "_content-hover",
+                  "name": "Content hover",
+                  "disabled": true,
+                  "settings": {
+                    "content_type": "custom"
+                  },
+                  "blocks": {
+                    "text_UdgRgp": {
+                      "type": "text",
+                      "name": "t:names.text",
+                      "settings": {
+                        "text": "<p>Insumos para confección profesional</p>",
+                        "highlight_text_content": "",
+                        "underline_offset": -20,
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "type_preset": "custom",
+                        "font_size": "2.0rem",
+                        "background_gradient": ""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_UdgRgp"
+                  ]
+                }
+              },
+              "block_order": [
+                "content_hover_fcEgFM"
+              ]
+            },
+            "instagram_item_GtEk7C": {
+              "type": "_instagram-item",
+              "name": "Instagram item",
+              "settings": {
+                "background_image": "shopify://shop_images/motor-servo-maquina-industrial-eficiente-reach-550w-1224968356.png",
+                "link": "",
+                "instagram_radius": 50,
+                "icon": "none",
+                "icon_custom": "svg",
+                "svg_upload": "",
+                "icon_text": "",
+                "icon_link": "",
+                "hover_plus_icon": false,
+                "overlay_color": "#0000004d",
+                "center_button": true,
+                "center_button_text": "HERRAMIENTAS & MÁQUINAS",
+                "center_button_link": "#",
+                "style_class": "link",
+                "button_type_size_link": "2.2rem",
+                "button_font_weight_link": "600",
+                "case": "uppercase",
+                "link_underline": true,
+                "animation_type": "reveal_on_scroll"
+              },
+              "blocks": {
+                "content_hover_mwXQC6": {
+                  "type": "_content-hover",
+                  "name": "Content hover",
+                  "disabled": true,
+                  "settings": {
+                    "content_type": "custom"
+                  },
+                  "blocks": {
+                    "text_yrkrcx": {
+                      "type": "text",
+                      "name": "t:names.text",
+                      "settings": {
+                        "text": "<p>Mercería completa desde 1957</p>",
+                        "highlight_text_content": "",
+                        "underline_offset": -20,
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "type_preset": "custom",
+                        "font_size": "2.0rem",
+                        "background_gradient": ""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_yrkrcx"
+                  ]
+                }
+              },
+              "block_order": [
+                "content_hover_mwXQC6"
+              ]
+            },
+            "instagram_item_nCwfjd": {
+              "type": "_instagram-item",
+              "name": "Instagram item",
+              "settings": {
+                "background_image": "shopify://shop_images/cordon-trenzado-con-alma-8mm-hilo-premium-para-macrame-y-manualidades-1224968295.png",
+                "link": "",
+                "instagram_radius": 50,
+                "icon": "none",
+                "icon_custom": "svg",
+                "svg_upload": "",
+                "icon_text": "",
+                "icon_link": "",
+                "hover_plus_icon": false,
+                "overlay_color": "#0000004d",
+                "center_button": true,
+                "center_button_text": "MANUALIDADES",
+                "center_button_link": "#",
+                "style_class": "link",
+                "button_type_size_link": "2.2rem",
+                "button_font_weight_link": "600",
+                "case": "uppercase",
+                "link_underline": true,
+                "animation_type": "reveal_on_scroll"
+              },
+              "blocks": {
+                "content_hover_TpfF66": {
+                  "type": "_content-hover",
+                  "name": "Content hover",
+                  "disabled": true,
+                  "settings": {
+                    "content_type": "custom"
+                  },
+                  "blocks": {
+                    "text_ba3bL8": {
+                      "type": "text",
+                      "name": "t:names.text",
+                      "settings": {
+                        "text": "<p>Para coser, tejer y crear</p>",
+                        "highlight_text_content": "",
+                        "underline_offset": -20,
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "type_preset": "custom",
+                        "font_size": "2.0rem",
+                        "background_gradient": ""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_ba3bL8"
+                  ]
+                }
+              },
+              "block_order": [
+                "content_hover_TpfF66"
+              ]
+            }
+          },
+          "block_order": [
+            "instagram_item_YHQmwW",
+            "instagram_item_tydkLk",
+            "instagram_item_nRqNcG",
+            "instagram_item_XQ9Fhm",
+            "instagram_item_GtEk7C",
+            "instagram_item_nCwfjd"
+          ]
+        }
+      },
+      "disabled": true,
+      "name": "Media gallery",
+      "settings": {
+        "horizontal_alignment": "center",
+        "horizontal_alignment_flex_direction_column": "center",
+        "gap": 20,
+        "color_scheme": "scheme-6",
+        "toggle_overlay": false,
+        "padding-block-start": 50,
+        "padding-block-end": 50
+      }
+    },
+    "collection_list_QeEfA8": {
+      "type": "collection-list",
+      "blocks": {
+        "static-header": {
+          "type": "_product-list-content",
+          "name": "t:names.header",
+          "disabled": true,
+          "static": true,
+          "settings": {
+            "horizontal_alignment": "space-between",
+            "align_baseline": true,
+            "horizontal_alignment_flex_direction_column": "center",
+            "height": "fill",
+            "inherit_color_scheme": false,
+            "scheme_background": "#ffffff",
+            "scheme_background_gradient": "",
+            "scheme_primary": "#000f9f",
+            "scheme_border": "#e6e6e6",
+            "toggle_overlay": false,
+            "shadow_color": "rgba(0,0,0,0)"
+          },
+          "blocks": {
+            "text_7RPReB": {
+              "type": "text",
+              "name": "t:names.heading",
+              "settings": {
+                "text": "<h2>Categorías Más Vistas</h2>",
+                "highlight_text_content": "",
+                "spacing_text_content": "",
+                "stroke_text_content": "",
+                "type_preset": "h3",
+                "background_gradient": "",
+                "padding-block-end": 40
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_7RPReB"
+          ]
+        },
+        "static-collection-list": {
+          "type": "collection-list",
+          "name": "Collection items",
+          "static": true,
+          "settings": {
+            "layout_type": "carousel",
+            "columns_carousel": 6,
+            "gap": 20,
+            "navigation": "pagination",
+            "section_height_custom": 30,
+            "scheme_background": "#ffffff",
+            "scheme_background_gradient": "",
+            "scheme_primary": "#000f9f",
+            "scheme_border": "#e6e6e6",
+            "toggle_overlay": false,
+            "padding-inline-start": 20,
+            "padding-inline-end": 20
+          },
+          "blocks": {
+            "group_9MdhcX": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "group_radius": 50,
+                "link": "shopify://collections/repuestos-maquinas-coser-chile",
+                "horizontal_alignment_flex_direction_column": "center",
+                "height": "fill",
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "background_media": "image",
+                "background_image": "shopify://shop_images/guia-magnetica-para-costura-verde-tiendas-lupe-1243010683.jpg",
+                "content_overlay": true,
+                "image_ratio": "square",
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "group_QxzWw4": {
+                  "type": "group",
+                  "name": "t:names.group",
+                  "settings": {
+                    "group_radius": 45,
+                    "link": "",
+                    "horizontal_alignment_flex_direction_column": "center",
+                    "vertical_alignment_flex_direction_column": "flex-end",
+                    "scheme_background": "#ffffff",
+                    "scheme_background_gradient": "",
+                    "scheme_primary": "#000f9f",
+                    "scheme_border": "#e6e6e6",
+                    "toggle_overlay": false,
+                    "shadow_color": "rgba(0,0,0,0)"
+                  },
+                  "blocks": {
+                    "button_XAiM9H": {
+                      "type": "button",
+                      "name": "t:names.button",
+                      "settings": {
+                        "label": "Repuestos de máquina",
+                        "link": "shopify://collections/repuestos-maquinas-coser-chile",
+                        "wrap": "pretty"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "button_XAiM9H"
+                  ]
+                }
+              },
+              "block_order": [
+                "group_QxzWw4"
+              ]
+            },
+            "group_G8jNVd": {
+              "type": "group",
+              "name": "t:names.group",
+              "disabled": true,
+              "settings": {
+                "group_radius": 50,
+                "link": "shopify://collections/planchas",
+                "horizontal_alignment_flex_direction_column": "center",
+                "width": "fit-content",
+                "height": "fill",
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "background_media": "image",
+                "background_image": "shopify://shop_images/sistema-de-planchado-industrial-silver-star-94-al-1224968269.webp",
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "group_LxneEi": {
+                  "type": "group",
+                  "name": "t:names.group",
+                  "disabled": true,
+                  "settings": {
+                    "group_radius": 50,
+                    "link": "shopify://collections/planchas",
+                    "horizontal_alignment_flex_direction_column": "center",
+                    "vertical_alignment_flex_direction_column": "flex-end",
+                    "scheme_background": "#ffffff",
+                    "scheme_background_gradient": "",
+                    "scheme_primary": "#000f9f",
+                    "scheme_border": "#e6e6e6",
+                    "background_image": "shopify://shop_images/sistema-de-planchado-industrial-reach-94-al-1224968267.png",
+                    "content_overlay": true,
+                    "toggle_overlay": false,
+                    "shadow_color": "rgba(0,0,0,0)"
+                  },
+                  "blocks": {
+                    "button_9TwPtU": {
+                      "type": "button",
+                      "name": "t:names.button",
+                      "settings": {
+                        "label": "Planchas",
+                        "link": "",
+                        "wrap": "pretty"
+                      },
+                      "blocks": {}
+                    },
+                    "vp2": {
+                      "type": "text",
+                      "name": "Propuesta",
+                      "settings": {
+                        "text": "<p>Vapor y planchado pro</p>",
+                        "highlight_text_content": "",
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "inherit_text_alignment": false,
+                        "alignment": "center",
+                        "type_preset": "custom",
+                        "font_size": "1.2rem",
+                        "background_gradient": "",
+                        "padding-block-start": 2
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "button_9TwPtU",
+                    "vp2"
+                  ]
+                }
+              },
+              "block_order": [
+                "group_LxneEi"
+              ]
+            },
+            "group_L6xArD": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "group_radius": 50,
+                "link": "shopify://collections/cierres-broches-velcros-costura-chile",
+                "horizontal_alignment_flex_direction_column": "center",
+                "height": "fill",
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "background_media": "image",
+                "background_image": "shopify://shop_images/velcro-negro-5cm-alta-adherencia-para-proyectos-duraderos-1224968279.png",
+                "content_overlay": true,
+                "image_ratio": "square",
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "group_GtAHMW": {
+                  "type": "group",
+                  "name": "t:names.group",
+                  "settings": {
+                    "link": "",
+                    "horizontal_alignment_flex_direction_column": "center",
+                    "vertical_alignment_flex_direction_column": "flex-end",
+                    "scheme_background": "#ffffff",
+                    "scheme_background_gradient": "",
+                    "scheme_primary": "#000f9f",
+                    "scheme_border": "#e6e6e6",
+                    "toggle_overlay": false,
+                    "shadow_color": "rgba(0,0,0,0)"
+                  },
+                  "blocks": {
+                    "button_7MnDeB": {
+                      "type": "button",
+                      "name": "t:names.button",
+                      "settings": {
+                        "label": "Cierres y velcros",
+                        "link": "shopify://collections/cierres-broches-velcros-costura-chile",
+                        "wrap": "pretty"
+                      },
+                      "blocks": {}
+                    },
+                    "vp3": {
+                      "type": "text",
+                      "name": "Propuesta",
+                      "disabled": true,
+                      "settings": {
+                        "text": "<p>Cierres, broches y velcro</p>",
+                        "highlight_text_content": "",
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "inherit_text_alignment": false,
+                        "alignment": "center",
+                        "type_preset": "custom",
+                        "font_size": "1.2rem",
+                        "background_gradient": "",
+                        "padding-block-start": 2
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "button_7MnDeB",
+                    "vp3"
+                  ]
+                }
+              },
+              "block_order": [
+                "group_GtAHMW"
+              ]
+            },
+            "group_kKEtBQ": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "group_radius": 50,
+                "link": "shopify://collections/hilos-costura-chile",
+                "horizontal_alignment_flex_direction_column": "center",
+                "height": "fill",
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "background_media": "image",
+                "background_image": "shopify://shop_images/hilo-de-costura-lama-402-2000-yardas-elige-tu-color-36-tonos-3532170.png",
+                "content_overlay": true,
+                "image_ratio": "square",
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "group_hEVmfc": {
+                  "type": "group",
+                  "name": "t:names.group",
+                  "settings": {
+                    "link": "",
+                    "horizontal_alignment_flex_direction_column": "center",
+                    "vertical_alignment_flex_direction_column": "flex-end",
+                    "scheme_background": "#ffffff",
+                    "scheme_background_gradient": "",
+                    "scheme_primary": "#000f9f",
+                    "scheme_border": "#e6e6e6",
+                    "toggle_overlay": false,
+                    "shadow_color": "rgba(0,0,0,0)"
+                  },
+                  "blocks": {
+                    "button_yMeKBf": {
+                      "type": "button",
+                      "name": "t:names.button",
+                      "settings": {
+                        "label": "Hilos",
+                        "link": "shopify://collections/hilos-costura-chile",
+                        "wrap": "pretty"
+                      },
+                      "blocks": {}
+                    },
+                    "vp4": {
+                      "type": "text",
+                      "name": "Propuesta",
+                      "disabled": true,
+                      "settings": {
+                        "text": "<p>Todos los colores y calibres</p>",
+                        "highlight_text_content": "",
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "inherit_text_alignment": false,
+                        "alignment": "center",
+                        "type_preset": "custom",
+                        "font_size": "1.2rem",
+                        "background_gradient": "",
+                        "padding-block-start": 2
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "button_yMeKBf",
+                    "vp4"
+                  ]
+                }
+              },
+              "block_order": [
+                "group_hEVmfc"
+              ]
+            },
+            "group_mDUaaK": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "group_radius": 50,
+                "link": "shopify://collections/aguja-maquina-casera",
+                "horizontal_alignment_flex_direction_column": "center",
+                "height": "fill",
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "background_media": "image",
+                "background_image": "shopify://shop_images/aguja-schmetz-110-18-ideal-para-telas-gruesas-1229471300.jpg",
+                "content_overlay": true,
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "group_eP498Y": {
+                  "type": "group",
+                  "name": "t:names.group",
+                  "settings": {
+                    "link": "",
+                    "horizontal_alignment_flex_direction_column": "center",
+                    "vertical_alignment_flex_direction_column": "flex-end",
+                    "scheme_background": "#ffffff",
+                    "scheme_background_gradient": "",
+                    "scheme_primary": "#000f9f",
+                    "scheme_border": "#e6e6e6",
+                    "toggle_overlay": false,
+                    "shadow_color": "rgba(0,0,0,0)"
+                  },
+                  "blocks": {
+                    "button_638Ttk": {
+                      "type": "button",
+                      "name": "t:names.button",
+                      "settings": {
+                        "label": "Agujas casera",
+                        "link": "shopify://collections/aguja-maquina-casera",
+                        "wrap": "pretty"
+                      },
+                      "blocks": {}
+                    },
+                    "vp5": {
+                      "type": "text",
+                      "name": "Propuesta",
+                      "disabled": true,
+                      "settings": {
+                        "text": "<p>Para tu máquina doméstica</p>",
+                        "highlight_text_content": "",
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "inherit_text_alignment": false,
+                        "alignment": "center",
+                        "type_preset": "custom",
+                        "font_size": "1.2rem",
+                        "background_gradient": "",
+                        "padding-block-start": 2
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "button_638Ttk",
+                    "vp5"
+                  ]
+                }
+              },
+              "block_order": [
+                "group_eP498Y"
+              ]
+            },
+            "group_AmL3V6": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "group_radius": 50,
+                "link": "shopify://collections/tijeras-profesionales-para-costura",
+                "horizontal_alignment_flex_direction_column": "center",
+                "height": "fill",
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "background_media": "image",
+                "background_image": "shopify://shop_images/tijeras-industriales-acero-inoxidable-12-para-precision-1229460122.jpg",
+                "content_overlay": true,
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "group_Bqczc8": {
+                  "type": "group",
+                  "name": "t:names.group",
+                  "settings": {
+                    "link": "",
+                    "horizontal_alignment_flex_direction_column": "center",
+                    "vertical_alignment_flex_direction_column": "flex-end",
+                    "scheme_background": "#ffffff",
+                    "scheme_background_gradient": "",
+                    "scheme_primary": "#000f9f",
+                    "scheme_border": "#e6e6e6",
+                    "toggle_overlay": false,
+                    "shadow_color": "rgba(0,0,0,0)"
+                  },
+                  "blocks": {
+                    "button_pNCVwe": {
+                      "type": "button",
+                      "name": "t:names.button",
+                      "settings": {
+                        "label": "Tijeras",
+                        "link": "shopify://collections/tijeras-profesionales-para-costura",
+                        "wrap": "pretty"
+                      },
+                      "blocks": {}
+                    },
+                    "vp6": {
+                      "type": "text",
+                      "name": "Propuesta",
+                      "disabled": true,
+                      "settings": {
+                        "text": "<p>Corte profesional</p>",
+                        "highlight_text_content": "",
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "inherit_text_alignment": false,
+                        "alignment": "center",
+                        "type_preset": "custom",
+                        "font_size": "1.2rem",
+                        "background_gradient": "",
+                        "padding-block-start": 2
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "button_pNCVwe",
+                    "vp6"
+                  ]
+                }
+              },
+              "block_order": [
+                "group_Bqczc8"
+              ]
+            },
+            "group_CcQmFq": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "group_radius": 50,
+                "link": "shopify://collections/elasticos-costura-chile",
+                "horizontal_alignment_flex_direction_column": "center",
+                "height": "fill",
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "background_media": "image",
+                "background_image": "shopify://shop_images/elastico-blanco-12mm-para-costura-profesional-1224968289.png",
+                "content_overlay": true,
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "group_8eDYdz": {
+                  "type": "group",
+                  "name": "t:names.group",
+                  "settings": {
+                    "link": "",
+                    "horizontal_alignment_flex_direction_column": "center",
+                    "vertical_alignment_flex_direction_column": "flex-end",
+                    "scheme_background": "#ffffff",
+                    "scheme_background_gradient": "",
+                    "scheme_primary": "#000f9f",
+                    "scheme_border": "#e6e6e6",
+                    "toggle_overlay": false,
+                    "shadow_color": "rgba(0,0,0,0)"
+                  },
+                  "blocks": {
+                    "button_Ag9V9N": {
+                      "type": "button",
+                      "name": "t:names.button",
+                      "settings": {
+                        "label": "Elásticos",
+                        "link": "shopify://collections/elasticos-costura-chile",
+                        "wrap": "pretty"
+                      },
+                      "blocks": {}
+                    },
+                    "vp7": {
+                      "type": "text",
+                      "name": "Propuesta",
+                      "disabled": true,
+                      "settings": {
+                        "text": "<p>Todos los anchos</p>",
+                        "highlight_text_content": "",
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "inherit_text_alignment": false,
+                        "alignment": "center",
+                        "type_preset": "custom",
+                        "font_size": "1.2rem",
+                        "background_gradient": "",
+                        "padding-block-start": 2
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "button_Ag9V9N",
+                    "vp7"
+                  ]
+                }
+              },
+              "block_order": [
+                "group_8eDYdz"
+              ]
+            },
+            "group_Ge7TQF": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "group_radius": 50,
+                "link": "shopify://collections/cintas-lona-espiga-costura-chile",
+                "horizontal_alignment_flex_direction_column": "center",
+                "height": "fill",
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "background_media": "image",
+                "background_image": "shopify://shop_images/cinta-lona-algodon-2-5cm-x-50m-rollo-industrial-merceria-1224968301.png",
+                "content_overlay": true,
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "group_3f8KYg": {
+                  "type": "group",
+                  "name": "t:names.group",
+                  "settings": {
+                    "link": "",
+                    "horizontal_alignment_flex_direction_column": "center",
+                    "vertical_alignment_flex_direction_column": "flex-end",
+                    "scheme_background": "#ffffff",
+                    "scheme_background_gradient": "",
+                    "scheme_primary": "#000f9f",
+                    "scheme_border": "#e6e6e6",
+                    "toggle_overlay": false,
+                    "shadow_color": "rgba(0,0,0,0)"
+                  },
+                  "blocks": {
+                    "button_wDBGVk": {
+                      "type": "button",
+                      "name": "t:names.button",
+                      "settings": {
+                        "label": "Cintas y lonas",
+                        "link": "shopify://collections/cintas-lona-espiga-costura-chile",
+                        "wrap": "pretty"
+                      },
+                      "blocks": {}
+                    },
+                    "vp8": {
+                      "type": "text",
+                      "name": "Propuesta",
+                      "disabled": true,
+                      "settings": {
+                        "text": "<p>Lona, espiga y mochila</p>",
+                        "highlight_text_content": "",
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "inherit_text_alignment": false,
+                        "alignment": "center",
+                        "type_preset": "custom",
+                        "font_size": "1.2rem",
+                        "background_gradient": "",
+                        "padding-block-start": 2
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "button_wDBGVk",
+                    "vp8"
+                  ]
+                }
+              },
+              "block_order": [
+                "group_3f8KYg"
+              ]
+            }
+          },
+          "block_order": [
+            "group_9MdhcX",
+            "group_G8jNVd",
+            "group_L6xArD",
+            "group_kKEtBQ",
+            "group_mDUaaK",
+            "group_AmL3V6",
+            "group_CcQmFq",
+            "group_Ge7TQF"
+          ]
+        }
+      },
+      "name": "t:names.collection_list",
+      "settings": {
+        "content_direction": "row",
+        "horizontal_alignment": "center",
+        "horizontal_alignment_flex_direction_column": "center",
+        "gap": 16,
+        "section_width": "full-width",
+        "section_height_custom": 5,
+        "color_scheme": "scheme-6",
+        "toggle_overlay": false,
+        "padding-block-start": 50,
+        "padding-block-end": 50
+      }
+    },
+    "featured_collection_K6caLk": {
+      "type": "featured-collection",
+      "blocks": {
+        "section-header": {
+          "type": "_section-header",
+          "static": true,
+          "settings": {
+            "horizontal_alignment_flex_direction_column_mobile": "center",
+            "gap": 16,
+            "scheme_background": "#ffffff",
+            "scheme_background_gradient": "",
+            "scheme_primary": "#000f9f",
+            "scheme_border": "#e6e6e6",
+            "padding-block-end": 16
+          },
+          "blocks": {
+            "collection_title_fKXcqM": {
+              "type": "_collection_title",
+              "settings": {
+                "text": "<h4>{{ closest.collection.title }}</h4>",
+                "width": "100%",
+                "alignment": "center",
+                "wrap": "pretty",
+                "border": "solid"
+              },
+              "blocks": {}
+            },
+            "view_all_button_Rizbmk": {
+              "type": "_view_all_button",
+              "settings": {
+                "label": "Ver todos",
+                "collection": "{{ closest.collection }}",
+                "style_class": "link",
+                "link_underline": true
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "collection_title_fKXcqM",
+            "view_all_button_Rizbmk"
+          ]
+        },
+        "product-slide-item": {
+          "type": "card-product-flex",
+          "name": "Product card",
+          "static": true,
+          "settings": {
+            "product": "{{ closest.product }}",
+            "scheme_background": "#ffffff",
+            "scheme_background_gradient": "",
+            "scheme_primary": "#000f9f",
+            "scheme_border": "#e6e6e6"
+          },
+          "blocks": {
+            "card_product_media_flex_DbJrwP": {
+              "type": "_card-product-media-flex",
+              "name": "Group: Product media",
+              "settings": {
+                "product": "{{ closest.product }}",
+                "image_ratio": "square"
+              },
+              "blocks": {}
+            },
+            "spacer_bmhNVt": {
+              "type": "spacer",
+              "settings": {
+                "spacer_height": 16
+              },
+              "blocks": {}
+            },
+            "card_product_information_T7qjWW": {
+              "type": "_card-product-information",
+              "name": "Group: Information",
+              "settings": {
+                "wrap": "wrap",
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6"
+              },
+              "blocks": {
+                "card_product_vendor_flex_KdpnCm": {
+                  "type": "_card-product-vendor-flex",
+                  "settings": {
+                    "product": "{{ closest.product }}",
+                    "wrap": "pretty"
+                  },
+                  "blocks": {}
+                },
+                "spacer_my38g8": {
+                  "type": "spacer",
+                  "settings": {
+                    "spacer_height": 2
+                  },
+                  "blocks": {}
+                },
+                "card_product_title_flex_ngrppe": {
+                  "type": "_card-product-title-flex",
+                  "settings": {
+                    "product": "{{ closest.product }}",
+                    "wrap": "pretty"
+                  },
+                  "blocks": {}
+                },
+                "spacer_zYWF7R": {
+                  "type": "spacer",
+                  "settings": {
+                    "spacer_height": 2
+                  },
+                  "blocks": {}
+                },
+                "card_product_price_flex_yQRQMU": {
+                  "type": "_card-product-price-flex",
+                  "settings": {
+                    "product": "{{ closest.product }}",
+                    "type_preset": ""
+                  },
+                  "blocks": {}
+                },
+                "spacer_qJUaq9": {
+                  "type": "spacer",
+                  "settings": {
+                    "spacer_height": 16
+                  },
+                  "blocks": {}
+                },
+                "card_product_variant_flex_NpjnFN": {
+                  "type": "_card-product-variant-flex",
+                  "settings": {
+                    "product": "{{ closest.product }}"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "card_product_vendor_flex_KdpnCm",
+                "spacer_my38g8",
+                "card_product_title_flex_ngrppe",
+                "spacer_zYWF7R",
+                "card_product_price_flex_yQRQMU",
+                "spacer_qJUaq9",
+                "card_product_variant_flex_NpjnFN"
+              ]
+            }
+          },
+          "block_order": [
+            "card_product_media_flex_DbJrwP",
+            "spacer_bmhNVt",
+            "card_product_information_T7qjWW"
+          ]
+        }
+      },
+      "name": "t:names.product_list_grid",
+      "settings": {
+        "collection": "top-65-favoritos",
+        "layout_type": "carousel",
+        "products_to_show": 8,
+        "columns_desktop": 5,
+        "columns_gap": 30,
+        "rows_gap": 30,
+        "link": "",
+        "video_url": "",
+        "alt": "",
+        "content_heading": "",
+        "heading_wrap": "pretty",
+        "content_subheading": "",
+        "subheading_wrap": "pretty",
+        "content_text": "",
+        "text_wrap": "pretty",
+        "content_button_label": "",
+        "content_button_link": "",
+        "color_scheme": ""
+      }
+    },
+    "section_XMawhC": {
+      "type": "section",
+      "blocks": {
+        "testimonial_ndDeXn": {
+          "type": "testimonial",
+          "settings": {
+            "content_direction": "row",
+            "gap": 0,
+            "columns_carousel": 1,
+            "loop": true,
+            "arrows_position": "bottom",
+            "pagination_type": "progressbar",
+            "movement_direction": "reverse",
+            "scheme_background": "#ffffff",
+            "scheme_background_gradient": "",
+            "scheme_primary": "#000f9f",
+            "scheme_border": "#e6e6e6",
+            "toggle_overlay": false,
+            "shadow_color": "rgba(0,0,0,0)",
+            "padding-block-start": 75,
+            "padding-block-end": 75
+          },
+          "blocks": {
+            "testimonial_item_8PXD7i": {
+              "type": "_testimonial-item",
+              "settings": {
+                "link": "",
+                "horizontal_alignment_flex_direction_column": "center",
+                "gap": 0,
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "text_DVgFfw": {
+                  "type": "text",
+                  "name": "t:names.text",
+                  "settings": {
+                    "text": "<p>\"Fui a la sucursal buscando algo muy específico y destaco la excelente disposición del personal. Se tomaron el tiempo de mostrarme diferentes opciones y explicarme las diferencias sin apresurarme. Finalmente compré y se nota de inmediato la buena calidad de las terminaciones. Totalmente recomendados.\"</p>",
+                    "highlight_text_content": "",
+                    "underline_offset": -20,
+                    "spacing_text_content": "",
+                    "stroke_text_content": "",
+                    "width": "custom",
+                    "unit": "pixel",
+                    "custom_width": 90,
+                    "custom_width_pixel": 1000,
+                    "type_preset": "custom",
+                    "font_size": "3.2rem",
+                    "background_gradient": "",
+                    "padding-block-end": 32
+                  },
+                  "blocks": {}
+                },
+                "group_basic_R7N93V": {
+                  "type": "group-basic",
+                  "name": "t:names.group_basic",
+                  "disabled": true,
+                  "settings": {
+                    "link": "",
+                    "horizontal_alignment_flex_direction_column": "center",
+                    "horizontal_alignment_flex_direction_column_mobile": "center",
+                    "scheme_background": "#ffffff",
+                    "scheme_background_gradient": "",
+                    "scheme_primary": "#000f9f",
+                    "scheme_border": "#e6e6e6",
+                    "padding-block-start": 40,
+                    "padding-block-end": 40
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_DVgFfw",
+                "group_basic_R7N93V"
+              ]
+            },
+            "testimonial_item_g3FwG3": {
+              "type": "_testimonial-item",
+              "disabled": true,
+              "settings": {
+                "link": "",
+                "horizontal_alignment_flex_direction_column": "center",
+                "gap": 0,
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "text_mfccGt": {
+                  "type": "text",
+                  "name": "t:names.text",
+                  "settings": {
+                    "text": "<p>\"Llevo años comprando en Tiendas Lupe y siempre encuentro lo que necesito. Los precios son buenos y el surtido es increíble. Nunca me han fallado con la calidad de los hilos ni las agujas.\"</p>",
+                    "highlight_text_content": "",
+                    "underline_offset": -20,
+                    "spacing_text_content": "",
+                    "stroke_text_content": "",
+                    "width": "custom",
+                    "unit": "pixel",
+                    "custom_width": 90,
+                    "custom_width_pixel": 1000,
+                    "type_preset": "custom",
+                    "font_size": "3.2rem",
+                    "background_gradient": "",
+                    "padding-block-end": 32
+                  },
+                  "blocks": {}
+                },
+                "group_basic_McqEPj": {
+                  "type": "group-basic",
+                  "name": "t:names.group_basic",
+                  "settings": {
+                    "link": "",
+                    "horizontal_alignment_flex_direction_column": "center",
+                    "horizontal_alignment_flex_direction_column_mobile": "center",
+                    "scheme_background": "#ffffff",
+                    "scheme_background_gradient": "",
+                    "scheme_primary": "#000f9f",
+                    "scheme_border": "#e6e6e6",
+                    "padding-block-start": 40,
+                    "padding-block-end": 40
+                  },
+                  "blocks": {
+                    "text_dVXK8t": {
+                      "type": "text",
+                      "name": "t:names.heading",
+                      "settings": {
+                        "text": "<p>María Angélica</p>",
+                        "highlight_text_content": "",
+                        "underline_offset": -20,
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "type_preset": "custom",
+                        "font_size": "2.0rem",
+                        "background_gradient": ""
+                      },
+                      "blocks": {}
+                    },
+                    "rating_KWzUUQ": {
+                      "type": "rating",
+                      "name": "Rating",
+                      "settings": {
+                        "gap": 5,
+                        "scheme_background": "#ffffff",
+                        "scheme_background_gradient": "",
+                        "scheme_primary": "#000f9f",
+                        "scheme_border": "#e6e6e6",
+                        "rated_color": "#262626",
+                        "unrated_color": "#c2c2c2",
+                        "unrated_border_color": "#c2c2c2",
+                        "padding-block-start": 16
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_dVXK8t",
+                    "rating_KWzUUQ"
+                  ]
+                }
+              },
+              "block_order": [
+                "text_mfccGt",
+                "group_basic_McqEPj"
+              ]
+            },
+            "testimonial_item_3RdfJJ": {
+              "type": "_testimonial-item",
+              "disabled": true,
+              "settings": {
+                "link": "",
+                "horizontal_alignment_flex_direction_column": "center",
+                "gap": 0,
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "text_VwPFzk": {
+                  "type": "text",
+                  "name": "t:names.text",
+                  "settings": {
+                    "text": "<p>\"Compré la máquina de coser acá y quedé feliz con la atención. Me explicaron todo con paciencia, me mostraron cómo usarla y hasta me recomendaron los accesorios correctos. 100% recomendados.\"</p>",
+                    "highlight_text_content": "",
+                    "underline_offset": -20,
+                    "spacing_text_content": "",
+                    "stroke_text_content": "",
+                    "width": "custom",
+                    "unit": "pixel",
+                    "custom_width": 90,
+                    "custom_width_pixel": 1000,
+                    "type_preset": "custom",
+                    "font_size": "3.2rem",
+                    "background_gradient": "",
+                    "padding-block-end": 32
+                  },
+                  "blocks": {}
+                },
+                "group_basic_Miki4T": {
+                  "type": "group-basic",
+                  "name": "t:names.group_basic",
+                  "settings": {
+                    "link": "",
+                    "horizontal_alignment_flex_direction_column": "center",
+                    "horizontal_alignment_flex_direction_column_mobile": "center",
+                    "scheme_background": "#ffffff",
+                    "scheme_background_gradient": "",
+                    "scheme_primary": "#000f9f",
+                    "scheme_border": "#e6e6e6",
+                    "padding-block-start": 40,
+                    "padding-block-end": 40
+                  },
+                  "blocks": {
+                    "text_6jNHF7": {
+                      "type": "text",
+                      "name": "t:names.heading",
+                      "settings": {
+                        "text": "<p>Claudia Fuentes</p>",
+                        "highlight_text_content": "",
+                        "underline_offset": -20,
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "type_preset": "custom",
+                        "font_size": "2.0rem",
+                        "background_gradient": ""
+                      },
+                      "blocks": {}
+                    },
+                    "rating_fDdrPh": {
+                      "type": "rating",
+                      "name": "Rating",
+                      "settings": {
+                        "gap": 5,
+                        "scheme_background": "#ffffff",
+                        "scheme_background_gradient": "",
+                        "scheme_primary": "#000f9f",
+                        "scheme_border": "#e6e6e6",
+                        "rated_color": "#262626",
+                        "unrated_color": "#c2c2c2",
+                        "unrated_border_color": "#c2c2c2",
+                        "padding-block-start": 16
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_6jNHF7",
+                    "rating_fDdrPh"
+                  ]
+                }
+              },
+              "block_order": [
+                "text_VwPFzk",
+                "group_basic_Miki4T"
+              ]
+            }
+          },
+          "block_order": [
+            "testimonial_item_8PXD7i",
+            "testimonial_item_g3FwG3",
+            "testimonial_item_3RdfJJ"
+          ]
+        }
+      },
+      "block_order": [
+        "testimonial_ndDeXn"
+      ],
+      "name": "Testimonial",
+      "settings": {
+        "section_width": "full-width",
+        "color_scheme": "scheme-2",
+        "toggle_overlay": false,
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "collection_list_LkpWC6": {
+      "type": "collection-list",
+      "blocks": {
+        "static-header": {
+          "type": "_product-list-content",
+          "name": "t:names.header",
+          "disabled": true,
+          "static": true,
+          "settings": {
+            "horizontal_alignment": "space-between",
+            "align_baseline": true,
+            "horizontal_alignment_flex_direction_column": "center",
+            "height": "fill",
+            "inherit_color_scheme": false,
+            "scheme_background": "#ffffff",
+            "scheme_background_gradient": "",
+            "scheme_primary": "#000f9f",
+            "scheme_border": "#e6e6e6",
+            "toggle_overlay": false,
+            "shadow_color": "rgba(0,0,0,0)"
+          },
+          "blocks": {
+            "text_Cf4Yee": {
+              "type": "text",
+              "name": "t:names.heading",
+              "settings": {
+                "text": "<h2>Más Categorías</h2>",
+                "highlight_text_content": "",
+                "spacing_text_content": "",
+                "stroke_text_content": "",
+                "type_preset": "h3",
+                "background_gradient": "",
+                "padding-block-end": 40
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_Cf4Yee"
+          ]
+        },
+        "static-collection-list": {
+          "type": "collection-list",
+          "name": "Collection items",
+          "static": true,
+          "settings": {
+            "layout_type": "carousel",
+            "columns_carousel": 6,
+            "gap": 20,
+            "navigation": "none",
+            "section_height_custom": 30,
+            "scheme_background": "#ffffff",
+            "scheme_background_gradient": "",
+            "scheme_primary": "#000f9f",
+            "scheme_border": "#e6e6e6",
+            "toggle_overlay": false,
+            "padding-inline-start": 20,
+            "padding-inline-end": 20
+          },
+          "blocks": {
+            "group_aV36B4": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "group_radius": 50,
+                "link": "shopify://collections/bisuteria-decoracion-chile",
+                "horizontal_alignment_flex_direction_column": "center",
+                "height": "fill",
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "background_media": "image",
+                "background_image": "shopify://shop_images/argollas-de-alambre-50cm-para-atrapasuenos-en-chile-1229471422.jpg",
+                "content_overlay": true,
+                "image_ratio": "square",
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "group_p7TNTL": {
+                  "type": "group",
+                  "name": "t:names.group",
+                  "settings": {
+                    "group_radius": 45,
+                    "link": "",
+                    "horizontal_alignment_flex_direction_column": "center",
+                    "vertical_alignment_flex_direction_column": "flex-end",
+                    "scheme_background": "#ffffff",
+                    "scheme_background_gradient": "",
+                    "scheme_primary": "#000f9f",
+                    "scheme_border": "#e6e6e6",
+                    "toggle_overlay": false,
+                    "shadow_color": "rgba(0,0,0,0)"
+                  },
+                  "blocks": {
+                    "button_8EaBFn": {
+                      "type": "button",
+                      "name": "t:names.button",
+                      "settings": {
+                        "label": "Bisutería",
+                        "link": "",
+                        "wrap": "pretty"
+                      },
+                      "blocks": {}
+                    },
+                    "vp9": {
+                      "type": "text",
+                      "name": "Propuesta",
+                      "settings": {
+                        "text": "<p>Apliques y decoración</p>",
+                        "highlight_text_content": "",
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "inherit_text_alignment": false,
+                        "alignment": "center",
+                        "type_preset": "custom",
+                        "font_size": "1.2rem",
+                        "background_gradient": "",
+                        "padding-block-start": 2
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "button_8EaBFn",
+                    "vp9"
+                  ]
+                }
+              },
+              "block_order": [
+                "group_p7TNTL"
+              ]
+            },
+            "group_8k9yQc": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "group_radius": 50,
+                "link": "shopify://collections/herramientas",
+                "horizontal_alignment_flex_direction_column": "center",
+                "height": "fill",
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "background_media": "image",
+                "background_image": "shopify://shop_images/alfileres-cabeza-vidrio-para-costura-y-manualidades-1224968765.webp",
+                "content_overlay": true,
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "group_ij4gtk": {
+                  "type": "group",
+                  "name": "t:names.group",
+                  "settings": {
+                    "link": "",
+                    "horizontal_alignment_flex_direction_column": "center",
+                    "vertical_alignment_flex_direction_column": "flex-end",
+                    "scheme_background": "#ffffff",
+                    "scheme_background_gradient": "",
+                    "scheme_primary": "#000f9f",
+                    "scheme_border": "#e6e6e6",
+                    "toggle_overlay": false,
+                    "shadow_color": "rgba(0,0,0,0)"
+                  },
+                  "blocks": {
+                    "button_JBwDqD": {
+                      "type": "button",
+                      "name": "t:names.button",
+                      "settings": {
+                        "label": "Herramientas",
+                        "link": "",
+                        "wrap": "pretty"
+                      },
+                      "blocks": {}
+                    },
+                    "vp10": {
+                      "type": "text",
+                      "name": "Propuesta",
+                      "settings": {
+                        "text": "<p>Costura y manualidades</p>",
+                        "highlight_text_content": "",
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "inherit_text_alignment": false,
+                        "alignment": "center",
+                        "type_preset": "custom",
+                        "font_size": "1.2rem",
+                        "background_gradient": "",
+                        "padding-block-start": 2
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "button_JBwDqD",
+                    "vp10"
+                  ]
+                }
+              },
+              "block_order": [
+                "group_ij4gtk"
+              ]
+            },
+            "group_LEAYN6": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "group_radius": 50,
+                "link": "shopify://collections/entretelas",
+                "horizontal_alignment_flex_direction_column": "center",
+                "height": "fill",
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "background_media": "image",
+                "background_image": "shopify://shop_images/entretela-termoadhesiva-75cm-x-60g-usos-y-aplicaciones-1224968320.png",
+                "content_overlay": true,
+                "image_ratio": "square",
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "group_dKpcP3": {
+                  "type": "group",
+                  "name": "t:names.group",
+                  "settings": {
+                    "link": "",
+                    "horizontal_alignment_flex_direction_column": "center",
+                    "vertical_alignment_flex_direction_column": "flex-end",
+                    "scheme_background": "#ffffff",
+                    "scheme_background_gradient": "",
+                    "scheme_primary": "#000f9f",
+                    "scheme_border": "#e6e6e6",
+                    "toggle_overlay": false,
+                    "shadow_color": "rgba(0,0,0,0)"
+                  },
+                  "blocks": {
+                    "button_jLCKap": {
+                      "type": "button",
+                      "name": "t:names.button",
+                      "settings": {
+                        "label": "Entretelas",
+                        "link": "",
+                        "wrap": "pretty"
+                      },
+                      "blocks": {}
+                    },
+                    "vp11": {
+                      "type": "text",
+                      "name": "Propuesta",
+                      "settings": {
+                        "text": "<p>Termoadhesivas y más</p>",
+                        "highlight_text_content": "",
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "inherit_text_alignment": false,
+                        "alignment": "center",
+                        "type_preset": "custom",
+                        "font_size": "1.2rem",
+                        "background_gradient": "",
+                        "padding-block-start": 2
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "button_jLCKap",
+                    "vp11"
+                  ]
+                }
+              },
+              "block_order": [
+                "group_dKpcP3"
+              ]
+            },
+            "group_Eb9Wyn": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "group_radius": 50,
+                "link": "shopify://collections/lanas-tejido-chile",
+                "horizontal_alignment_flex_direction_column": "center",
+                "height": "fill",
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "background_media": "image",
+                "background_image": "shopify://shop_images/lana-hipoalergenica-lanaquil-100-grs-9339361.jpg",
+                "content_overlay": true,
+                "image_ratio": "square",
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "group_pr3WQf": {
+                  "type": "group",
+                  "name": "t:names.group",
+                  "settings": {
+                    "link": "",
+                    "horizontal_alignment_flex_direction_column": "center",
+                    "vertical_alignment_flex_direction_column": "flex-end",
+                    "scheme_background": "#ffffff",
+                    "scheme_background_gradient": "",
+                    "scheme_primary": "#000f9f",
+                    "scheme_border": "#e6e6e6",
+                    "toggle_overlay": false,
+                    "shadow_color": "rgba(0,0,0,0)"
+                  },
+                  "blocks": {
+                    "button_4bNCDH": {
+                      "type": "button",
+                      "name": "t:names.button",
+                      "settings": {
+                        "label": "Lanas y tejido",
+                        "link": "",
+                        "wrap": "pretty"
+                      },
+                      "blocks": {}
+                    },
+                    "vp12": {
+                      "type": "text",
+                      "name": "Propuesta",
+                      "settings": {
+                        "text": "<p>Para tejer y crochet</p>",
+                        "highlight_text_content": "",
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "inherit_text_alignment": false,
+                        "alignment": "center",
+                        "type_preset": "custom",
+                        "font_size": "1.2rem",
+                        "background_gradient": "",
+                        "padding-block-start": 2
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "button_4bNCDH",
+                    "vp12"
+                  ]
+                }
+              },
+              "block_order": [
+                "group_pr3WQf"
+              ]
+            },
+            "group_Je47qC": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "group_radius": 50,
+                "link": "shopify://collections/pies-prensatelas",
+                "horizontal_alignment_flex_direction_column": "center",
+                "height": "fill",
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "background_media": "image",
+                "background_image": "shopify://shop_images/prensatelas-maquina-industrial-siruba-para-costura-en-mezclilla-1224968803.webp",
+                "content_overlay": true,
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "group_MmDVzi": {
+                  "type": "group",
+                  "name": "t:names.group",
+                  "settings": {
+                    "link": "",
+                    "horizontal_alignment_flex_direction_column": "center",
+                    "vertical_alignment_flex_direction_column": "flex-end",
+                    "scheme_background": "#ffffff",
+                    "scheme_background_gradient": "",
+                    "scheme_primary": "#000f9f",
+                    "scheme_border": "#e6e6e6",
+                    "toggle_overlay": false,
+                    "shadow_color": "rgba(0,0,0,0)"
+                  },
+                  "blocks": {
+                    "button_j3GnHC": {
+                      "type": "button",
+                      "name": "t:names.button",
+                      "settings": {
+                        "label": "Pies y prensatelas",
+                        "link": "",
+                        "wrap": "pretty"
+                      },
+                      "blocks": {}
+                    },
+                    "vp13": {
+                      "type": "text",
+                      "name": "Propuesta",
+                      "settings": {
+                        "text": "<p>El pie para cada costura</p>",
+                        "highlight_text_content": "",
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "inherit_text_alignment": false,
+                        "alignment": "center",
+                        "type_preset": "custom",
+                        "font_size": "1.2rem",
+                        "background_gradient": "",
+                        "padding-block-start": 2
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "button_j3GnHC",
+                    "vp13"
+                  ]
+                }
+              },
+              "block_order": [
+                "group_MmDVzi"
+              ]
+            },
+            "group_c6XaRG": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "group_radius": 50,
+                "link": "shopify://collections/bordado-bordadoras-chile",
+                "horizontal_alignment_flex_direction_column": "center",
+                "height": "fill",
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "background_media": "image",
+                "background_image": "shopify://shop_images/bastidor-profesional-de-bambu-18cm-para-bordados-1224968540.webp",
+                "content_overlay": true,
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "group_WTh7xh": {
+                  "type": "group",
+                  "name": "t:names.group",
+                  "settings": {
+                    "link": "",
+                    "horizontal_alignment_flex_direction_column": "center",
+                    "vertical_alignment_flex_direction_column": "flex-end",
+                    "scheme_background": "#ffffff",
+                    "scheme_background_gradient": "",
+                    "scheme_primary": "#000f9f",
+                    "scheme_border": "#e6e6e6",
+                    "toggle_overlay": false,
+                    "shadow_color": "rgba(0,0,0,0)"
+                  },
+                  "blocks": {
+                    "button_aWcyER": {
+                      "type": "button",
+                      "name": "t:names.button",
+                      "settings": {
+                        "label": "Bordado",
+                        "link": "",
+                        "wrap": "pretty"
+                      },
+                      "blocks": {}
+                    },
+                    "vp14": {
+                      "type": "text",
+                      "name": "Propuesta",
+                      "settings": {
+                        "text": "<p>Bastidores e hilos</p>",
+                        "highlight_text_content": "",
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "inherit_text_alignment": false,
+                        "alignment": "center",
+                        "type_preset": "custom",
+                        "font_size": "1.2rem",
+                        "background_gradient": "",
+                        "padding-block-start": 2
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "button_aWcyER",
+                    "vp14"
+                  ]
+                }
+              },
+              "block_order": [
+                "group_WTh7xh"
+              ]
+            },
+            "group_CcCpfd": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "group_radius": 50,
+                "link": "shopify://collections/tinturas-anilinas-tenir-tela-chile",
+                "horizontal_alignment_flex_direction_column": "center",
+                "height": "fill",
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "background_media": "image",
+                "background_image": "shopify://shop_images/tinta-turquesa-montblanc-para-artesania-profesional-1229471323.jpg",
+                "content_overlay": true,
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "group_dNqgk6": {
+                  "type": "group",
+                  "name": "t:names.group",
+                  "settings": {
+                    "link": "",
+                    "horizontal_alignment_flex_direction_column": "center",
+                    "vertical_alignment_flex_direction_column": "flex-end",
+                    "scheme_background": "#ffffff",
+                    "scheme_background_gradient": "",
+                    "scheme_primary": "#000f9f",
+                    "scheme_border": "#e6e6e6",
+                    "toggle_overlay": false,
+                    "shadow_color": "rgba(0,0,0,0)"
+                  },
+                  "blocks": {
+                    "button_TFpxAd": {
+                      "type": "button",
+                      "name": "t:names.button",
+                      "settings": {
+                        "label": "Tinturas",
+                        "link": "",
+                        "wrap": "pretty"
+                      },
+                      "blocks": {}
+                    },
+                    "vp15": {
+                      "type": "text",
+                      "name": "Propuesta",
+                      "settings": {
+                        "text": "<p>Tiñe tus telas en casa</p>",
+                        "highlight_text_content": "",
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "inherit_text_alignment": false,
+                        "alignment": "center",
+                        "type_preset": "custom",
+                        "font_size": "1.2rem",
+                        "background_gradient": "",
+                        "padding-block-start": 2
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "button_TFpxAd",
+                    "vp15"
+                  ]
+                }
+              },
+              "block_order": [
+                "group_dNqgk6"
+              ]
+            },
+            "group_t7Nrc6": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "group_radius": 50,
+                "link": "shopify://collections/cordones-macrame-tejido-manualidades-chile",
+                "horizontal_alignment_flex_direction_column": "center",
+                "height": "fill",
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "background_media": "image",
+                "background_image": "shopify://shop_images/cola-de-raton-satinada-20-mm-x-50-mts-4813770.png",
+                "content_overlay": true,
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "group_7zJM9b": {
+                  "type": "group",
+                  "name": "t:names.group",
+                  "settings": {
+                    "link": "",
+                    "horizontal_alignment_flex_direction_column": "center",
+                    "vertical_alignment_flex_direction_column": "flex-end",
+                    "scheme_background": "#ffffff",
+                    "scheme_background_gradient": "",
+                    "scheme_primary": "#000f9f",
+                    "scheme_border": "#e6e6e6",
+                    "toggle_overlay": false,
+                    "shadow_color": "rgba(0,0,0,0)"
+                  },
+                  "blocks": {
+                    "button_B7fmVb": {
+                      "type": "button",
+                      "name": "t:names.button",
+                      "settings": {
+                        "label": "Cordones",
+                        "link": "",
+                        "wrap": "pretty"
+                      },
+                      "blocks": {}
+                    },
+                    "vp16": {
+                      "type": "text",
+                      "name": "Propuesta",
+                      "settings": {
+                        "text": "<p>Macramé y manualidades</p>",
+                        "highlight_text_content": "",
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "inherit_text_alignment": false,
+                        "alignment": "center",
+                        "type_preset": "custom",
+                        "font_size": "1.2rem",
+                        "background_gradient": "",
+                        "padding-block-start": 2
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "button_B7fmVb",
+                    "vp16"
+                  ]
+                }
+              },
+              "block_order": [
+                "group_7zJM9b"
+              ]
+            }
+          },
+          "block_order": [
+            "group_aV36B4",
+            "group_8k9yQc",
+            "group_LEAYN6",
+            "group_Eb9Wyn",
+            "group_Je47qC",
+            "group_c6XaRG",
+            "group_CcCpfd",
+            "group_t7Nrc6"
+          ]
+        }
+      },
+      "name": "t:names.collection_list",
+      "settings": {
+        "content_direction": "row",
+        "horizontal_alignment": "center",
+        "horizontal_alignment_flex_direction_column": "center",
+        "gap": 16,
+        "section_width": "full-width",
+        "section_height_custom": 5,
+        "color_scheme": "scheme-6",
+        "toggle_overlay": false,
+        "padding-block-start": 50,
+        "padding-block-end": 50
+      }
+    },
+    "featured_collection_GVGEaj": {
+      "type": "featured-collection",
+      "blocks": {
+        "section-header": {
+          "type": "_section-header",
+          "static": true,
+          "settings": {
+            "content_direction": "column",
+            "horizontal_alignment_flex_direction_column": "center",
+            "horizontal_alignment_flex_direction_column_mobile": "center",
+            "gap": 16,
+            "scheme_background": "#ffffff",
+            "scheme_background_gradient": "",
+            "scheme_primary": "#000f9f",
+            "scheme_border": "#e6e6e6",
+            "padding-block-end": 16
+          },
+          "blocks": {
+            "collection_title_riPK7m": {
+              "type": "_collection_title",
+              "settings": {
+                "text": "<h4>{{ closest.collection.title }}</h4>",
+                "width": "100%",
+                "alignment": "center",
+                "wrap": "pretty",
+                "border": "solid"
+              },
+              "blocks": {}
+            },
+            "view_all_button_98dnhj": {
+              "type": "_view_all_button",
+              "settings": {
+                "label": "Ver todos",
+                "collection": "{{ closest.collection }}",
+                "style_class": "link",
+                "link_underline": true
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "collection_title_riPK7m",
+            "view_all_button_98dnhj"
+          ]
+        },
+        "product-slide-item": {
+          "type": "card-product-flex",
+          "name": "Product card",
+          "static": true,
+          "settings": {
+            "product": "{{ closest.product }}",
+            "scheme_background": "#ffffff",
+            "scheme_background_gradient": "",
+            "scheme_primary": "#000f9f",
+            "scheme_border": "#e6e6e6"
+          },
+          "blocks": {
+            "card_product_media_flex_4GWzcd": {
+              "type": "_card-product-media-flex",
+              "name": "Group: Product media",
+              "settings": {
+                "product": "{{ closest.product }}",
+                "image_ratio": "square"
+              },
+              "blocks": {}
+            },
+            "spacer_aR4agg": {
+              "type": "spacer",
+              "settings": {
+                "spacer_height": 16
+              },
+              "blocks": {}
+            },
+            "card_product_information_f4mHRf": {
+              "type": "_card-product-information",
+              "name": "Group: Information",
+              "settings": {
+                "wrap": "wrap",
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6"
+              },
+              "blocks": {
+                "card_product_vendor_flex_hPKrpY": {
+                  "type": "_card-product-vendor-flex",
+                  "settings": {
+                    "product": "{{ closest.product }}",
+                    "wrap": "pretty"
+                  },
+                  "blocks": {}
+                },
+                "spacer_nHNh3M": {
+                  "type": "spacer",
+                  "settings": {
+                    "spacer_height": 2
+                  },
+                  "blocks": {}
+                },
+                "card_product_title_flex_cGmaCG": {
+                  "type": "_card-product-title-flex",
+                  "settings": {
+                    "product": "{{ closest.product }}",
+                    "wrap": "pretty"
+                  },
+                  "blocks": {}
+                },
+                "spacer_YNAQH3": {
+                  "type": "spacer",
+                  "settings": {
+                    "spacer_height": 2
+                  },
+                  "blocks": {}
+                },
+                "card_product_price_flex_fT4BdW": {
+                  "type": "_card-product-price-flex",
+                  "settings": {
+                    "product": "{{ closest.product }}",
+                    "type_preset": ""
+                  },
+                  "blocks": {}
+                },
+                "spacer_dagNeR": {
+                  "type": "spacer",
+                  "settings": {
+                    "spacer_height": 16
+                  },
+                  "blocks": {}
+                },
+                "card_product_variant_flex_DyHxED": {
+                  "type": "_card-product-variant-flex",
+                  "settings": {
+                    "product": "{{ closest.product }}"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "card_product_vendor_flex_hPKrpY",
+                "spacer_nHNh3M",
+                "card_product_title_flex_cGmaCG",
+                "spacer_YNAQH3",
+                "card_product_price_flex_fT4BdW",
+                "spacer_dagNeR",
+                "card_product_variant_flex_DyHxED"
+              ]
+            }
+          },
+          "block_order": [
+            "card_product_media_flex_4GWzcd",
+            "spacer_aR4agg",
+            "card_product_information_f4mHRf"
+          ]
+        }
+      },
+      "name": "t:names.product_list_grid",
+      "settings": {
+        "collection": "hilos-costura-chile",
+        "layout_type": "carousel",
+        "products_to_show": 8,
+        "columns_desktop": 5,
+        "columns_gap": 30,
+        "rows_gap": 30,
+        "link": "",
+        "video_url": "",
+        "alt": "",
+        "content_heading": "",
+        "heading_wrap": "pretty",
+        "content_subheading": "",
+        "subheading_wrap": "pretty",
+        "content_text": "",
+        "text_wrap": "pretty",
+        "content_button_label": "",
+        "content_button_link": "",
+        "color_scheme": ""
+      }
+    },
+    "section_iTBhAk": {
+      "type": "section",
+      "blocks": {
+        "group_AnQDBX": {
+          "type": "group",
+          "name": "t:names.group",
+          "settings": {
+            "link": "",
+            "content_direction": "row",
+            "horizontal_alignment": "center",
+            "horizontal_alignment_flex_direction_column_mobile": "center",
+            "inherit_color_scheme": false,
+            "scheme_background": "#ffffff",
+            "scheme_background_gradient": "",
+            "scheme_primary": "#000f9f",
+            "scheme_border": "#e6e6e6",
+            "toggle_overlay": false,
+            "shadow_color": "rgba(0,0,0,0)"
+          },
+          "blocks": {
+            "image_DMQ4Jw": {
+              "type": "image",
+              "name": "t:names.image",
+              "settings": {
+                "image": "shopify://shop_images/ChatGPT_Image_24_abr_2026_02_59_44_p.m..png",
+                "link": "",
+                "image_ratio": "square",
+                "width": "custom",
+                "custom_width": 62,
+                "custom_width_pixel": 700
+              },
+              "blocks": {}
+            },
+            "group_qPtKci": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "link": "",
+                "horizontal_alignment_flex_direction_column": "center",
+                "horizontal_alignment_flex_direction_column_mobile": "center",
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "text_MFBFyY": {
+                  "type": "text",
+                  "name": "t:names.text",
+                  "settings": {
+                    "text": "<p>En Tiendas Lupe trabajamos para acercar insumos de costura, confección y manualidades a quienes crean, reparan, confeccionan y emprenden todos los días. Nuestro objetivo es ofrecer una experiencia de compra clara, cercana y útil, con una selección amplia de productos para proyectos textiles, accesorios, reparaciones y trabajos creativos.</p><p></p><p>Atendemos tanto a clientes que compran para uso personal como a talleres, emprendedores y quienes necesitan abastecimiento para su trabajo. Creemos en la importancia de entregar una atención confiable, información clara y una tienda ordenada para que cada persona encuentre lo que necesita con mayor facilidad.</p>",
+                    "highlight_text_content": "",
+                    "spacing_text_content": "",
+                    "stroke_text_content": "",
+                    "width": "custom",
+                    "custom_width": 73,
+                    "type_preset": "custom",
+                    "font_size": "1.8rem",
+                    "background_gradient": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_MFBFyY"
+              ]
+            }
+          },
+          "block_order": [
+            "image_DMQ4Jw",
+            "group_qPtKci"
+          ]
+        }
+      },
+      "block_order": [
+        "group_AnQDBX"
+      ],
+      "name": "t:names.custom_section",
+      "settings": {
+        "horizontal_alignment_flex_direction_column": "center",
+        "color_scheme": "scheme-4",
+        "toggle_overlay": false
+      }
+    },
+    "collection_list_Vk78fr": {
+      "type": "collection-list",
+      "blocks": {
+        "static-header": {
+          "type": "_product-list-content",
+          "name": "t:names.header",
+          "disabled": true,
+          "static": true,
+          "settings": {
+            "horizontal_alignment": "space-between",
+            "align_baseline": true,
+            "horizontal_alignment_flex_direction_column": "center",
+            "height": "fill",
+            "inherit_color_scheme": false,
+            "scheme_background": "#ffffff",
+            "scheme_background_gradient": "",
+            "scheme_primary": "#000f9f",
+            "scheme_border": "#e6e6e6",
+            "toggle_overlay": false,
+            "shadow_color": "rgba(0,0,0,0)"
+          },
+          "blocks": {
+            "text_GW9idw": {
+              "type": "text",
+              "name": "t:names.heading",
+              "settings": {
+                "text": "<h2>Aún Más Categorías</h2>",
+                "highlight_text_content": "",
+                "spacing_text_content": "",
+                "stroke_text_content": "",
+                "type_preset": "h3",
+                "background_gradient": "",
+                "padding-block-end": 40
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_GW9idw"
+          ]
+        },
+        "static-collection-list": {
+          "type": "collection-list",
+          "name": "Collection items",
+          "static": true,
+          "settings": {
+            "layout_type": "carousel",
+            "columns_carousel": 6,
+            "gap": 20,
+            "navigation": "none",
+            "section_height_custom": 30,
+            "scheme_background": "#ffffff",
+            "scheme_background_gradient": "",
+            "scheme_primary": "#000f9f",
+            "scheme_border": "#e6e6e6",
+            "toggle_overlay": false,
+            "padding-inline-start": 20,
+            "padding-inline-end": 20
+          },
+          "blocks": {
+            "group_fGdwFy": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "group_radius": 50,
+                "link": "shopify://collections/aguja-maquina-industrial",
+                "horizontal_alignment_flex_direction_column": "center",
+                "height": "fill",
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "background_media": "image",
+                "background_image": "shopify://shop_images/aguja-overlock-b27-75-11-para-telas-ligeras-1229471258.jpg",
+                "content_overlay": true,
+                "image_ratio": "square",
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "group_iBmenA": {
+                  "type": "group",
+                  "name": "t:names.group",
+                  "settings": {
+                    "group_radius": 45,
+                    "link": "",
+                    "horizontal_alignment_flex_direction_column": "center",
+                    "vertical_alignment_flex_direction_column": "flex-end",
+                    "scheme_background": "#ffffff",
+                    "scheme_background_gradient": "",
+                    "scheme_primary": "#000f9f",
+                    "scheme_border": "#e6e6e6",
+                    "toggle_overlay": false,
+                    "shadow_color": "rgba(0,0,0,0)"
+                  },
+                  "blocks": {
+                    "button_DVcjHR": {
+                      "type": "button",
+                      "name": "t:names.button",
+                      "settings": {
+                        "label": "Agujas industrial",
+                        "link": "",
+                        "wrap": "pretty"
+                      },
+                      "blocks": {}
+                    },
+                    "vp17": {
+                      "type": "text",
+                      "name": "Propuesta",
+                      "settings": {
+                        "text": "<p>Para máquina industrial</p>",
+                        "highlight_text_content": "",
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "inherit_text_alignment": false,
+                        "alignment": "center",
+                        "type_preset": "custom",
+                        "font_size": "1.2rem",
+                        "background_gradient": "",
+                        "padding-block-start": 2
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "button_DVcjHR",
+                    "vp17"
+                  ]
+                }
+              },
+              "block_order": [
+                "group_iBmenA"
+              ]
+            },
+            "group_WVxaWM": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "group_radius": 50,
+                "link": "shopify://collections/pasamaneria",
+                "horizontal_alignment_flex_direction_column": "center",
+                "height": "fill",
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "background_media": "image",
+                "background_image": "shopify://shop_images/galon-floral-multicolor-bordado-con-hilo-dorado-sobre-tul-tiendas-lupe-2630079.jpg",
+                "content_overlay": true,
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "group_VdWTcK": {
+                  "type": "group",
+                  "name": "t:names.group",
+                  "settings": {
+                    "link": "",
+                    "horizontal_alignment_flex_direction_column": "center",
+                    "vertical_alignment_flex_direction_column": "flex-end",
+                    "scheme_background": "#ffffff",
+                    "scheme_background_gradient": "",
+                    "scheme_primary": "#000f9f",
+                    "scheme_border": "#e6e6e6",
+                    "toggle_overlay": false,
+                    "shadow_color": "rgba(0,0,0,0)"
+                  },
+                  "blocks": {
+                    "button_CyHUFt": {
+                      "type": "button",
+                      "name": "t:names.button",
+                      "settings": {
+                        "label": "Pasamanería",
+                        "link": "",
+                        "wrap": "pretty"
+                      },
+                      "blocks": {}
+                    },
+                    "vp18": {
+                      "type": "text",
+                      "name": "Propuesta",
+                      "settings": {
+                        "text": "<p>Encajes, galones y flecos</p>",
+                        "highlight_text_content": "",
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "inherit_text_alignment": false,
+                        "alignment": "center",
+                        "type_preset": "custom",
+                        "font_size": "1.2rem",
+                        "background_gradient": "",
+                        "padding-block-start": 2
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "button_CyHUFt",
+                    "vp18"
+                  ]
+                }
+              },
+              "block_order": [
+                "group_VdWTcK"
+              ]
+            },
+            "group_BJADmN": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "group_radius": 50,
+                "link": "shopify://collections/cintas-satin",
+                "horizontal_alignment_flex_direction_column": "center",
+                "height": "fill",
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "background_media": "image",
+                "background_image": "shopify://shop_images/cinta-satin-azul-4cm-x-50m-para-costura-y-decoracion-1224968801.webp",
+                "content_overlay": true,
+                "image_ratio": "square",
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "group_kwD8Tr": {
+                  "type": "group",
+                  "name": "t:names.group",
+                  "settings": {
+                    "link": "",
+                    "horizontal_alignment_flex_direction_column": "center",
+                    "vertical_alignment_flex_direction_column": "flex-end",
+                    "scheme_background": "#ffffff",
+                    "scheme_background_gradient": "",
+                    "scheme_primary": "#000f9f",
+                    "scheme_border": "#e6e6e6",
+                    "toggle_overlay": false,
+                    "shadow_color": "rgba(0,0,0,0)"
+                  },
+                  "blocks": {
+                    "button_k84Tr6": {
+                      "type": "button",
+                      "name": "t:names.button",
+                      "settings": {
+                        "label": "Cintas de satín",
+                        "link": "",
+                        "wrap": "pretty"
+                      },
+                      "blocks": {}
+                    },
+                    "vp19": {
+                      "type": "text",
+                      "name": "Propuesta",
+                      "settings": {
+                        "text": "<p>Todos los colores</p>",
+                        "highlight_text_content": "",
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "inherit_text_alignment": false,
+                        "alignment": "center",
+                        "type_preset": "custom",
+                        "font_size": "1.2rem",
+                        "background_gradient": "",
+                        "padding-block-start": 2
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "button_k84Tr6",
+                    "vp19"
+                  ]
+                }
+              },
+              "block_order": [
+                "group_kwD8Tr"
+              ]
+            },
+            "group_k8yhzc": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "group_radius": 50,
+                "link": "shopify://collections/cortadoras-de-tela-circulares",
+                "horizontal_alignment_flex_direction_column": "center",
+                "height": "fill",
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "background_media": "image",
+                "background_image": "shopify://shop_images/cutter-rotativo-prym-olfa-45mm-cortadora-circular-profesional-1229471405.jpg",
+                "content_overlay": true,
+                "image_ratio": "square",
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "group_zgzG8R": {
+                  "type": "group",
+                  "name": "t:names.group",
+                  "settings": {
+                    "link": "",
+                    "horizontal_alignment_flex_direction_column": "center",
+                    "vertical_alignment_flex_direction_column": "flex-end",
+                    "scheme_background": "#ffffff",
+                    "scheme_background_gradient": "",
+                    "scheme_primary": "#000f9f",
+                    "scheme_border": "#e6e6e6",
+                    "toggle_overlay": false,
+                    "shadow_color": "rgba(0,0,0,0)"
+                  },
+                  "blocks": {
+                    "button_w7R6EP": {
+                      "type": "button",
+                      "name": "t:names.button",
+                      "settings": {
+                        "label": "Cortadoras",
+                        "link": "",
+                        "wrap": "pretty"
+                      },
+                      "blocks": {}
+                    },
+                    "vp20": {
+                      "type": "text",
+                      "name": "Propuesta",
+                      "settings": {
+                        "text": "<p>Corte circular preciso</p>",
+                        "highlight_text_content": "",
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "inherit_text_alignment": false,
+                        "alignment": "center",
+                        "type_preset": "custom",
+                        "font_size": "1.2rem",
+                        "background_gradient": "",
+                        "padding-block-start": 2
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "button_w7R6EP",
+                    "vp20"
+                  ]
+                }
+              },
+              "block_order": [
+                "group_zgzG8R"
+              ]
+            },
+            "group_hLY9Hr": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "group_radius": 50,
+                "link": "shopify://collections/maquinas-overlock",
+                "horizontal_alignment_flex_direction_column": "center",
+                "height": "fill",
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "background_media": "image",
+                "background_image": "shopify://shop_images/hilo-blanco-2000-yardas-lama-40-2-para-confeccion-profesional-1224968272.png",
+                "content_overlay": true,
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "group_mg7qCQ": {
+                  "type": "group",
+                  "name": "t:names.group",
+                  "settings": {
+                    "link": "",
+                    "horizontal_alignment_flex_direction_column": "center",
+                    "vertical_alignment_flex_direction_column": "flex-end",
+                    "scheme_background": "#ffffff",
+                    "scheme_background_gradient": "",
+                    "scheme_primary": "#000f9f",
+                    "scheme_border": "#e6e6e6",
+                    "toggle_overlay": false,
+                    "shadow_color": "rgba(0,0,0,0)"
+                  },
+                  "blocks": {
+                    "button_A3cwnY": {
+                      "type": "button",
+                      "name": "t:names.button",
+                      "settings": {
+                        "label": "Overlock y collareta",
+                        "link": "",
+                        "wrap": "pretty"
+                      },
+                      "blocks": {}
+                    },
+                    "vp21": {
+                      "type": "text",
+                      "name": "Propuesta",
+                      "settings": {
+                        "text": "<p>Terminaciones perfectas</p>",
+                        "highlight_text_content": "",
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "inherit_text_alignment": false,
+                        "alignment": "center",
+                        "type_preset": "custom",
+                        "font_size": "1.2rem",
+                        "background_gradient": "",
+                        "padding-block-start": 2
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "button_A3cwnY",
+                    "vp21"
+                  ]
+                }
+              },
+              "block_order": [
+                "group_mg7qCQ"
+              ]
+            },
+            "group_yPdnFJ": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "group_radius": 50,
+                "link": "shopify://collections/ganchillos-crochet-chile",
+                "horizontal_alignment_flex_direction_column": "center",
+                "height": "fill",
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "background_media": "image",
+                "background_image": "shopify://shop_images/aguja-de-mano-tapiceria-singer-n-16-para-bordado-y-costura-fina-1224968398.png",
+                "content_overlay": true,
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "group_VdUftd": {
+                  "type": "group",
+                  "name": "t:names.group",
+                  "settings": {
+                    "link": "",
+                    "horizontal_alignment_flex_direction_column": "center",
+                    "vertical_alignment_flex_direction_column": "flex-end",
+                    "scheme_background": "#ffffff",
+                    "scheme_background_gradient": "",
+                    "scheme_primary": "#000f9f",
+                    "scheme_border": "#e6e6e6",
+                    "toggle_overlay": false,
+                    "shadow_color": "rgba(0,0,0,0)"
+                  },
+                  "blocks": {
+                    "button_jmGhDB": {
+                      "type": "button",
+                      "name": "t:names.button",
+                      "settings": {
+                        "label": "Crochet",
+                        "link": "",
+                        "wrap": "pretty"
+                      },
+                      "blocks": {}
+                    },
+                    "vp22": {
+                      "type": "text",
+                      "name": "Propuesta",
+                      "settings": {
+                        "text": "<p>Ganchillos y kits</p>",
+                        "highlight_text_content": "",
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "inherit_text_alignment": false,
+                        "alignment": "center",
+                        "type_preset": "custom",
+                        "font_size": "1.2rem",
+                        "background_gradient": "",
+                        "padding-block-start": 2
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "button_jmGhDB",
+                    "vp22"
+                  ]
+                }
+              },
+              "block_order": [
+                "group_VdUftd"
+              ]
+            },
+            "group_TTn4HF": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "group_radius": 50,
+                "link": "shopify://collections/bobinas-y-canillas",
+                "horizontal_alignment_flex_direction_column": "center",
+                "height": "fill",
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "background_media": "image",
+                "background_image": "shopify://shop_images/carrete-jumbo-aluminio-para-costura-eficiente-y-durable-1224968829.webp",
+                "content_overlay": true,
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "group_mVBwn3": {
+                  "type": "group",
+                  "name": "t:names.group",
+                  "settings": {
+                    "link": "",
+                    "horizontal_alignment_flex_direction_column": "center",
+                    "vertical_alignment_flex_direction_column": "flex-end",
+                    "scheme_background": "#ffffff",
+                    "scheme_background_gradient": "",
+                    "scheme_primary": "#000f9f",
+                    "scheme_border": "#e6e6e6",
+                    "toggle_overlay": false,
+                    "shadow_color": "rgba(0,0,0,0)"
+                  },
+                  "blocks": {
+                    "button_Y8KpRg": {
+                      "type": "button",
+                      "name": "t:names.button",
+                      "settings": {
+                        "label": "Bobinas y canillas",
+                        "link": "",
+                        "wrap": "pretty"
+                      },
+                      "blocks": {}
+                    },
+                    "vp23": {
+                      "type": "text",
+                      "name": "Propuesta",
+                      "settings": {
+                        "text": "<p>Para toda máquina</p>",
+                        "highlight_text_content": "",
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "inherit_text_alignment": false,
+                        "alignment": "center",
+                        "type_preset": "custom",
+                        "font_size": "1.2rem",
+                        "background_gradient": "",
+                        "padding-block-start": 2
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "button_Y8KpRg",
+                    "vp23"
+                  ]
+                }
+              },
+              "block_order": [
+                "group_mVBwn3"
+              ]
+            },
+            "group_be8TeD": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "group_radius": 50,
+                "link": "shopify://collections/flecos-decorativos",
+                "horizontal_alignment_flex_direction_column": "center",
+                "height": "fill",
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6",
+                "background_media": "image",
+                "background_image": "shopify://shop_images/fleco-dorado-7cm-x-30-metros-fleco-decorativo-premium-1229471438.jpg",
+                "content_overlay": true,
+                "toggle_overlay": false,
+                "shadow_color": "rgba(0,0,0,0)"
+              },
+              "blocks": {
+                "group_zNgLfM": {
+                  "type": "group",
+                  "name": "t:names.group",
+                  "settings": {
+                    "link": "",
+                    "horizontal_alignment_flex_direction_column": "center",
+                    "vertical_alignment_flex_direction_column": "flex-end",
+                    "scheme_background": "#ffffff",
+                    "scheme_background_gradient": "",
+                    "scheme_primary": "#000f9f",
+                    "scheme_border": "#e6e6e6",
+                    "toggle_overlay": false,
+                    "shadow_color": "rgba(0,0,0,0)"
+                  },
+                  "blocks": {
+                    "button_WQyXVF": {
+                      "type": "button",
+                      "name": "t:names.button",
+                      "settings": {
+                        "label": "Flecos",
+                        "link": "",
+                        "wrap": "pretty"
+                      },
+                      "blocks": {}
+                    },
+                    "vp24": {
+                      "type": "text",
+                      "name": "Propuesta",
+                      "settings": {
+                        "text": "<p>Decorativos premium</p>",
+                        "highlight_text_content": "",
+                        "spacing_text_content": "",
+                        "stroke_text_content": "",
+                        "inherit_text_alignment": false,
+                        "alignment": "center",
+                        "type_preset": "custom",
+                        "font_size": "1.2rem",
+                        "background_gradient": "",
+                        "padding-block-start": 2
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "button_WQyXVF",
+                    "vp24"
+                  ]
+                }
+              },
+              "block_order": [
+                "group_zNgLfM"
+              ]
+            }
+          },
+          "block_order": [
+            "group_fGdwFy",
+            "group_WVxaWM",
+            "group_BJADmN",
+            "group_k8yhzc",
+            "group_hLY9Hr",
+            "group_yPdnFJ",
+            "group_TTn4HF",
+            "group_be8TeD"
+          ]
+        }
+      },
+      "name": "t:names.collection_list",
+      "settings": {
+        "content_direction": "row",
+        "horizontal_alignment": "center",
+        "horizontal_alignment_flex_direction_column": "center",
+        "gap": 16,
+        "section_width": "full-width",
+        "section_height_custom": 5,
+        "color_scheme": "scheme-6",
+        "toggle_overlay": false,
+        "padding-block-start": 50,
+        "padding-block-end": 50
+      }
+    },
+    "featured_collection_9eywea": {
+      "type": "featured-collection",
+      "blocks": {
+        "section-header": {
+          "type": "_section-header",
+          "static": true,
+          "settings": {
+            "content_direction": "column",
+            "horizontal_alignment_flex_direction_column": "center",
+            "horizontal_alignment_flex_direction_column_mobile": "center",
+            "gap": 16,
+            "scheme_background": "#ffffff",
+            "scheme_background_gradient": "",
+            "scheme_primary": "#000f9f",
+            "scheme_border": "#e6e6e6",
+            "padding-block-end": 16
+          },
+          "blocks": {
+            "collection_title_bNMBRy": {
+              "type": "_collection_title",
+              "settings": {
+                "text": "<h4>{{ closest.collection.title }}</h4>",
+                "width": "100%",
+                "alignment": "center",
+                "wrap": "pretty",
+                "border": "solid"
+              },
+              "blocks": {}
+            },
+            "view_all_button_tMikmU": {
+              "type": "_view_all_button",
+              "settings": {
+                "label": "Ver todos",
+                "collection": "{{ closest.collection }}",
+                "style_class": "link",
+                "link_underline": true
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "collection_title_bNMBRy",
+            "view_all_button_tMikmU"
+          ]
+        },
+        "product-slide-item": {
+          "type": "card-product-flex",
+          "name": "Product card",
+          "static": true,
+          "settings": {
+            "product": "{{ closest.product }}",
+            "scheme_background": "#ffffff",
+            "scheme_background_gradient": "",
+            "scheme_primary": "#000f9f",
+            "scheme_border": "#e6e6e6"
+          },
+          "blocks": {
+            "card_product_media_flex_yhUnkz": {
+              "type": "_card-product-media-flex",
+              "name": "Group: Product media",
+              "settings": {
+                "product": "{{ closest.product }}",
+                "image_ratio": "square"
+              },
+              "blocks": {}
+            },
+            "spacer_XgzDM7": {
+              "type": "spacer",
+              "settings": {
+                "spacer_height": 16
+              },
+              "blocks": {}
+            },
+            "card_product_information_DmY7Tb": {
+              "type": "_card-product-information",
+              "name": "Group: Information",
+              "settings": {
+                "wrap": "wrap",
+                "scheme_background": "#ffffff",
+                "scheme_background_gradient": "",
+                "scheme_primary": "#000f9f",
+                "scheme_border": "#e6e6e6"
+              },
+              "blocks": {
+                "card_product_vendor_flex_PBbCTw": {
+                  "type": "_card-product-vendor-flex",
+                  "settings": {
+                    "product": "{{ closest.product }}",
+                    "wrap": "pretty"
+                  },
+                  "blocks": {}
+                },
+                "spacer_kf7WAY": {
+                  "type": "spacer",
+                  "settings": {
+                    "spacer_height": 2
+                  },
+                  "blocks": {}
+                },
+                "card_product_title_flex_36kHAE": {
+                  "type": "_card-product-title-flex",
+                  "settings": {
+                    "product": "{{ closest.product }}",
+                    "wrap": "pretty"
+                  },
+                  "blocks": {}
+                },
+                "spacer_G8frfm": {
+                  "type": "spacer",
+                  "settings": {
+                    "spacer_height": 2
+                  },
+                  "blocks": {}
+                },
+                "card_product_price_flex_Y8r9hd": {
+                  "type": "_card-product-price-flex",
+                  "settings": {
+                    "product": "{{ closest.product }}",
+                    "type_preset": ""
+                  },
+                  "blocks": {}
+                },
+                "spacer_L7fbiR": {
+                  "type": "spacer",
+                  "settings": {
+                    "spacer_height": 16
+                  },
+                  "blocks": {}
+                },
+                "card_product_variant_flex_KFXLcg": {
+                  "type": "_card-product-variant-flex",
+                  "settings": {
+                    "product": "{{ closest.product }}"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "card_product_vendor_flex_PBbCTw",
+                "spacer_kf7WAY",
+                "card_product_title_flex_36kHAE",
+                "spacer_G8frfm",
+                "card_product_price_flex_Y8r9hd",
+                "spacer_L7fbiR",
+                "card_product_variant_flex_KFXLcg"
+              ]
+            }
+          },
+          "block_order": [
+            "card_product_media_flex_yhUnkz",
+            "spacer_XgzDM7",
+            "card_product_information_DmY7Tb"
+          ]
+        }
+      },
+      "name": "t:names.product_list_grid",
+      "settings": {
+        "collection": "tijeras-profesionales-para-costura",
+        "layout_type": "carousel",
+        "products_to_show": 8,
+        "columns_desktop": 5,
+        "columns_gap": 30,
+        "rows_gap": 30,
+        "link": "",
+        "video_url": "",
+        "alt": "",
+        "align_items": "center",
+        "content_heading": "",
+        "heading_wrap": "pretty",
+        "content_subheading": "",
+        "subheading_wrap": "pretty",
+        "content_text": "",
+        "text_wrap": "pretty",
+        "content_button_label": "",
+        "content_button_link": "",
+        "color_scheme": ""
+      }
+    },
+    "178460108882e7518b": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_cards_carousel_96G3AB": {
+          "type": "shopify://apps/judge-me-reviews/blocks/cards_carousel/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "disabled": true,
+          "settings": {
+            "show_sample_reviews": true,
+            "reviews_selection": "all",
+            "products": [],
+            "filter_pinned": false,
+            "filter_featured": false,
+            "filter_custom_tags": "",
+            "star_rating": "all",
+            "show_review_media": true,
+            "display_order": "media_first",
+            "no_image_fallback": "review_text_only",
+            "max_reviews": 20,
+            "review_length": "medium",
+            "text_size": "medium",
+            "image_ratio": "1",
+            "reviews_shown": 4,
+            "show_reviewer_name": true,
+            "show_product_name": true,
+            "hide_arrows_mobile": true,
+            "arrows_position": "sides",
+            "max_width": 1100,
+            "corner_styling": "soft",
+            "header_text_color": "#000000",
+            "text_color": "#000000",
+            "card_color": "#f9f9f9",
+            "stars_color": "",
+            "arrows_color": "#000000",
+            "transition_speed": 5,
+            "header_text": "Customers are saying",
+            "show_average_rating": true,
+            "rating_display": "default"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_cards_carousel_96G3AB"
+      ],
+      "settings": {}
+    },
+    "17846019396b855ac5": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_featured_carousel_4FqgAF": {
+          "type": "shopify://apps/judge-me-reviews/blocks/featured_carousel/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "disabled": true,
+          "settings": {
+            "maxwidth": 1080
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_featured_carousel_4FqgAF"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "slideshow_tyrRgz",
+    "section_a4zVXh",
+    "marquee_cbrgCX",
+    "media_gallery_d6yh4R",
+    "collection_list_QeEfA8",
+    "featured_collection_K6caLk",
+    "section_XMawhC",
+    "collection_list_LkpWC6",
+    "featured_collection_GVGEaj",
+    "section_iTBhAk",
+    "collection_list_Vk78fr",
+    "featured_collection_9eywea",
+    "178460108882e7518b",
+    "17846019396b855ac5"
+  ]
+}

@@ -1,0 +1,25 @@
+class RecentSalePopup extends HTMLElement{constructor(){super();this.productList=this.getAttribute('data-product-list');this.timeToShow=parseInt(this.getAttribute('data-time-to-show'))||10;this.timeAppear=parseInt(this.getAttribute('data-time-appear'))||10;this.randomHours=this.getAttribute('data-random-hours');this.customerList=this.getAttribute('data-customer-list');this.locationList=this.getAttribute('data-location-list');this.showOnMobile=this.getAttribute('data-show-on-mobile');this.isVisible=!1;this.currentTimeout=null;this.progressInterval=null;this.init()}
+init(){this.products=this.parseProductList();this.customers=this.parseArray(this.customerList);this.locations=this.parseArray(this.locationList);this.timeOptions=this.parseArray(this.randomHours);this.showNotification=this.showNotification.bind(this);this.hideNotification=this.hideNotification.bind(this);this.closePopup=this.closePopup.bind(this);this.addEventListener('click',this.closePopup);if(window.innerWidth>750){this.startNotificationCycle()}
+if(window.innerWidth<=749&&this.showOnMobile){this.startNotificationCycle()}}
+parseProductList(){const productItems=this.querySelectorAll('.recent-sale-product-item');if(productItems.length>0){return Array.from(productItems).map(item=>({title:item.getAttribute('data-product-title')||'',url:item.getAttribute('data-product-url')||'#',image:item.getAttribute('data-product-image')||'',alt:item.getAttribute('data-product-alt')||''}))}
+if(this.productList){try{const products=JSON.parse(this.productList);return products.map(product=>({title:product.title||'',url:product.url||'#',image:product.featured_image||product.images?.[0]||'',alt:product.title||''}))}catch(e){console.warn('Could not parse product list:',e)}}
+return[]}
+parseArray(str){if(!str)return[];let separator='|';if(str.includes(','))separator=',';if(str.includes(';'))separator=';';const items=str.split(separator).map(item=>item.trim()).filter(item=>item&&item.length>0);return items}
+getRandomItem(array){if(!array||array.length===0)return'';return array[Math.floor(Math.random()*array.length)]}
+getRandomTime(){const timeOption=this.getRandomItem(this.timeOptions);if(!timeOption)return'2 minutes ago';const match=timeOption.match(/(\d+)\s*(minute|hour|second)s?/i);if(match){const value=parseInt(match[1]);const unit=match[2].toLowerCase();return `${value} ${unit}${value > 1 ? 's' : ''} ago`}
+return timeOption}
+updateNotificationContent(){const product=this.getRandomItem(this.products);const customer=this.getRandomItem(this.customers);const location=this.getRandomItem(this.locations);const time=this.getRandomTime();const productImage=this.querySelector('.random-product-image');if(productImage){if(product.image){productImage.src=product.image;productImage.alt=product.alt||product.title||'Product'}}
+const productName=this.querySelector('.random-product-name');const productLink=this.querySelector('.recent-sale-popup-content-view a');if(productName)productName.textContent=product.title||'Product';if(productLink)productLink.href=product.url||'#';const customerElement=this.querySelector('.random-customer');if(customerElement){const customerName=customer||this.getDefaultCustomer();customerElement.textContent=customerName}
+const locationElement=this.querySelector('.random-location');if(locationElement){const locationText=location?`in ${location}`:'in Unknown Location';locationElement.textContent=locationText}
+const timeElement=this.querySelector('.random-time');if(timeElement)timeElement.textContent=time}
+getDefaultCustomer(){const defaultCustomers=['Someone'];return defaultCustomers[Math.floor(Math.random()*defaultCustomers.length)]}
+showNotification(){this.updateNotificationContent();this.classList.add('is-show');this.isVisible=!0;this.startProgressBar();this.currentTimeout=setTimeout(()=>{this.hideNotification()},this.timeAppear*1000)}
+hideNotification(){this.classList.remove('is-show');this.isVisible=!1;this.stopProgressBar();if(this.currentTimeout){clearTimeout(this.currentTimeout);this.currentTimeout=null}
+this.currentTimeout=setTimeout(()=>{this.showNotification()},this.timeToShow*1000)}
+startProgressBar(){const progressBar=this.querySelector('.recent-sale-popup-progress-bar');if(!progressBar)return;progressBar.style.width='0%';progressBar.style.transition='none';setTimeout(()=>{progressBar.style.transition=`width ${this.timeAppear}s linear`;progressBar.style.width='100%'},10)}
+stopProgressBar(){const progressBar=this.querySelector('.recent-sale-popup-progress-bar');if(progressBar){progressBar.style.transition='none';progressBar.style.width='0%'}}
+startNotificationCycle(){setTimeout(()=>{this.showNotification()},this.timeToShow*1000)}
+closePopup(event){if(event.target.closest('.recent-sale-popup-close')){event.preventDefault();this.hideNotification();if(this.currentTimeout){clearTimeout(this.currentTimeout);this.currentTimeout=null}}}
+disconnectedCallback(){if(this.currentTimeout){clearTimeout(this.currentTimeout)}
+if(this.progressInterval){clearInterval(this.progressInterval)}}}
+if(!customElements.get('recent-sale-popup'))customElements.define('recent-sale-popup',RecentSalePopup)

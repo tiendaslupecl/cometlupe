@@ -1,0 +1,49 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-cart",
+      "settings": {}
+    },
+    "lupe_sug": {
+      "type": "lupe-cart-sugerencias",
+      "settings": {}
+    },
+    "17879281526c33b9a3": {
+      "type": "apps",
+      "blocks": {
+        "blue_express_pickup_blue_aMFe4A": {
+          "type": "shopify://apps/blue-express/blocks/pickup_blue/26138e3a-a8c3-4fea-bd08-3a91b6bc16f3",
+          "settings": {
+            "titulo": "¿Prefieres retirar en un Punto Blue? Elige tu punto (opcional)",
+            "keyGoogle": "AIzaSyBRjoyhfkKrkZo61nnhriz8HQY_X9p2y7Y",
+            "idSeller": "68f13c0820e01c20c0035563",
+            "text_color": "#FCFCFC",
+            "button_background": "#1773B0",
+            "icon_color": "#FCFCFC",
+            "outline_color": "#1773B0"
+          }
+        }
+      },
+      "block_order": [
+        "blue_express_pickup_blue_aMFe4A"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "lupe_sug",
+    "17879281526c33b9a3"
+  ]
+}

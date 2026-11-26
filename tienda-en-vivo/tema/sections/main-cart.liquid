@@ -1,0 +1,353 @@
+{%- comment -%}
+  Carrito Tiendas Lupe (v3, 14-oct-2026: carrito vacio con buscador y categorias)
+  - Un solo llamado a la accion: "Pagar ahora" arriba en movil, sticky en escritorio
+  - Un solo bloque de envio: barra de envio gratis + calculadora plegada
+  - Cantidades con - / + sin recargar
+  Para cambiar el umbral de envio gratis edita UMBRAL_CLP. TOPE_CLP = 0: desde el 14-oct-2026
+  no hay descuento automatico de envio; el envio gratis son las tarifas "gratis sobre $49.900"
+  del perfil general. Telas y maquinas (perfil propio) no tienen envio gratis.
+{%- endcomment -%}
+
+{%- assign UMBRAL_CLP = 49900 -%}
+{%- assign TOPE_CLP = 0 -%}
+{%- assign umbral_cents = UMBRAL_CLP | times: 100 -%}
+{%- assign falta_cents = umbral_cents | minus: cart.total_price -%}
+{%- assign n_excl = 0 -%}
+{%- for item in cart.items -%}
+  {%- if item.product.type == 'Máquinas' or item.product.tags contains 'cat-tela' -%}{%- assign n_excl = n_excl | plus: 1 -%}{%- endif -%}
+{%- endfor -%}
+
+<style>
+  .lc-cart { max-width: 960px; margin: 0 auto; padding: 28px 20px 56px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1a1a1a; }
+  .lc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 18px; }
+  .lc-cart h1 { font-size: 22px; font-weight: 800; margin: 0; }
+  .lc-head a { font-size: 13px; color: #666; text-decoration: none; white-space: nowrap; }
+  .lc-head a:hover { color: #ff6b35; }
+  .lc-cart-empty { text-align: center; padding: 36px 0 24px; max-width: 620px; margin: 0 auto; }
+  .lc-cart-empty p { font-size: 15px; color: #555; margin: 0 0 18px; line-height: 1.5; }
+  .lc-empty-search { display: flex; gap: 8px; margin: 0 0 18px; }
+  .lc-empty-search input { flex: 1; min-width: 0; height: 48px; padding: 0 16px; border: 1px solid #d9cfbf; border-radius: 999px; font-size: 16px; font-family: inherit; background: #fff; color: #1a1a1a; }
+  .lc-empty-search input:focus { outline: 2px solid #4f7181; outline-offset: 1px; border-color: #4f7181; }
+  .lc-empty-search button { height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: #4f7181; color: #fff; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; }
+  .lc-empty-cats { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 22px; }
+  .lc-empty-cats a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #f4efe6; border: 1px solid #e8ddcc; border-radius: 999px; color: #241b16; font-size: 14px; font-weight: 600; text-decoration: none; }
+  .lc-empty-cats a:hover { background: #e8ddcc; }
+  .lc-empty-cta { display: inline-block; color: #4f7181; font-weight: 700; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; padding: 10px; }
+  body:has(.lc-cart-empty) [id$="__17879281526c33b9a3"] { display: none !important; }
+
+  .lc-freeship { display: flex; align-items: center; gap: 12px; background: #fff6f2; border: 1px solid #ffd9c9; border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; font-size: 13.5px; color: #7a3714; }
+  .lc-freeship.is-done { background: #eefaf1; border-color: #bfe6cb; color: #1c6b37; }
+  .lc-freeship b { font-weight: 700; }
+  .lc-freeship-text { flex: 1; min-width: 0; }
+  .lc-freeship-bar { height: 6px; border-radius: 999px; background: #ffe2d5; margin-top: 8px; overflow: hidden; }
+  .lc-freeship.is-done .lc-freeship-bar { background: #cfeed9; }
+  .lc-freeship small { display: block; margin-top: 5px; font-size: 11.5px; opacity: .75; }
+  .lc-freeship-fill { height: 100%; background: #ff6b35; border-radius: 999px; transition: width .3s; }
+  .lc-freeship.is-done .lc-freeship-fill { background: #2f9e5c; }
+
+  .lc-cart-grid { display: grid; grid-template-columns: 1fr 340px; gap: 28px; align-items: start; }
+  .lc-cart-items { display: flex; flex-direction: column; gap: 12px; }
+  .lc-cart-item { display: flex; gap: 14px; background: #fff; border: 1px solid #e8e8e8; border-radius: 12px; padding: 14px; transition: opacity .15s; }
+  .lc-cart-item img { width: 76px; height: 76px; object-fit: contain; border-radius: 8px; background: #fafaf9; flex-shrink: 0; }
+  .lc-cart-item-body { flex: 1; min-width: 0; }
+  .lc-cart-item-title { font-size: 14px; font-weight: 600; color: #1a1a1a; margin: 0 0 3px; text-decoration: none; display: block; line-height: 1.3; }
+  .lc-cart-item-variant { font-size: 12px; color: #888; margin-bottom: 8px; }
+  .lc-cart-item-price { font-size: 14px; font-weight: 700; color: #1a1a1a; }
+  .lc-cart-item-remove { font-size: 12px; color: #999; background: none; border: 0; cursor: pointer; padding: 8px 4px; font-family: inherit; margin-left: auto; }
+  .lc-cart-item-remove:hover { color: #e85c28; }
+  .lc-qty { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .lc-qty-box { display: inline-flex; align-items: center; border: 1px solid #e0e0e0; border-radius: 999px; overflow: hidden; background: #fff; }
+  .lc-qty-btn { width: 40px; height: 40px; border: 0; background: none; font-size: 20px; line-height: 1; color: #1a1a1a; cursor: pointer; font-family: inherit; display: flex; align-items: center; justify-content: center; }
+  .lc-qty-btn:hover { background: #f5f5f5; }
+  .lc-qty-num { min-width: 34px; text-align: center; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .lc-cart.is-busy { opacity: .55; pointer-events: none; }
+
+  .lc-summary { background: #fafaf9; border: 1px solid #e8e8e8; border-radius: 14px; padding: 20px; position: sticky; top: 20px; }
+  .lc-summary-row { display: flex; justify-content: space-between; font-size: 14px; color: #555; margin-bottom: 8px; }
+  .lc-summary-total { display: flex; justify-content: space-between; align-items: baseline; font-size: 18px; font-weight: 800; color: #1a1a1a; padding-top: 12px; border-top: 1px solid #e8e8e8; margin-top: 10px; }
+  .lc-summary-total small { font-size: 12px; font-weight: 400; color: #999; }
+  .lc-checkout-btn { display: block; width: 100%; background: #ff6b35; color: #fff; border: none; border-radius: 24px; padding: 15px; margin-top: 16px; font-size: 16px; font-weight: 700; cursor: pointer; text-align: center; text-decoration: none; font-family: inherit; box-sizing: border-box; }
+  .lc-checkout-btn:hover { background: #e85c28; }
+  .lc-trust { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 10px; font-size: 12px; color: #777; text-align: center; }
+  .lc-trust svg { width: 13px; height: 13px; flex-shrink: 0; }
+  .lc-opciones { margin-top: 14px; padding-top: 12px; border-top: 1px solid #e8e8e8; font-size: 13px; color: #555; line-height: 1.55; }
+  .lc-opciones a { color: #1a1a1a; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+  .lc-opciones a:hover { color: #ff6b35; }
+
+  .lc-ship { margin-top: 12px; }
+  .lc-ship summary { cursor: pointer; font-size: 13px; color: #555; list-style: none; display: flex; align-items: center; gap: 6px; padding: 6px 0; }
+  .lc-ship summary::-webkit-details-marker { display: none; }
+  .lc-ship summary::before { content: '+'; font-weight: 700; width: 14px; }
+  .lc-ship[open] summary::before { content: '\2013'; }
+  .lc-ship select { width: 100%; margin-top: 6px; padding: 10px 12px; border: 1px solid #e0e0e0; border-radius: 8px; font-size: 14px; font-family: inherit; background: #fff; color: #1a1a1a; }
+  .lc-ship-out { margin-top: 8px; font-size: 13px; color: #555; }
+  .lc-ship-out div { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; }
+  .lc-ship-out .lc-free { color: #2f9e5c; font-weight: 700; }
+  .lc-ship-out .lc-was { color: #aaa; text-decoration: line-through; font-weight: 400; margin-right: 6px; }
+  .lc-ship-msg { font-size: 12px; color: #999; }
+
+  .lc-pesado { background: #fffbe6; border: 1px solid #f0e0a0; border-radius: 10px; padding: 11px 13px; margin-top: 12px; font-size: 12px; color: #6b5310; line-height: 1.45; }
+
+  @media (max-width: 700px) {
+    .lc-cart { padding: 20px 16px 48px; }
+    .lc-cart-grid { grid-template-columns: 1fr; gap: 18px; }
+    .lc-summary { order: -1; position: static; padding: 16px; }
+    .lc-qty-btn { width: 44px; height: 44px; }
+    .lc-checkout-btn { padding: 16px; }
+  }
+</style>
+
+<div class="lc-cart"
+     data-lc-cart
+     data-subtotal="{{ cart.total_price | divided_by: 100 }}"
+     data-umbral="{{ UMBRAL_CLP }}"
+     data-tope="{{ TOPE_CLP }}">
+
+  {% if cart.item_count == 0 %}
+    <h1>Tu carrito</h1>
+    <div class="lc-cart-empty">
+      <p>Tu carrito est&aacute; vac&iacute;o. Busca lo que necesitas o parte por una categor&iacute;a:</p>
+      <form class="lc-empty-search" action="{{ routes.search_url }}" method="get" role="search">
+        <input type="search" name="q" placeholder="Ej: hilo overlock, aguja 90, el&aacute;stico" aria-label="Buscar productos" enterkeyhint="search" autocomplete="off">
+        <input type="hidden" name="type" value="product">
+        <input type="hidden" name="options[prefix]" value="last">
+        <button type="submit">Buscar</button>
+      </form>
+      <nav class="lc-empty-cats" aria-label="Categor&iacute;as">
+        <a href="/collections/hilos-costura-chile">Hilos</a>
+        <a href="/collections/aguja-maquina-casera">Agujas</a>
+        <a href="/collections/elasticos-costura-chile">El&aacute;sticos</a>
+        <a href="/collections/cintas-lona-espiga-costura-chile">Cintas</a>
+        <a href="/collections/pies-prensatelas">Prensatelas</a>
+        <a href="/collections/cierres-broches-velcros-costura-chile">Cierres y velcros</a>
+        <a href="/collections/pasamaneria">Pasamaner&iacute;a</a>
+        <a href="/collections/telas">Telas</a>
+      </nav>
+      <a class="lc-empty-cta" href="/collections/top-65-favoritos">Ver lo m&aacute;s vendido &rarr;</a>
+    </div>
+  {% else %}
+
+    <div class="lc-head">
+      <h1>Tu carrito <span style="font-weight:400;color:#888;font-size:16px;">({{ cart.item_count }})</span></h1>
+      <a href="/collections/top-65-favoritos">&larr; Seguir comprando</a>
+    </div>
+
+    {% if n_excl > 0 %}
+      <div class="lc-freeship">
+        <div class="lc-freeship-text">
+          {% if n_excl == cart.items.size %}Telas y m&aacute;quinas no tienen env&iacute;o gratis: el env&iacute;o se calcula al pagar seg&uacute;n peso y regi&oacute;n.{% else %}Tu carro tiene telas o m&aacute;quinas, que no tienen env&iacute;o gratis: el env&iacute;o del pedido se calcula al pagar seg&uacute;n peso y regi&oacute;n.{% endif %}
+          <b>Retiro gratis en Independencia 395.</b>
+        </div>
+      </div>
+    {% elsif falta_cents > 0 %}
+      {%- assign pct = cart.total_price | times: 100 | divided_by: umbral_cents -%}
+      <div class="lc-freeship">
+        <div class="lc-freeship-text">
+          Agrega <b>{{ falta_cents | money }}</b> m&aacute;s y el <b>env&iacute;o es gratis</b> a todo Chile.
+          <div class="lc-freeship-bar"><div class="lc-freeship-fill" style="width: {{ pct }}%"></div></div>
+        </div>
+      </div>
+    {% else %}
+      <div class="lc-freeship is-done">
+        <div class="lc-freeship-text">
+          &#10003; <b>Tienes env&iacute;o gratis a todo Chile.</b> Elige la opci&oacute;n &laquo;gratis sobre $49.900&raquo; al pagar.
+          <div class="lc-freeship-bar"><div class="lc-freeship-fill" style="width:100%"></div></div>
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="lc-cart-grid">
+      <div class="lc-cart-items">
+        {% for item in cart.items %}
+          <div class="lc-cart-item" data-line="{{ forloop.index }}">
+            <a href="{{ item.url }}"><img src="{{ item.image | img_url: '200x200', crop: 'center' }}" alt="{{ item.title | escape }}"></a>
+            <div class="lc-cart-item-body">
+              <a class="lc-cart-item-title" href="{{ item.url }}">{{ item.product.title }}</a>
+              {% unless item.variant.title == 'Default Title' %}
+                <div class="lc-cart-item-variant">{{ item.variant.title }}</div>
+              {% endunless %}
+              <div class="lc-cart-item-price">{{ item.final_line_price | money }}</div>
+              <div class="lc-qty">
+                <div class="lc-qty-box">
+                  <button type="button" class="lc-qty-btn" data-lc-menos aria-label="Quitar uno">&minus;</button>
+                  <span class="lc-qty-num">{{ item.quantity }}</span>
+                  <button type="button" class="lc-qty-btn" data-lc-mas aria-label="Agregar uno">+</button>
+                </div>
+                <button type="button" class="lc-cart-item-remove" data-lc-quitar>Eliminar</button>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="lc-summary">
+        {% if cart.total_discount > 0 %}
+          <div class="lc-summary-row"><span>Productos</span><span>{{ cart.original_total_price | money }}</span></div>
+          <div class="lc-summary-row" style="color:#25a244;"><span>Descuento</span><span>-{{ cart.total_discount | money }}</span></div>
+        {% endif %}
+        <div class="lc-summary-total"><span>Total</span><span>{{ cart.total_price | money }} <small>IVA incl.</small></span></div>
+
+        <a class="lc-checkout-btn" href="/checkout">Pagar ahora</a>
+        <div class="lc-trust">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Pago seguro con Webpay, Mercado Pago o transferencia · hasta 3 cuotas sin inter&eacute;s
+        </div>
+
+        <div class="lc-opciones">
+          Env&iacute;o a domicilio, <a href="#shopify-section-{{ section.id | replace: '__main', '__17879281526c33b9a3' }}">Punto Blue</a> o <b>retiro gratis</b> en Independencia 395: lo eliges al pagar.
+          <details class="lc-ship">
+            <summary>&iquest;Cu&aacute;nto cuesta el env&iacute;o a mi regi&oacute;n?</summary>
+            <select data-lc-region aria-label="Elige tu regi&oacute;n">
+              <option value="">Elige tu regi&oacute;n</option>
+              <option value="Santiago">Regi&oacute;n Metropolitana</option>
+              <option value="Valpara&iacute;so">Valpara&iacute;so</option>
+              <option value="O&#39;Higgins">O&#39;Higgins</option>
+              <option value="Maule">Maule</option>
+              <option value="&Ntilde;uble">&Ntilde;uble</option>
+              <option value="Biob&iacute;o">Biob&iacute;o</option>
+              <option value="Araucan&iacute;a">Araucan&iacute;a</option>
+              <option value="Los R&iacute;os">Los R&iacute;os</option>
+              <option value="Los Lagos">Los Lagos</option>
+              <option value="Coquimbo">Coquimbo</option>
+              <option value="Atacama">Atacama</option>
+              <option value="Antofagasta">Antofagasta</option>
+              <option value="Tarapac&aacute;">Tarapac&aacute;</option>
+              <option value="Arica and Parinacota">Arica y Parinacota</option>
+              <option value="Ays&eacute;n">Ays&eacute;n</option>
+              <option value="Magallanes">Magallanes</option>
+            </select>
+            <div class="lc-ship-out" data-lc-tarifas></div>
+          </details>
+        </div>
+
+        {% if cart.total_weight > 50000 %}
+          <div class="lc-pesado">
+            <b>&#9888; M&aacute;s de 50 kg.</b> Puede que lo enviemos en varios paquetes. Si eso cambia el costo, te avisamos antes de despachar.
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+</div>
+
+<script>
+(function () {
+  if (window.__lcCartInit) return;
+  window.__lcCartInit = true;
+
+  var raiz = function () { return document.querySelector('[data-lc-cart]'); };
+  function guardar(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function leer(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function pesos(n) { return '$' + Math.round(n).toLocaleString('es-CL'); }
+  function ocupado(si) { var r = raiz(); if (r) r.classList.toggle('is-busy', !!si); }
+
+  function restaurarRegion() {
+    var reg = leer('lc_region');
+    var sel = document.querySelector('[data-lc-region]');
+    if (reg && sel) {
+      sel.value = reg;
+      var det = sel.closest('details');
+      if (det) det.open = true;
+      cotizar(reg);
+    }
+  }
+
+  async function cambiar(linea, cantidad) {
+    ocupado(true);
+    try {
+      var res = await fetch('/cart/change.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ line: linea, quantity: cantidad, sections: 'main', sections_url: '/cart' })
+      });
+      var data = await res.json();
+      var html = data.sections && data.sections.main;
+      if (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        var nuevo = doc.querySelector('[data-lc-cart]');
+        var viejo = raiz();
+        if (nuevo && viejo) {
+          viejo.replaceWith(nuevo);
+          restaurarRegion();
+          document.dispatchEvent(new CustomEvent('cart:updated'));
+          return;
+        }
+      }
+      location.reload();
+    } catch (e) {
+      location.reload();
+    } finally {
+      ocupado(false);
+    }
+  }
+
+  async function cotizar(provincia) {
+    var out = document.querySelector('[data-lc-tarifas]');
+    var r = raiz();
+    if (!out || !r || !provincia) { if (out) out.innerHTML = ''; return; }
+    out.innerHTML = '<span class="lc-ship-msg">Calculando&hellip;</span>';
+    var sub = parseInt(r.getAttribute('data-subtotal'), 10) || 0;
+    var umbral = parseInt(r.getAttribute('data-umbral'), 10) || 0;
+    var tope = parseInt(r.getAttribute('data-tope'), 10) || 0;
+    try {
+      var url = '/cart/shipping_rates.json?shipping_address%5Bcountry%5D=Chile&shipping_address%5Bprovince%5D=' + encodeURIComponent(provincia);
+      var res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+      var data = await res.json();
+      var tarifas = data.shipping_rates || [];
+      if (!tarifas.length) {
+        out.innerHTML = '<span class="lc-ship-msg">No hay env&iacute;os disponibles para esa regi&oacute;n con este carrito.</span>';
+        return;
+      }
+      // Una linea por servicio: junta la tarifa normal con su version "gratis / precio especial sobre $49.900"
+      // y muestra el precio que de verdad se paga (el descuento deja en $0 las tarifas hasta el tope).
+      var porServicio = {};
+      tarifas.forEach(function (t) {
+        var precio = parseFloat(t.price) || 0;
+        var base = String(t.name || '').replace(/\s*·\s*(gratis|precio especial)\s+sobre\s+\$?[\d.]+\s*$/i, '').trim();
+        var paga = (precio === 0 || (sub >= umbral && precio <= tope)) ? 0 : precio;
+        var s = porServicio[base];
+        if (!s) { s = porServicio[base] = { nombre: base, paga: paga, normal: 0 }; }
+        if (paga < s.paga) { s.paga = paga; }
+        if (base === t.name && precio > s.normal) { s.normal = precio; }
+      });
+      var filas = Object.keys(porServicio).map(function (k) { return porServicio[k]; });
+      filas.sort(function (x, y) { return x.paga - y.paga; });
+      var html = filas.map(function (s) {
+        var der = s.paga === 0
+          ? '<span>' + (s.normal > 0 ? '<span class="lc-was">' + pesos(s.normal) + '</span>' : '') + '<span class="lc-free">Gratis</span></span>'
+          : '<span>' + pesos(s.paga) + '</span>';
+        return '<div><span>' + s.nombre + '</span>' + der + '</div>';
+      }).join('');
+      html += '<div><span>Retiro en tienda (Independencia 395)</span><span class="lc-free">Gratis</span></div>';
+      out.innerHTML = html;
+    } catch (e) {
+      out.innerHTML = '<span class="lc-ship-msg">No se pudo calcular ahora. Lo ver&aacute;s al pagar.</span>';
+    }
+  }
+
+  document.addEventListener('click', function (ev) {
+    var fila = ev.target.closest('[data-line]');
+    if (!fila) return;
+    var linea = parseInt(fila.getAttribute('data-line'), 10);
+    var num = fila.querySelector('.lc-qty-num');
+    var actual = num ? parseInt(num.textContent.trim(), 10) : 1;
+    if (ev.target.closest('[data-lc-mas]')) { ev.preventDefault(); cambiar(linea, actual + 1); }
+    else if (ev.target.closest('[data-lc-menos]')) { ev.preventDefault(); cambiar(linea, Math.max(0, actual - 1)); }
+    else if (ev.target.closest('[data-lc-quitar]')) { ev.preventDefault(); cambiar(linea, 0); }
+  });
+
+  document.addEventListener('change', function (ev) {
+    var sel = ev.target.closest('[data-lc-region]');
+    if (!sel) return;
+    guardar('lc_region', sel.value);
+    cotizar(sel.value);
+  });
+
+  if (document.readyState !== 'loading') { restaurarRegion(); }
+  else { document.addEventListener('DOMContentLoaded', restaurarRegion); }
+})();
+</script>
+
+{% schema %}
+{ "name": "Carrito", "settings": [] }
+{% endschema %}

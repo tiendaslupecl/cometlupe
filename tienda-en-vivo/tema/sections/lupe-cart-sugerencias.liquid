@@ -1,0 +1,112 @@
+{%- comment -%}
+  Lupe (13-oct-2026): "Completa tu pedido y el envio es gratis".
+  Seccion independiente del carrito: si algo falla aqui, el carrito y el boton
+  de pago (sections/main-cart.liquid) no se tocan ni se ven afectados.
+  Solo aparece cuando falta para el envio gratis y el carro no tiene telas ni maquinas
+  (esas no tienen envio gratis desde el 14-oct-2026). Para quitarla basta sacarla
+  de templates/cart.json. Mantener UMBRAL_CLP igual al de main-cart.liquid.
+{%- endcomment -%}
+{%- assign UMBRAL_CLP = 49900 -%}
+{%- assign umbral_cents = UMBRAL_CLP | times: 100 -%}
+{%- assign falta_cents = umbral_cents | minus: cart.total_price -%}
+{%- assign n_excl = 0 -%}
+{%- for item in cart.items -%}
+  {%- if item.product.type == 'Máquinas' or item.product.tags contains 'cat-tela' -%}{%- assign n_excl = n_excl | plus: 1 -%}{%- endif -%}
+{%- endfor -%}
+{%- assign lc_sug_on = false -%}
+{%- if cart.item_count > 0 and falta_cents > 0 and n_excl == 0 -%}{%- assign lc_sug_on = true -%}{%- endif -%}
+
+<style>
+  .lc-sug-wrap { max-width: 960px; margin: -32px auto 0; padding: 0 20px 28px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1a1a1a; box-sizing: border-box; }
+  .lc-sug-wrap * { box-sizing: border-box; }
+  .lc-sug { background: #fff; border: 1px dashed #e0d6c8; border-radius: 12px; padding: 14px; }
+  .lc-sug-t { font-size: 14px; font-weight: 700; color: #1a1a1a; margin: 0 0 2px; line-height: 1.3; }
+  .lc-sug-s { font-size: 12.5px; color: #777; margin: 0 0 10px; line-height: 1.4; }
+  .lc-sug-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .lc-sug-item { display: flex; align-items: center; gap: 10px; border: 1px solid #eee; border-radius: 10px; padding: 8px; min-width: 0; background: #fff; }
+  .lc-sug-item img { width: 52px; height: 52px; object-fit: contain; border-radius: 6px; background: #fafaf9; flex-shrink: 0; display: block; }
+  .lc-sug-body { flex: 1; min-width: 0; }
+  .lc-sug-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 12.5px; line-height: 1.3; color: #1a1a1a; text-decoration: none; }
+  .lc-sug-price { font-size: 13px; font-weight: 700; color: #1a1a1a; margin-top: 2px; }
+  .lc-sug-item form { margin: 0; flex-shrink: 0; }
+  .lc-sug-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 14px; border: 1px solid #ff6b35; border-radius: 999px; background: #fff; color: #c94a1c; font-size: 13px; font-weight: 700; font-family: inherit; line-height: 1; cursor: pointer; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+  .lc-sug-btn:hover { background: #ff6b35; color: #fff; }
+  @media (max-width: 700px) {
+    .lc-sug-wrap { margin-top: -28px; padding: 0 16px 24px; }
+    .lc-sug-list { grid-template-columns: 1fr; }
+    .lc-sug-btn { min-height: 44px; }
+  }
+</style>
+
+<div data-lc-sug-root data-section-id="{{ section.id }}">
+  {%- if lc_sug_on -%}
+    {%- capture lc_en_carro -%}{%- for item in cart.items -%},{{ item.product_id }},{%- endfor -%}{%- endcapture -%}
+    {%- assign lc_n_sug = 0 -%}
+    {%- capture lc_sug_html -%}
+      {%- for p in collections['top-65-favoritos'].products limit: 50 -%}
+        {%- if lc_n_sug >= 4 -%}{%- break -%}{%- endif -%}
+        {%- assign lc_clave = p.id | prepend: ',' | append: ',' -%}
+        {%- if lc_en_carro contains lc_clave -%}{%- continue -%}{%- endif -%}
+        {%- unless p.available -%}{%- continue -%}{%- endunless -%}
+        {%- if p.type == 'Máquinas' or p.tags contains 'cat-tela' -%}{%- continue -%}{%- endif -%}
+        {%- assign lc_n_sug = lc_n_sug | plus: 1 -%}
+        <div class="lc-sug-item">
+          {%- if p.featured_image -%}
+            <a href="{{ p.url }}" tabindex="-1" aria-hidden="true"><img src="{{ p.featured_image | image_url: width: 160 }}" alt="" width="52" height="52" loading="lazy"></a>
+          {%- endif -%}
+          <div class="lc-sug-body">
+            <a class="lc-sug-name" href="{{ p.url }}">{{ p.title | split: ' — ' | first | escape }}</a>
+            <div class="lc-sug-price">{% if p.price_varies %}Desde {% endif %}{{ p.price | money }}</div>
+          </div>
+          {%- if p.has_only_default_variant -%}
+            <form method="post" action="{{ routes.cart_add_url }}">
+              <input type="hidden" name="id" value="{{ p.selected_or_first_available_variant.id }}">
+              <input type="hidden" name="quantity" value="1">
+              <button type="submit" class="lc-sug-btn" aria-label="Agregar {{ p.title | escape }}">Agregar</button>
+            </form>
+          {%- else -%}
+            <a class="lc-sug-btn" href="{{ p.url }}" aria-label="Ver opciones de {{ p.title | escape }}">Ver opciones</a>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if lc_n_sug > 0 -%}
+      <div class="lc-sug-wrap">
+        <div class="lc-sug">
+          <p class="lc-sug-t">Completa tu pedido y el env&iacute;o es gratis</p>
+          <p class="lc-sug-s">Te faltan {{ falta_cents | money }}. Lo m&aacute;s vendido de la tienda:</p>
+          <div class="lc-sug-list">{{ lc_sug_html }}</div>
+        </div>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+</div>
+
+<script>
+(function () {
+  if (window.__lcSugInit) return;
+  window.__lcSugInit = true;
+  function raiz() { return document.querySelector('[data-lc-sug-root]'); }
+  function vaciar() { var r = raiz(); if (r) r.innerHTML = ''; }
+  document.addEventListener('cart:updated', function () {
+    var r = raiz();
+    if (!r) return;
+    var id = r.getAttribute('data-section-id');
+    if (!id || !window.fetch || !window.DOMParser) { vaciar(); return; }
+    fetch('/cart?sections=' + encodeURIComponent(id), { headers: { 'Accept': 'application/json' } })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) {
+        var html = data && data[id];
+        var nuevo = html ? new DOMParser().parseFromString(html, 'text/html').querySelector('[data-lc-sug-root]') : null;
+        var actual = raiz();
+        if (!actual) return;
+        actual.innerHTML = nuevo ? nuevo.innerHTML : '';
+      })
+      .catch(vaciar);
+  });
+})();
+</script>
+
+{% schema %}
+{ "name": "Completa tu pedido", "settings": [] }
+{% endschema %}

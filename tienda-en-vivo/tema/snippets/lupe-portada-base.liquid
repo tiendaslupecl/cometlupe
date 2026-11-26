@@ -1,0 +1,23 @@
+{%- comment -%} Estilos base de la portada Lupe (variables, botones, tipografía). Se carga una vez desde el bloque de categorías. {%- endcomment -%}
+<style>
+.lupe{--cream:#f4efe6;--sand:#e8ddcc;--sky:#b9cbd4;--petrol:#4f7181;--petrol2:#3f5c69;--ink:#241b16;--ink2:rgba(36,27,22,.7);--ink3:rgba(36,27,22,.5);--olive:#6b7051;--line:#d6c9b5;--line2:rgba(36,27,22,.3);--orange:#ff6b35;--orange2:#e85a26;--paper:#fbf8f2;--milk:#fff8ef;--milk80:rgba(255,248,239,.8);--milk60:rgba(255,248,239,.6);--milk22:rgba(255,248,239,.22);--fh:var(--font-heading--family,Cardo,serif);--fb:var(--font-body--family,Jost,sans-serif);font-family:var(--fb);color:var(--ink);line-height:1.6;font-size:1.5rem}
+.lupe *,.lupe *::before,.lupe *::after{box-sizing:border-box}
+.lupe{width:100%;display:block}
+.layout-panel-flex>div:has(>.spacing>.lupe),.section-content-wrapper>div:has(>.spacing>.lupe){width:100%;max-width:100%;flex:0 0 auto}
+.lupe a{color:inherit;text-decoration:none}
+.lupe h1,.lupe h2,.lupe h3{font-family:var(--fh);font-weight:400;margin:0;line-height:1.1;letter-spacing:-.01em;text-transform:none}
+.lupe h2{font-size:2.8rem}
+.lupe .lupe-in{max-width:140rem;margin:0 auto;padding:0 2rem}
+.lupe .lupe-eyebrow{display:block;font-family:var(--fb);font-weight:500;font-size:1.2rem;letter-spacing:.12em;text-transform:uppercase;color:var(--petrol);margin:0 0 1.2rem}
+.lupe .lupe-btn{display:inline-flex;align-items:center;justify-content:center;gap:.8rem;font-family:var(--fb);font-weight:500;padding:0 2.4rem;height:4.8rem;border-radius:15px;font-size:1.5rem;line-height:1;border:1.5px solid transparent;cursor:pointer;white-space:nowrap;text-transform:none;letter-spacing:0;transition:background-color .15s,color .15s,border-color .15s}
+.lupe .lupe-btn.p{background:var(--orange);color:#fff}.lupe .lupe-btn.p:hover{background:var(--orange2);color:#fff}
+.lupe .lupe-btn.o{background:transparent;color:var(--ink);border-color:var(--line2)}.lupe .lupe-btn.o:hover{border-color:var(--ink)}
+.lupe .lupe-btn.k{background:var(--petrol);color:var(--milk)}.lupe .lupe-btn.k:hover{background:var(--petrol2);color:#fff}
+.lupe .lupe-link{font-weight:500;color:var(--petrol);border-bottom:1px solid currentColor;padding-bottom:.2rem;white-space:nowrap}
+.lupe .lupe-sh{display:flex;align-items:baseline;justify-content:space-between;gap:1.6rem;margin-bottom:2.4rem}
+.lupe .lupe-sh p{margin:.8rem 0 0;color:var(--ink2);font-size:1.45rem;max-width:48ch}
+.lupe .lupe-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.lupe .lupe-lead{color:var(--ink2);font-size:1.55rem;margin:0}
+@media(min-width:990px){.lupe h2{font-size:3.4rem}.lupe .lupe-in{padding:0 4.8rem}}
+@media(min-width:1400px){.lupe h2{font-size:3.8rem}.lupe .lupe-in{padding:0 5.6rem}}
+</style>

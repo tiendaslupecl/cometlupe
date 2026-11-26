@@ -1,0 +1,227 @@
+{%- comment -%}
+  Busqueda Tiendas Lupe (v2, 14-oct-2026)
+  - Paginacion real (antes mostraba maximo 50 resultados y sin paginas)
+  - Busqueda por palabra parcial (options[prefix]=last) y agotados al final
+  - Ordenar + filtros de Search & Discovery (si estan configurados)
+  - 2 columnas en movil, "Desde" en productos con variantes, etiqueta Agotado
+  - Sin resultados: sugerencias, categorias y WhatsApp
+{%- endcomment -%}
+{%- paginate search.results by 24 -%}
+<style>
+  .ls { max-width: 1100px; margin: 0 auto; padding: 32px 20px 60px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1a1a1a; box-sizing: border-box; }
+  .ls * { box-sizing: border-box; }
+  .ls h1 { font-size: 24px; font-weight: 800; margin: 0 0 18px; }
+  .ls-form { display: flex; gap: 8px; margin-bottom: 18px; max-width: 720px; }
+  .ls-form input[type=search] { flex: 1; min-width: 0; height: 48px; padding: 0 16px; border: 1px solid #d9cfbf; border-radius: 999px; font-size: 16px; font-family: inherit; background: #fff; color: #1a1a1a; }
+  .ls-form input[type=search]:focus { outline: 2px solid #4f7181; outline-offset: 1px; border-color: #4f7181; }
+  .ls-form button { height: 48px; background: #4f7181; color: #fff; border: none; border-radius: 999px; padding: 0 22px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .ls-form button:hover { background: #3f5d6a; }
+  .ls-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 14px; }
+  .ls-count { font-size: 13px; color: #666; margin: 0; }
+  .ls-sort { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #555; margin: 0; }
+  .ls-sort select { height: 40px; padding: 0 12px; border: 1px solid #d9cfbf; border-radius: 10px; font-size: 14px; font-family: inherit; background: #fff; color: #1a1a1a; }
+  .ls-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+  .ls-f { position: relative; }
+  .ls-f summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1px solid #e8ddcc; border-radius: 999px; background: #f4efe6; font-size: 13px; font-weight: 600; color: #241b16; }
+  .ls-f summary::-webkit-details-marker { display: none; }
+  .ls-f summary::after { content: '\25BE'; font-size: 11px; color: #4f7181; }
+  .ls-f[open] summary { background: #e8ddcc; }
+  .ls-f-list { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; min-width: 220px; max-height: 320px; overflow: auto; background: #fff; border: 1px solid #e8ddcc; border-radius: 12px; padding: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+  .ls-f-list a { display: flex; justify-content: space-between; gap: 12px; padding: 10px 10px; border-radius: 8px; font-size: 14px; color: #1a1a1a; text-decoration: none; }
+  .ls-f-list a:hover { background: #f4efe6; }
+  .ls-f-list a.is-on { font-weight: 700; color: #4f7181; }
+  .ls-f-list a.is-on::before { content: '\2713'; margin-right: 6px; }
+  .ls-f-list small { color: #999; }
+  .ls-clear { display: inline-flex; align-items: center; min-height: 40px; padding: 0 6px; font-size: 13px; color: #4f7181; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+  .ls-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; }
+  .ls-card { position: relative; border: 1px solid #e8e8e8; border-radius: 12px; overflow: hidden; background: #fff; text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: box-shadow .15s; }
+  .ls-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.07); }
+  .ls-card img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; background: #fafaf9; display: block; }
+  .ls-card-ph { width: 100%; aspect-ratio: 1 / 1; background: #f4efe6; }
+  .ls-card-body { padding: 12px 14px 14px; }
+  .ls-card-title { font-size: 13.5px; font-weight: 600; color: #1a1a1a; margin-bottom: 6px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .ls-card-price { font-size: 14px; font-weight: 700; color: #1a1a1a; }
+  .ls-card-price s { font-weight: 400; color: #999; font-size: 12.5px; margin-left: 6px; }
+  .ls-card-tag { position: absolute; top: 8px; left: 8px; background: #fff; border: 1px solid #ddd; border-radius: 999px; padding: 3px 9px; font-size: 11.5px; font-weight: 700; color: #666; }
+  .ls-card-type { font-size: 12px; color: #888; }
+  .ls-empty { text-align: center; padding: 36px 0 20px; color: #555; font-size: 15px; line-height: 1.55; max-width: 620px; margin: 0 auto; }
+  .ls-empty b { color: #1a1a1a; }
+  .ls-cats { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 18px 0; }
+  .ls-cats a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #f4efe6; border: 1px solid #e8ddcc; border-radius: 999px; color: #241b16; font-size: 14px; font-weight: 600; text-decoration: none; }
+  .ls-cats a:hover { background: #e8ddcc; }
+  .ls-wa { display: inline-block; margin-top: 6px; color: #4f7181; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .ls-pag { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 36px; }
+  .ls-pag a, .ls-pag span { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; padding: 0 12px; border: 1px solid #e5e5e5; border-radius: 10px; font-size: 14px; text-decoration: none; color: #1a1a1a; }
+  .ls-pag .is-cur { border-color: #4f7181; background: #4f7181; color: #fff; font-weight: 700; }
+  @media (max-width: 600px) {
+    .ls { padding: 20px 16px 48px; }
+    .ls h1 { font-size: 20px; margin-bottom: 14px; }
+    .ls-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .ls-card-body { padding: 10px; }
+    .ls-card-title { font-size: 13px; }
+    .ls-f-list { position: fixed; left: 16px; right: 16px; top: auto; bottom: 16px; max-height: 60vh; min-width: 0; }
+  }
+</style>
+
+{%- capture ls_cats -%}
+  <nav class="ls-cats" aria-label="Categor&iacute;as">
+    <a href="/collections/hilos-costura-chile">Hilos</a>
+    <a href="/collections/aguja-maquina-casera">Agujas</a>
+    <a href="/collections/elasticos-costura-chile">El&aacute;sticos</a>
+    <a href="/collections/cintas-lona-espiga-costura-chile">Cintas</a>
+    <a href="/collections/pies-prensatelas">Prensatelas</a>
+    <a href="/collections/repuestos-maquinas-coser-chile">Repuestos</a>
+    <a href="/collections/cierres-broches-velcros-costura-chile">Cierres y velcros</a>
+    <a href="/collections/pasamaneria">Pasamaner&iacute;a</a>
+    <a href="/collections/telas">Telas</a>
+    <a href="/collections/top-65-favoritos">Lo m&aacute;s vendido</a>
+  </nav>
+{%- endcapture -%}
+
+<div class="ls">
+  <h1>{% if search.performed %}Resultados de b&uacute;squeda{% else %}Buscar productos{% endif %}</h1>
+
+  <form action="{{ routes.search_url }}" method="get" class="ls-form" role="search">
+    <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Ej: hilo overlock, aguja 90, el&aacute;stico 3 cm" aria-label="Buscar productos" enterkeyhint="search" autocomplete="off">
+    <input type="hidden" name="type" value="product">
+    <input type="hidden" name="options[prefix]" value="last">
+    <input type="hidden" name="options[unavailable_products]" value="last">
+    <button type="submit">Buscar</button>
+  </form>
+
+  {%- if search.performed -%}
+    {%- assign ls_activos = 0 -%}
+    {%- for f in search.filters -%}{%- assign ls_activos = ls_activos | plus: f.active_values.size -%}{%- endfor -%}
+
+    {%- if search.results_count > 0 or ls_activos > 0 -%}
+      <div class="ls-bar">
+        <p class="ls-count">{{ search.results_count }} resultado{% if search.results_count != 1 %}s{% endif %} para &ldquo;{{ search.terms | escape }}&rdquo;</p>
+        <form class="ls-sort" method="get" action="{{ routes.search_url }}">
+          <input type="hidden" name="q" value="{{ search.terms | escape }}">
+          <input type="hidden" name="type" value="product">
+          <input type="hidden" name="options[prefix]" value="last">
+          <input type="hidden" name="options[unavailable_products]" value="last">
+          {%- for f in search.filters -%}
+            {%- for v in f.active_values -%}<input type="hidden" name="{{ v.param_name }}" value="{{ v.value | escape }}">{%- endfor -%}
+            {%- if f.type == 'price_range' -%}
+              {%- if f.min_value.value != blank -%}<input type="hidden" name="{{ f.min_value.param_name }}" value="{{ f.min_value.value }}">{%- endif -%}
+              {%- if f.max_value.value != blank -%}<input type="hidden" name="{{ f.max_value.param_name }}" value="{{ f.max_value.value }}">{%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+          <label for="ls-sort-by">Ordenar</label>
+          <select id="ls-sort-by" name="sort_by" onchange="this.form.submit()">
+            {%- for o in search.sort_options -%}
+              {%- case o.value -%}
+                {%- when 'relevance' -%}{%- assign ls_lbl = 'M&aacute;s relevantes' -%}
+                {%- when 'price-ascending' -%}{%- assign ls_lbl = 'Precio: menor a mayor' -%}
+                {%- when 'price-descending' -%}{%- assign ls_lbl = 'Precio: mayor a menor' -%}
+                {%- when 'created-descending' -%}{%- assign ls_lbl = 'M&aacute;s nuevos' -%}
+                {%- when 'created-ascending' -%}{%- assign ls_lbl = 'M&aacute;s antiguos' -%}
+                {%- when 'title-ascending' -%}{%- assign ls_lbl = 'Nombre: A&ndash;Z' -%}
+                {%- when 'title-descending' -%}{%- assign ls_lbl = 'Nombre: Z&ndash;A' -%}
+                {%- when 'best-selling' -%}{%- assign ls_lbl = 'M&aacute;s vendidos' -%}
+                {%- else -%}{%- assign ls_lbl = o.name -%}
+              {%- endcase -%}
+              <option value="{{ o.value }}"{% if o.value == search.sort_by %} selected{% endif %}>{{ ls_lbl }}</option>
+            {%- endfor -%}
+          </select>
+          <noscript><button type="submit">Aplicar</button></noscript>
+        </form>
+      </div>
+
+      {%- assign ls_hay_filtros = false -%}
+      {%- capture ls_filtros -%}
+        {%- for f in search.filters -%}
+          {%- if f.type == 'list' or f.type == 'boolean' -%}
+            {%- assign ls_vals = 0 -%}
+            {%- for v in f.values -%}{%- if v.count > 0 or v.active -%}{%- assign ls_vals = ls_vals | plus: 1 -%}{%- endif -%}{%- endfor -%}
+            {%- if ls_vals > 1 or f.active_values.size > 0 -%}
+              {%- assign ls_hay_filtros = true -%}
+              <details class="ls-f">
+                <summary>{{ f.label | escape }}{% if f.active_values.size > 0 %} ({{ f.active_values.size }}){% endif %}</summary>
+                <div class="ls-f-list">
+                  {%- for v in f.values -%}
+                    {%- if v.count > 0 or v.active -%}
+                      <a href="{% if v.active %}{{ v.url_to_remove }}{% else %}{{ v.url_to_add }}{% endif %}"{% if v.active %} class="is-on"{% endif %} rel="nofollow"><span>{{ v.label | escape }}</span><small>{{ v.count }}</small></a>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+              </details>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if ls_hay_filtros or ls_activos > 0 -%}
+        <div class="ls-filters">
+          {{ ls_filtros }}
+          {%- if ls_activos > 0 -%}
+            <a class="ls-clear" href="{{ routes.search_url }}?q={{ search.terms | url_encode }}&amp;type=product&amp;options%5Bprefix%5D=last&amp;options%5Bunavailable_products%5D=last" rel="nofollow">Quitar filtros</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- if search.results_count > 0 -%}
+      <div class="ls-grid">
+        {%- for item in search.results -%}
+          <a class="ls-card" href="{{ item.url }}">
+            {%- if item.object_type == 'product' and item.available == false -%}<span class="ls-card-tag">Agotado</span>{%- endif -%}
+            {%- assign ls_img = item.featured_image | default: item.image -%}
+            {%- if ls_img -%}
+              <img src="{{ ls_img | image_url: width: 400 }}" srcset="{{ ls_img | image_url: width: 240 }} 240w, {{ ls_img | image_url: width: 400 }} 400w" sizes="(max-width: 600px) 50vw, 240px" alt="{{ ls_img.alt | default: item.title | escape }}" width="400" height="400" loading="{% if forloop.index <= 4 %}eager{% else %}lazy{% endif %}">
+            {%- else -%}
+              <div class="ls-card-ph" aria-hidden="true"></div>
+            {%- endif -%}
+            <div class="ls-card-body">
+              <div class="ls-card-title">{{ item.title | escape }}</div>
+              {%- if item.object_type == 'product' -%}
+                <div class="ls-card-price">
+                  {%- if item.price_varies -%}Desde {% endif -%}{{ item.price | money }}
+                  {%- if item.compare_at_price > item.price and item.price_varies == false -%}<s>{{ item.compare_at_price | money }}</s>{%- endif -%}
+                </div>
+              {%- elsif item.object_type == 'article' -%}
+                <div class="ls-card-type">Art&iacute;culo del blog</div>
+              {%- else -%}
+                <div class="ls-card-type">P&aacute;gina</div>
+              {%- endif -%}
+            </div>
+          </a>
+        {%- endfor -%}
+      </div>
+
+      {%- if paginate.pages > 1 -%}
+        <nav class="ls-pag" aria-label="P&aacute;ginas">
+          {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}" aria-label="P&aacute;gina anterior">&larr;</a>{%- endif -%}
+          {%- for part in paginate.parts -%}
+            {%- if part.is_link -%}
+              <a href="{{ part.url }}">{{ part.title }}</a>
+            {%- elsif part.title contains '&hellip;' or part.title contains '…' -%}
+              <span>&hellip;</span>
+            {%- else -%}
+              <span class="is-cur" aria-current="page">{{ part.title }}</span>
+            {%- endif -%}
+          {%- endfor -%}
+          {%- if paginate.next -%}<a href="{{ paginate.next.url }}" aria-label="P&aacute;gina siguiente">&rarr;</a>{%- endif -%}
+        </nav>
+      {%- endif -%}
+    {%- else -%}
+      <div class="ls-empty">
+        {%- if ls_activos > 0 -%}
+          No hay productos con esos filtros. Prueba <b>quitando alg&uacute;n filtro</b>.
+        {%- else -%}
+          No encontramos &ldquo;{{ search.terms | escape }}&rdquo;. Prueba con <b>una sola palabra</b> (por ejemplo &ldquo;el&aacute;stico&rdquo; o &ldquo;overlock&rdquo;) o revisa la ortograf&iacute;a.
+        {%- endif -%}
+        {{ ls_cats }}
+        &iquest;No lo encuentras? <a class="ls-wa" href="https://wa.me/56963855857?text={{ 'Hola, busco: ' | append: search.terms | url_encode }}" target="_blank" rel="noopener">Preg&uacute;ntanos por WhatsApp</a>
+      </div>
+    {%- endif -%}
+  {%- else -%}
+    <p class="ls-count">&iquest;Qu&eacute; necesitas? Escribe el producto, la medida o la marca, o parte por una categor&iacute;a:</p>
+    {{ ls_cats }}
+  {%- endif -%}
+</div>
+{%- endpaginate -%}
+
+{% schema %}
+{ "name": "B&uacute;squeda", "settings": [] }
+{% endschema %}

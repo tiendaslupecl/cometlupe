@@ -1,0 +1,1 @@
+.slideshow__slide[aria-hidden="true"]{order:0}.slideshow__slide:has(.placeholder-svg){min-height:100vh}.slide__content>*{max-height:100%}.slide__image-container svg{width:100%}.slide__image-container img{object-fit:cover;height:100%}.slideshow--multicate .swiper-pagination{--swiper-pagination-bottom:1rem}

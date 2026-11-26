@@ -1,0 +1,291 @@
+{%- comment -%}
+  Carrito Tiendas Lupe
+  - Cantidades con - / + que actualizan sin recargar
+  - Barra de progreso hacia envio gratis
+  - Calculadora de costo de envio por region
+  Para cambiar el umbral de envio gratis edita UMBRAL_CLP y TOPE_CLP mas abajo.
+{%- endcomment -%}
+
+{%- assign UMBRAL_CLP = 35000 -%}
+{%- assign TOPE_CLP = 5500 -%}
+{%- assign umbral_cents = UMBRAL_CLP | times: 100 -%}
+{%- assign falta_cents = umbral_cents | minus: cart.total_price -%}
+
+<style>
+  .lc-cart { max-width: 900px; margin: 0 auto; padding: 40px 20px 60px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1a1a1a; }
+  .lc-cart h1 { font-size: 24px; font-weight: 800; margin: 0 0 32px; }
+  .lc-cart-empty { text-align: center; padding: 60px 20px; }
+  .lc-cart-empty p { font-size: 15px; color: #666; margin-bottom: 20px; }
+  .lc-cart-empty a { display: inline-block; background: #ff6b35; color: #fff; padding: 12px 28px; border-radius: 24px; font-weight: 700; font-size: 14px; text-decoration: none; }
+  .lc-cart-grid { display: grid; grid-template-columns: 1fr 320px; gap: 32px; align-items: start; }
+  @media (max-width: 700px) { .lc-cart-grid { grid-template-columns: 1fr; } }
+  .lc-cart-items { display: flex; flex-direction: column; gap: 16px; }
+  .lc-cart-item { display: flex; gap: 16px; background: #fff; border: 1px solid #e8e8e8; border-radius: 12px; padding: 16px; transition: opacity .15s; }
+  .lc-cart-item img { width: 80px; height: 80px; object-fit: contain; border-radius: 8px; background: #fafaf9; flex-shrink: 0; }
+  .lc-cart-item-body { flex: 1; min-width: 0; }
+  .lc-cart-item-title { font-size: 14px; font-weight: 600; color: #1a1a1a; margin: 0 0 4px; text-decoration: none; display: block; }
+  .lc-cart-item-variant { font-size: 12px; color: #888; margin-bottom: 10px; }
+  .lc-cart-item-price { font-size: 14px; font-weight: 700; color: #ff6b35; }
+  .lc-cart-item-remove { font-size: 12px; color: #999; text-decoration: none; margin-left: 12px; background: none; border: 0; cursor: pointer; padding: 8px 4px; font-family: inherit; }
+  .lc-cart-item-remove:hover { color: #e85c28; }
+  .lc-qty { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .lc-qty-box { display: inline-flex; align-items: center; border: 1px solid #e0e0e0; border-radius: 999px; overflow: hidden; background: #fff; }
+  .lc-qty-btn { width: 40px; height: 40px; border: 0; background: none; font-size: 20px; line-height: 1; color: #1a1a1a; cursor: pointer; font-family: inherit; display: flex; align-items: center; justify-content: center; }
+  .lc-qty-btn:hover { background: #f5f5f5; }
+  .lc-qty-btn:disabled { color: #ccc; cursor: default; background: none; }
+  .lc-qty-num { min-width: 34px; text-align: center; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .lc-cart.is-busy { opacity: .55; pointer-events: none; }
+
+  .lc-freeship { background: #fff6f2; border: 1px solid #ffd9c9; border-radius: 12px; padding: 14px 16px; margin-bottom: 20px; font-size: 13.5px; color: #7a3714; }
+  .lc-freeship.is-done { background: #eefaf1; border-color: #bfe6cb; color: #1c6b37; }
+  .lc-freeship b { font-weight: 700; }
+  .lc-freeship-bar { height: 6px; border-radius: 999px; background: #ffe2d5; margin-top: 10px; overflow: hidden; }
+  .lc-freeship.is-done .lc-freeship-bar { background: #cfeed9; }
+  .lc-freeship-fill { height: 100%; background: #ff6b35; border-radius: 999px; transition: width .3s; }
+  .lc-freeship.is-done .lc-freeship-fill { background: #2f9e5c; }
+  .lc-freeship small { display: block; margin-top: 6px; font-size: 11.5px; opacity: .75; }
+
+  .lc-pesado { background: #fffbe6; border: 1px solid #f0e0a0; border-radius: 10px; padding: 11px 13px; margin-top: 14px; font-size: 12px; color: #6b5310; line-height: 1.45; }
+  .lc-pesado b { font-weight: 700; }
+
+  .lc-summary { background: #fafaf9; border: 1px solid #e8e8e8; border-radius: 14px; padding: 24px; position: sticky; top: 20px; }
+  .lc-summary h2 { font-size: 16px; font-weight: 700; margin: 0 0 20px; }
+  .lc-summary-row { display: flex; justify-content: space-between; font-size: 14px; color: #555; margin-bottom: 10px; }
+  .lc-summary-total { display: flex; justify-content: space-between; font-size: 16px; font-weight: 800; color: #1a1a1a; padding-top: 14px; border-top: 1px solid #e8e8e8; margin-top: 14px; }
+  .lc-summary-note { font-size: 12px; color: #999; margin: 12px 0 18px; }
+  .lc-checkout-btn { display: block; width: 100%; background: #ff6b35; color: #fff; border: none; border-radius: 24px; padding: 14px; font-size: 15px; font-weight: 700; cursor: pointer; text-align: center; text-decoration: none; font-family: inherit; box-sizing: border-box; }
+  .lc-checkout-btn:hover { background: #e85c28; }
+  .lc-continue { display: block; text-align: center; margin-top: 12px; font-size: 13px; color: #888; text-decoration: none; }
+  .lc-continue:hover { color: #ff6b35; }
+
+  .lc-ship { margin-top: 18px; padding-top: 16px; border-top: 1px solid #e8e8e8; }
+  .lc-ship-label { font-size: 12.5px; font-weight: 700; color: #555; margin-bottom: 8px; }
+  .lc-ship select { width: 100%; padding: 10px 12px; border: 1px solid #e0e0e0; border-radius: 8px; font-size: 14px; font-family: inherit; background: #fff; color: #1a1a1a; }
+  .lc-ship-out { margin-top: 10px; font-size: 13px; color: #555; }
+  .lc-ship-out div { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; }
+  .lc-ship-out .lc-free { color: #2f9e5c; font-weight: 700; }
+  .lc-ship-out .lc-was { color: #aaa; text-decoration: line-through; font-weight: 400; margin-right: 6px; }
+  .lc-ship-msg { font-size: 12px; color: #999; }
+
+  @media (max-width: 700px) {
+    .lc-summary { order: -1; position: static; }
+    .lc-qty-btn { width: 44px; height: 44px; }
+  }
+</style>
+
+<div class="lc-cart"
+     data-lc-cart
+     data-subtotal="{{ cart.total_price | divided_by: 100 }}"
+     data-umbral="{{ UMBRAL_CLP }}"
+     data-tope="{{ TOPE_CLP }}">
+  <h1>Tu carrito</h1>
+
+  {% if cart.item_count == 0 %}
+    <div class="lc-cart-empty">
+      <p>Tu carrito est&aacute; vac&iacute;o.</p>
+      <a href="/collections/all">Seguir comprando</a>
+    </div>
+  {% else %}
+
+    {% if falta_cents > 0 %}
+      {%- assign pct = cart.total_price | times: 100 | divided_by: umbral_cents -%}
+      <div class="lc-freeship">
+        Te faltan <b>{{ falta_cents | money }}</b> para tener <b>env&iacute;o gratis</b>.
+        <div class="lc-freeship-bar"><div class="lc-freeship-fill" style="width: {{ pct }}%"></div></div>
+        <small>Aplica a env&iacute;os de hasta {{ TOPE_CLP | times: 100 | money }}. En zonas extremas el env&iacute;o se cobra normal.</small>
+      </div>
+    {% else %}
+      <div class="lc-freeship is-done">
+        &#10003; <b>&iexcl;Tienes env&iacute;o gratis!</b> Se aplica autom&aacute;ticamente al pagar.
+        <div class="lc-freeship-bar"><div class="lc-freeship-fill" style="width:100%"></div></div>
+        <small>Aplica a env&iacute;os de hasta {{ TOPE_CLP | times: 100 | money }}. En zonas extremas el env&iacute;o se cobra normal.</small>
+      </div>
+    {% endif %}
+
+    <div class="lc-cart-grid">
+      <div class="lc-cart-items">
+        {% for item in cart.items %}
+          <div class="lc-cart-item" data-line="{{ forloop.index }}">
+            <a href="{{ item.url }}"><img src="{{ item.image | img_url: '200x200', crop: 'center' }}" alt="{{ item.title | escape }}"></a>
+            <div class="lc-cart-item-body">
+              <a class="lc-cart-item-title" href="{{ item.url }}">{{ item.product.title }}</a>
+              {% unless item.variant.title == 'Default Title' %}
+                <div class="lc-cart-item-variant">{{ item.variant.title }}</div>
+              {% endunless %}
+              <div class="lc-cart-item-price">{{ item.final_line_price | money }}</div>
+              <div class="lc-qty">
+                <div class="lc-qty-box">
+                  <button type="button" class="lc-qty-btn" data-lc-menos aria-label="Quitar uno">&minus;</button>
+                  <span class="lc-qty-num">{{ item.quantity }}</span>
+                  <button type="button" class="lc-qty-btn" data-lc-mas aria-label="Agregar uno">+</button>
+                </div>
+                <button type="button" class="lc-cart-item-remove" data-lc-quitar>Eliminar</button>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="lc-summary">
+        <h2>Resumen</h2>
+        <div class="lc-summary-row"><span>Productos ({{ cart.item_count }})</span><span>{{ cart.original_total_price | money }}</span></div>
+        {% if cart.total_discount > 0 %}
+          <div class="lc-summary-row" style="color:#25a244;"><span>Descuento</span><span>-{{ cart.total_discount | money }}</span></div>
+        {% endif %}
+        <div class="lc-summary-total"><span>Total</span><span>{{ cart.total_price | money }}</span></div>
+        <p class="lc-summary-note">IVA incluido. El env&iacute;o se calcula al finalizar la compra.</p>
+        <a class="lc-checkout-btn" href="/checkout">Pagar ahora</a>
+        <a class="lc-continue" href="/collections/all">&larr; Seguir comprando</a>
+
+        {% if cart.total_weight > 50000 %}
+          <div class="lc-pesado">
+            <b>&#9888; M&aacute;s de 50 kg.</b> Puede que lo enviemos en varios paquetes
+            (Blue acepta bultos de hasta 70 x 70 x 70 cm). Si eso cambia el costo, te avisamos antes de despachar.
+          </div>
+        {% endif %}
+
+        <div class="lc-ship">
+          <div class="lc-ship-label">&iquest;Cu&aacute;nto cuesta el env&iacute;o?</div>
+          <select data-lc-region aria-label="Elige tu regi&oacute;n">
+            <option value="">Elige tu regi&oacute;n</option>
+            <option value="Santiago">Regi&oacute;n Metropolitana</option>
+            <option value="Valpara&iacute;so">Valpara&iacute;so</option>
+            <option value="O&#39;Higgins">O&#39;Higgins</option>
+            <option value="Maule">Maule</option>
+            <option value="&Ntilde;uble">&Ntilde;uble</option>
+            <option value="Biob&iacute;o">Biob&iacute;o</option>
+            <option value="Araucan&iacute;a">Araucan&iacute;a</option>
+            <option value="Los R&iacute;os">Los R&iacute;os</option>
+            <option value="Los Lagos">Los Lagos</option>
+            <option value="Coquimbo">Coquimbo</option>
+            <option value="Atacama">Atacama</option>
+            <option value="Antofagasta">Antofagasta</option>
+            <option value="Tarapac&aacute;">Tarapac&aacute;</option>
+            <option value="Arica and Parinacota">Arica y Parinacota</option>
+            <option value="Ays&eacute;n">Ays&eacute;n</option>
+            <option value="Magallanes">Magallanes</option>
+          </select>
+          <div class="lc-ship-out" data-lc-tarifas></div>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</div>
+
+<script>
+(function () {
+  if (window.__lcCartInit) return;
+  window.__lcCartInit = true;
+
+  var raiz = function () { return document.querySelector('[data-lc-cart]'); };
+
+  // localStorage puede lanzar excepcion si el navegador bloquea el almacenamiento
+  function guardar(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function leer(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+  function pesos(n) {
+    return '$' + Math.round(n).toLocaleString('es-CL');
+  }
+
+  function ocupado(si) {
+    var r = raiz();
+    if (r) r.classList.toggle('is-busy', !!si);
+  }
+
+  async function cambiar(linea, cantidad) {
+    ocupado(true);
+    try {
+      var res = await fetch('/cart/change.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ line: linea, quantity: cantidad, sections: 'main', sections_url: '/cart' })
+      });
+      var data = await res.json();
+      var html = data.sections && (data.sections.main || data.sections['main']);
+      if (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        var nuevo = doc.querySelector('[data-lc-cart]');
+        var viejo = raiz();
+        if (nuevo && viejo) {
+          viejo.replaceWith(nuevo);
+          var reg = leer('lc_region');
+          if (reg) {
+            var sel = document.querySelector('[data-lc-region]');
+            if (sel) { sel.value = reg; cotizar(reg); }
+          }
+          return;
+        }
+      }
+      location.reload();
+    } catch (e) {
+      location.reload();
+    } finally {
+      ocupado(false);
+    }
+  }
+
+  async function cotizar(provincia) {
+    var out = document.querySelector('[data-lc-tarifas]');
+    var r = raiz();
+    if (!out || !r || !provincia) { if (out) out.innerHTML = ''; return; }
+    out.innerHTML = '<span class="lc-ship-msg">Calculando&hellip;</span>';
+    var sub = parseInt(r.getAttribute('data-subtotal'), 10) || 0;
+    var umbral = parseInt(r.getAttribute('data-umbral'), 10) || 0;
+    var tope = parseInt(r.getAttribute('data-tope'), 10) || 0;
+    try {
+      var url = '/cart/shipping_rates.json?shipping_address%5Bcountry%5D=Chile&shipping_address%5Bprovince%5D=' + encodeURIComponent(provincia);
+      var res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+      var data = await res.json();
+      var tarifas = data.shipping_rates || [];
+      if (!tarifas.length) {
+        out.innerHTML = '<span class="lc-ship-msg">No hay env&iacute;os disponibles para esa regi&oacute;n con este carrito.</span>';
+        return;
+      }
+      out.innerHTML = tarifas.map(function (t) {
+        var precio = parseFloat(t.price);
+        var gratis = (sub >= umbral) && (precio <= tope);
+        var der = gratis
+          ? '<span><span class="lc-was">' + pesos(precio) + '</span><span class="lc-free">Gratis</span></span>'
+          : '<span>' + pesos(precio) + '</span>';
+        return '<div><span>' + t.name + '</span>' + der + '</div>';
+      }).join('');
+    } catch (e) {
+      out.innerHTML = '<span class="lc-ship-msg">No se pudo calcular ahora. Lo ver&aacute;s en el checkout.</span>';
+    }
+  }
+
+  document.addEventListener('click', function (ev) {
+    var fila = ev.target.closest('[data-line]');
+    if (!fila) return;
+    var linea = parseInt(fila.getAttribute('data-line'), 10);
+    var num = fila.querySelector('.lc-qty-num');
+    var actual = num ? parseInt(num.textContent.trim(), 10) : 1;
+
+    if (ev.target.closest('[data-lc-mas]')) { ev.preventDefault(); cambiar(linea, actual + 1); }
+    else if (ev.target.closest('[data-lc-menos]')) { ev.preventDefault(); cambiar(linea, Math.max(0, actual - 1)); }
+    else if (ev.target.closest('[data-lc-quitar]')) { ev.preventDefault(); cambiar(linea, 0); }
+  });
+
+  document.addEventListener('change', function (ev) {
+    var sel = ev.target.closest('[data-lc-region]');
+    if (!sel) return;
+    guardar('lc_region', sel.value);
+    cotizar(sel.value);
+  });
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var reg = leer('lc_region');
+    var sel = document.querySelector('[data-lc-region]');
+    if (reg && sel) { sel.value = reg; cotizar(reg); }
+  });
+  if (document.readyState !== 'loading') {
+    var reg0 = leer('lc_region');
+    var sel0 = document.querySelector('[data-lc-region]');
+    if (reg0 && sel0) { sel0.value = reg0; cotizar(reg0); }
+  }
+})();
+</script>
+
+{% schema %}
+{ "name": "Carrito", "settings": [] }
+{% endschema %}

@@ -1,0 +1,198 @@
+.hover-content-block.always-visible>*{opacity:var(--opacity-100);transform:none;clip-path:none}.hover-content-block.always-visible.text-band{width:100%;left:0;right:0;padding:0;transform:translateY(-50%)}.hover-content-block.always-visible.text-band>a,.hover-content-block.always-visible.text-band>a.link,.hover-content-block.always-visible.text-band>a.button{display:block;width:100%;background:rgb(0 0 0 / .4);color:#fff;padding:10px 16px;text-align:center;text-decoration:none;letter-spacing:.05em;border-radius:0;border:none;box-shadow:none}.hover-content-block.always-visible.text-band>a:hover,.hover-content-block.always-visible.text-band>a.link:hover{color:#fff}
+
+/* ===== Ajustes Lupe (copia de trabajo) - revisar en vista previa ===== */
+/* Fix scroll horizontal: la ficha tecnica usa full-bleed width:100vw,
+   que incluye el ancho de la barra de scroll y desborda a la derecha. */
+html, body { overflow-x: clip; }
+/* Texto del cuerpo a 16px (minimo comodo en movil; hoy 14px). */
+body { font-size: 16px; }
+/* WhatsApp: en movil y en la ficha de producto, subirlo por encima de la
+   barra sticky Agregar al carrito para que no tape el boton comprar. */
+@media (max-width: 749px){
+  .template-product a[aria-label='Contactar por WhatsApp']{ bottom: 96px !important; }
+}
+/* Medida del producto (badge bajo el titulo en ficha y tarjeta) */
+.lupe-medida{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:3px 10px;border-radius:6px;background:#F5EFE4;border:1px solid #E8DDCC;color:#123E56;font-size:13px;font-weight:600;line-height:1.2;font-family:'Public Sans',sans-serif}
+.lupe-medida__ico{font-size:13px}
+.lupe-medida--card{margin-top:4px;padding:2px 8px;font-size:12px}
+
+/* =================================================================
+   REDISEÑO LUPE — sistema visual. "La medida manda."
+   Naranja #ff6b35 solo para accion · papel · tinta · 2 fuentes.
+   Todo scopeado; solo agranda/afina, no rompe la plantilla.
+   ================================================================= */
+:root{
+  --lupe-naranja:#ff6b35;
+  --lupe-naranja-hover:#e85a26;
+  --lupe-papel:#f4efe6;
+  --lupe-tinta:#241b16;
+  --lupe-gris-calido:#8a7d6d;   /* gris con calidez, no gris de computador */
+  --lupe-linea:#e3d9c8;
+}
+
+/* ---- Medida protagonista: mas grande y al lado del precio en la ficha ---- */
+.template-product .lupe-medida{
+  margin-top:10px;padding:6px 14px;border-radius:8px;
+  background:var(--lupe-papel);border:1px solid var(--lupe-linea);
+  color:var(--lupe-tinta);font-size:16px;font-weight:700;letter-spacing:.01em;
+}
+.template-product .lupe-medida__ico{font-size:16px}
+
+/* ---- Boton COMPRAR: ancho completo, alto 48px, naranja, con caracter ---- */
+.product-form__buttons{width:100%}
+.product-form__buttons .button:not(.button-unstyled){
+  width:100% !important;min-height:48px;
+  font-size:16px;font-weight:700;letter-spacing:.03em;text-transform:none;
+  border-radius:10px;
+}
+/* Pago rapido (Shop Pay/Apple/Google) debajo, mismo alto */
+.product-form__buttons .shopify-payment-button__button,
+.product-form__buttons .shopify-payment-button{min-height:48px}
+
+/* ---- Touch targets: todo lo que se toca, minimo 44px de alto ---- */
+.button:not(.button-unstyled),.product-form__submit{min-height:44px}
+.header a.header__icon,.header .header__icon{min-width:44px;min-height:44px}
+
+/* ---- Escala tipografica de la ficha: titulo min 22px, precio 20px ---- */
+.template-product h1{font-size:max(22px,2rem);line-height:1.15}
+.template-product .price>.price__regular,
+.template-product .price__sale,
+.template-product .price-list--product{font-size:20px;font-weight:700}
+
+/* ---- Tarjetas de producto: respiro y linea calida ---- */
+.card-product-title,.product-card__title{line-height:1.25}
+.card,.card-product{--border-color:var(--lupe-linea)}
+
+/* ---- Foco visible calido (accesibilidad) ---- */
+a:focus-visible,button:focus-visible,.button:focus-visible{
+  outline:2px solid var(--lupe-naranja);outline-offset:2px;
+}
+
+/* ---- Barra de envio/retiro Lupe: encajar con papel + tinta ---- */
+.lupe-shipping-bar{color:var(--lupe-tinta)}
+
+/* ---- Blindaje selector de cantidad: que las reglas de boton no lo deformen ---- */
+.quantity__button,.product-form__quantity .button,.quantity .button{min-height:0 !important;width:auto !important;border-radius:0 !important;font-weight:400 !important;letter-spacing:normal !important}
+
+/* ---- Flotantes (WhatsApp + tab de reseñas) no deben tapar el carrito/drawer abierto ---- */
+body.overflow-hidden a[aria-label="Contactar por WhatsApp"],
+body.overflow-hidden .jdgm-all-reviews-tab,
+body.overflow-hidden .jdgm-review-tab,
+body.overflow-hidden [class*="jdgm"][class*="tab"],
+body.overflow-hidden [id*="jdgm"][class*="tab"]{display:none !important}
+
+/* ---- Carrito lateral: estabilizar la lista al eliminar / cambiar cantidad ---- */
+cart-drawer-items .section--main-cart{min-height:0}
+#CartDrawer-Form.cart__contents{min-height:0}
+#CartDrawer-CartItems{min-height:0;overflow-y:auto;overflow-x:hidden}
+
+/* ---- Punto Blue: forzar el paso por el carrito ---- */
+[data-shopify-buttoncontainer],
+.accelerated-checkout-block .shopify-payment-button,
+.cart__dynamic-checkout-buttons,
+#dynamic-checkout-cart{display:none !important}
+
+#CartDrawer-Checkout{display:none !important}
+#CartDrawer-Viewcart{
+  background:var(--lupe-naranja,#ff6b35) !important;
+  color:#fff !important;
+  border:1px solid var(--lupe-naranja,#ff6b35) !important;
+  border-radius:10px !important;
+  min-height:48px;
+}
+#CartDrawer-Viewcart:hover,#CartDrawer-Viewcart:active,#CartDrawer-Viewcart:focus,#CartDrawer-Viewcart:focus-visible{
+  background:var(--lupe-naranja-hover,#e85a26) !important;
+  color:#fff !important;
+  border-color:var(--lupe-naranja-hover,#e85a26) !important;
+}
+#CartDrawer-Viewcart .button-overflow,#CartDrawer-Viewcart .button-text-main{transform:none !important;transition:none !important;animation:none !important}
+#CartDrawer-Viewcart .button-overflow::before,#CartDrawer-Viewcart .button-overflow::after{display:none !important;content:none !important}
+#CartDrawer-Viewcart .button-text-main{font-size:0}
+#CartDrawer-Viewcart .button-text-main::after{content:"Finalizar compra";font-size:16px;font-weight:700;letter-spacing:.03em;color:#fff}
+#CartDrawer-Viewcart{--color-effect-background:var(--lupe-naranja-hover,#e85a26)}
+#CartDrawer-Viewcart::before,#CartDrawer-Viewcart::after{display:none !important;content:none !important}
+#CartDrawer-Viewcart .button-text-main,#CartDrawer-Viewcart:hover .button-text-main,#CartDrawer-Viewcart:focus .button-text-main{opacity:1 !important;transform:none !important}
+
+.lupe-keep-shopping{
+  display:flex;align-items:center;justify-content:center;gap:4px;width:100%;order:-1;
+  background:transparent !important;border:0 !important;box-shadow:none !important;
+  color:var(--lupe-naranja,#ff6b35) !important;text-decoration:underline;
+  font-size:14px !important;font-weight:600 !important;letter-spacing:normal !important;
+  min-height:0 !important;height:auto !important;
+  padding:2px 0 10px !important;margin:0 !important;cursor:pointer;
+}
+
+@media (max-width:749px){
+  .cart-drawer .tax-note{font-size:1.15rem;line-height:1.3;margin:.5rem 0 .7rem auto}
+  .cart-drawer .drawer__footer{padding-block:1rem}
+  .cart-drawer .cart__ctas-drawer{padding-top:.4rem}
+}
+
+@media (min-width:750px){
+  .cart-drawer{max-height:100dvh}
+  .cart-drawer .drawer__inner{max-height:100dvh;overflow-y:auto !important;overflow-x:hidden !important;scrollbar-width:thin}
+  .sticky-atc{display:none !important}
+}
+body.overflow-hidden .sticky-atc{display:none !important}
+
+.cart-drawer edit-cart,
+.cart-drawer .product-edit{display:none !important}
+
+/* =================================================================
+   PORTADA NUEVA (2026-10-13) — ajustes minimos, paleta del tema.
+   ================================================================= */
+.header__search--inline .field{
+  border:1px solid rgba(31,45,52,.25);border-radius:15px;
+  background:#fff;min-width:min(420px,42vw);height:44px;display:flex;align-items:center;
+  padding-inline:6px 10px;
+}
+.header__search--inline .field__input{border:0!important;background:transparent!important;height:42px;font-size:14px}
+.header__search--inline .field .search__button{background:transparent;border:0}
+@media (max-width:989px){.header__search--inline .field{min-width:0}}
+.lupe-cats .lupe-cat .lupe-im{background-color:#f4efe6}
+
+/* ---- Fix menu dropdown: fondo solido para submenus desplegables ----
+   El tema carga el contenido por AJAX (section-fetcher). El selector :has()
+   del component-mega-menu.css no basta; forzamos fondo opaco aqui con
+   !important (lupe-custom.css carga ultimo -> gana por orden+especificidad).
+   Colores: #f4efe6 = --lupe-papel (scheme-1 background, el beige del sitio).
+   -------------------------------------------------------------------- */
+.mega-menu__content.global-settings-popup{
+  background:#f4efe6 !important;
+  background-color:#f4efe6 !important;
+}
+.mega-menu__content .header__submenu-wrapper{
+  background:#f4efe6 !important;
+  background-color:#f4efe6 !important;
+}
+.mega-menu__content:has(>.header__submenu-wrapper){
+  background:#f4efe6 !important;
+  z-index:999 !important;
+  box-shadow:0 4px 12px rgba(0,0,0,.08);
+  position:absolute;
+}
+/* Submenus anidados (grandchild) tambien opacos */
+.list-menu--disclosure{
+  background:#f4efe6 !important;
+}
+
+/* =================================================================
+   FIX CRITICO: z-index stacking context del header vs <main>
+   -----------------------------------------------------------------
+   El <main> tiene clases "relative z-2" (position:relative; z-index:2).
+   El #header-group NO tiene z-index, asi que sus hijos con z-1
+   quedan DETRAS del main. Los dropdowns se ven transparentes porque
+   el contenido principal se pinta encima de ellos.
+   Solucion: darle al #header-group un z-index mayor que main (z-2).
+   ================================================================= */
+#header-group{
+  position:relative;
+  z-index:3 !important;
+}
+/* Refuerzo: el contenedor sticky del header tambien necesita contexto */
+.shopify-section-group-header-group{
+  position:relative;
+  z-index:3 !important;
+}
+/* Los mega-menu__content ya tienen fondo solido arriba;
+   ahora que el stacking context es correcto, se veran bien. */

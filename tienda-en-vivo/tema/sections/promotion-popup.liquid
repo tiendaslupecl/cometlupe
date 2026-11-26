@@ -1,0 +1,176 @@
+<promotion-popup
+	class="modal--popup promotionPopup fixed top-0 left-0 z-9 w-screen h-full flex-center no-js-hidden"
+	element-s-popup
+	id="Promotion-popup-{{ section.id }}"
+	data-moved="false"
+	tabindex="-1"
+	data-expire="{{ section.settings.popup_expire }}"
+	data-delay="{{ section.settings.popup_delay | times: 1000 }}"
+	data-exit-intent="{{ section.settings.enable_exit_intent }}"
+	data-disable-mobile="{{ section.settings.disable_on_mobile }}"
+>
+	<div id="Drawer-Overlay-Promotion-{{ section.id }}" class="drawer__overlay fixed inset-0 cursor-pointer"></div>
+	<div class="popup__inner promotion-popup w-full h-auto global-settings-popup color-{{ section.settings.color_scheme }} overflow-y-a cus-scrollbar"
+		role="dialog"
+		aria-modal="true"
+		aria-label="{{ 'accessibility.promotion-popup' | t }}"
+		style="--modal-max-width: 93.5rem; --modal-max-height: min(100%, 75vh); --p: 0;"
+	>
+		{% content_for 'blocks' %}
+
+		<button
+			type="button"
+			class="popup__close button-close-circle minimum-touch-target-before"
+			aria-label="{{ 'accessibility.close_dialog' | t }}"
+		>
+			<span class="svg-wrapper">
+				{{- 'icon-close.svg' | inline_asset_content -}}
+			</span>
+			<span class="visually-hidden">{{ 'accessibility.close_dialog' | t }}</span>
+		</button>
+	</div>
+</promotion-popup>
+
+<script src="{{ 'promotion-popup.js' | asset_url }}" defer="defer"></script>
+
+<script>
+(function() {
+  function init() {
+    var popup = document.querySelector('promotion-popup');
+    if (!popup) return;
+    if (window.Shopify && Shopify.designMode) return;
+
+    var isExitIntent = popup.getAttribute('data-exit-intent') === 'true';
+    var disableMobile = popup.getAttribute('data-disable-mobile') === 'true';
+    var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth < 768;
+
+    function forceClosed() {
+      if (popup.hasAttribute('open')) popup.removeAttribute('open');
+      document.body.classList.remove('overflow-hidden');
+      document.documentElement.removeAttribute('scroll-lock');
+    }
+
+    function isDismissed() {
+      try {
+        var store = window.localStorage || window.sessionStorage;
+        var raw = store.getItem('_halo_promotion_popup_dismiss_' + (popup.id || 'global'));
+        if (!raw) return false;
+        var payload = JSON.parse(raw);
+        return payload && typeof payload.exp === 'number' && Date.now() <= payload.exp;
+      } catch (_) { return false; }
+    }
+
+    // Mobile: hide the popup AND neutralize the internal timer that would
+    // otherwise lock page scroll (overflow-hidden + scroll-lock) while invisible.
+    if (disableMobile && isMobile) {
+      popup.style.display = 'none';
+      popup.setAttribute('data-disabled', 'true');
+      forceClosed();
+      new MutationObserver(forceClosed).observe(popup, { attributes: true, attributeFilter: ['open'] });
+      return;
+    }
+
+    // Desktop with exit intent: suppress the delay-based open (the internal
+    // timer was armed before this script ran) and open only on mouseleave.
+    if (isExitIntent) {
+      var allowOpen = false;
+      var shown = false;
+      new MutationObserver(function() {
+        if (!allowOpen && popup.hasAttribute('open')) forceClosed();
+      }).observe(popup, { attributes: true, attributeFilter: ['open'] });
+
+      document.addEventListener('mouseleave', function(e) {
+        if (e.clientY <= 0 && !shown && !isDismissed()) {
+          shown = true;
+          allowOpen = true;
+          if (typeof popup.setOpenPopup === 'function') {
+            popup.setOpenPopup(0);
+          }
+        }
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+{% schema %}
+{
+	"name": "t:names.promotion_popup",
+	"tag": "section",
+	"class": "section-promotion-popup",
+	"limit": 1,
+	"enabled_on": {
+		"groups": [
+			"custom.popup"
+		]
+	},
+	"blocks": [
+		{
+			"type": "group"
+		}
+	],
+	"settings": [
+		{
+			"type": "checkbox",
+			"id": "enable_exit_intent",
+			"label": "Activar al intentar salir (Exit Intent)",
+			"info": "El popup aparece cuando el cursor sale hacia la barra del navegador. Solo funciona en escritorio.",
+			"default": false
+		},
+		{
+			"type": "checkbox",
+			"id": "disable_on_mobile",
+			"label": "Desactivar en móvil",
+			"info": "Oculta el popup en dispositivos móviles y tablets.",
+			"default": true
+		},
+		{
+			"type": "range",
+			"id": "popup_expire",
+			"max": 30,
+			"min": 1,
+			"step": 1,
+			"unit": "day",
+			"label": "t:settings.show_again_after",
+			"default": 7
+		},
+		{
+			"type": "range",
+			"id": "popup_delay",
+			"max": 60,
+			"min": 1,
+			"step": 1,
+			"unit": "s",
+			"label": "t:settings.delay_time",
+			"default": 15
+		},
+		{
+			"type": "header",
+			"content": "t:content.appearance"
+		},
+		{
+			"type": "color_scheme",
+			"id": "color_scheme",
+			"label": "t:settings.color_scheme",
+			"default": "scheme-1"
+		},
+		{
+			"type": "image_picker",
+			"id": "image",
+			"label": "t:settings.image",
+			"info": "t:info.promotion_popup_image_info"
+		}
+	],
+	"presets": [
+		{
+			"name": "t:names.promotion_popup"
+		}
+	]
+}
+{% endschema %}

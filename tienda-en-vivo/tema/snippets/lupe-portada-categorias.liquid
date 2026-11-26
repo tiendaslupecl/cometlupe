@@ -1,0 +1,26 @@
+<style>
+.lupe-cats{padding:4.8rem 0 .8rem}
+.lupe-cats .lupe-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem 1rem}
+.lupe-cats .lupe-cat{text-align:center;display:block}
+.lupe-cats .lupe-cat .lupe-im{aspect-ratio:1;border-radius:50%;background:#fff center/cover no-repeat;margin:0 auto 1rem;width:100%;max-width:9.2rem;box-shadow:0 0 0 1px var(--line);transition:box-shadow .2s}
+.lupe-cats .lupe-cat .lupe-im img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.lupe-cats .lupe-cat:hover .lupe-im{box-shadow:0 0 0 2px var(--petrol)}
+.lupe-cats .lupe-cat b{display:block;font-weight:500;font-size:1.25rem;line-height:1.2;overflow-wrap:anywhere}
+.lupe-cats .lupe-cat small{display:none;color:var(--ink3);font-size:1.25rem;margin-top:.3rem}
+@media(min-width:990px){.lupe-cats{padding:6.4rem 0 1.6rem}.lupe-cats .lupe-grid{grid-template-columns:repeat(8,minmax(0,1fr));gap:1.8rem}.lupe-cats .lupe-cat .lupe-im{max-width:12.4rem}.lupe-cats .lupe-cat b{font-size:1.5rem}.lupe-cats .lupe-cat small{display:block}}
+</style>
+<section class="lupe lupe-cats"><div class="lupe-in">
+  <div class="lupe-sh"><div><h2>Compra por categoría</h2><p>Ordenadas por lo que más compran nuestros clientes.</p></div><a class="lupe-link" href="/collections">Ver todas</a></div>
+  <div class="lupe-grid">
+    {%- assign cats = "pasamaneria|Pasamanería|encajes y flecos,telas|Telas|por metro y pieza,cintas-satin|Cintas|satín · falla · lona,cordones-macrame-tejido-manualidades-chile|Cordones|macramé y trapillo,hilos-costura-chile|Hilos|desde $590,tijeras-profesionales-para-costura|Tijeras|Mundial y Pin,elasticos-costura-chile|Elásticos|todos los anchos,aguja-maquina-casera|Agujas|Singer y Schmetz" | split: "," -%}
+    {%- for c in cats -%}
+      {%- assign parts = c | split: "|" -%}
+      {%- assign col = collections[parts[0]] -%}
+      {%- assign lupe_alt = parts[1] | append: ' — Tiendas Lupe' -%}
+      <a class="lupe-cat" href="{{ col.url | default: '/collections/all' }}">
+        <div class="lupe-im">{%- if col.image -%}{{ col.image | image_url: width: 400 | image_tag: alt: lupe_alt, loading: 'lazy', width: 400, height: 400 }}{%- endif -%}</div>
+        <b>{{ parts[1] }}</b><small>{{ parts[2] }}</small>
+      </a>
+    {%- endfor -%}
+  </div>
+</div></section>

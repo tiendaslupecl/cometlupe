@@ -1,0 +1,532 @@
+{%- liquid
+  assign image = section.settings.image
+  assign image_mobile = section.settings.image_mobile
+  assign min_height = section.settings.min_height
+  assign min_height_mobile = section.settings.min_height_mobile
+  assign heading = section.settings.heading
+  assign heading_color = section.settings.heading_color
+  assign heading_accent_color = section.settings.heading_accent_color
+  assign heading_size = section.settings.heading_size
+  assign heading_size_mobile = section.settings.heading_size_mobile
+  assign heading_height = section.settings.heading_height
+  assign text = section.settings.text
+  assign text_color = section.settings.text_color
+  assign text_size = section.settings.text_size
+  assign text_size_mobile = section.settings.text_size_mobile
+  assign button_label = section.settings.button_label
+  assign button_url = section.settings.button_url
+  assign button_color = section.settings.button_color
+  assign button_bg = section.settings.button_bg_color
+  assign button_bg_hover = section.settings.button_bg_hover_color
+  assign button_radius = section.settings.button_radius
+  assign button_icon = section.settings.button_icon
+  assign feature_color = section.settings.feature_color
+-%}
+
+{%- style -%}
+  .fhd-{{ section.id }} {
+    position: relative;
+    overflow: hidden;
+    min-height: {{ min_height_mobile }}px;
+    display: flex;
+    align-items: center;
+  }
+
+  .fhd-{{ section.id }}__image {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .fhd-{{ section.id }}__image img,
+  .fhd-{{ section.id }}__image svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .fhd-{{ section.id }}__image svg {
+    background-color: #AEAEAE;
+  }
+
+  .fhd-{{ section.id }}__image-desktop {
+    display: none;
+    height: 100%;
+  }
+
+  .fhd-{{ section.id }}__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: {{ section.settings.overlay_gradient }};
+  }
+
+  .fhd-{{ section.id }}__content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 40px 1.5rem;
+  }
+
+  .fhd-{{ section.id }}__badges {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .fhd-{{ section.id }}__badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 16px;
+    border-radius: 24px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .fhd-{{ section.id }}__heading * {
+    margin: 0;
+    font-size: {{ heading_size_mobile }}px;
+    color: {{ heading_color }};
+    line-height: {{ heading_height }}%;
+  }
+
+  .fhd-{{ section.id }}__heading em {
+    color: {{ heading_accent_color }};
+    font-style: normal;
+  }
+
+  .fhd-{{ section.id }}__text {
+    margin-top: 16px;
+  }
+
+  .fhd-{{ section.id }}__text * {
+    margin: 0;
+    font-size: {{ text_size_mobile }}px;
+    color: {{ text_color }};
+    line-height: 160%;
+  }
+
+  .fhd-{{ section.id }}__features {
+    margin-top: 20px;
+  }
+
+  .fhd-{{ section.id }}__feature {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: {{ feature_color }};
+    margin-top: 8px;
+  }
+
+  .fhd-{{ section.id }}__feature:first-child {
+    margin-top: 0;
+  }
+
+  .fhd-{{ section.id }}__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+    padding: 16px 44px;
+    background: {{ button_bg }};
+    color: {{ button_color }};
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: {{ button_radius }}px;
+    text-decoration: none;
+    transition: background 0.25s ease;
+    border: none;
+  }
+
+  .fhd-{{ section.id }}__btn:hover {
+    background: {{ button_bg_hover }};
+  }
+
+  .fhd-{{ section.id }}__btn svg path {
+    stroke: {{ button_color }};
+  }
+
+  @media(min-width: 1024px) {
+    .fhd-{{ section.id }} {
+      min-height: {{ min_height }}px;
+    }
+
+    .fhd-{{ section.id }}__image-desktop {
+      display: block;
+    }
+
+    .fhd-{{ section.id }}__image-mobile {
+      display: none;
+    }
+
+    .fhd-{{ section.id }}__content {
+      padding: 60px 5rem;
+      max-width: 800px;
+    }
+
+    .fhd-{{ section.id }}__heading * {
+      font-size: {{ heading_size }}px;
+    }
+
+    .fhd-{{ section.id }}__text * {
+      font-size: {{ text_size }}px;
+    }
+
+    .fhd-{{ section.id }}__feature {
+      font-size: 16px;
+    }
+
+    .fhd-{{ section.id }}__btn {
+      font-size: 18px;
+      padding: 18px 48px;
+    }
+  }
+{%- endstyle -%}
+
+{% for block in section.blocks %}
+  {% if block.type == "badge" %}
+    <style>
+      .fhd-badge-{{ block.id }} {
+        color: {{ block.settings.text_color }};
+        background-color: {{ block.settings.bg_color }};
+      }
+    </style>
+  {% endif %}
+{% endfor %}
+
+<section class="fhd-{{ section.id }}">
+  <div class="fhd-{{ section.id }}__image">
+    {% if image_mobile != blank %}
+      <div class="fhd-{{ section.id }}__image-desktop">
+    {% endif %}
+    {% if image != blank %}
+      <img
+        src="{{ image | image_url: width: 1920 }}"
+        alt="{{ image.alt | escape }}"
+        loading="eager"
+        width="{{ image.width }}"
+        height="{{ image.height }}"
+        srcset="{{ image | image_url: width: 800 }} 800w, {{ image | image_url: width: 1200 }} 1200w, {{ image | image_url: width: 1920 }} 1920w"
+        sizes="100vw"
+      >
+    {% else %}
+      {{ 'lifestyle-2' | placeholder_svg_tag }}
+    {% endif %}
+    {% if image_mobile != blank %}
+      </div>
+      <img
+        src="{{ image_mobile | image_url: width: 800 }}"
+        alt="{{ image_mobile.alt | escape }}"
+        loading="eager"
+        width="{{ image_mobile.width }}"
+        height="{{ image_mobile.height }}"
+        class="fhd-{{ section.id }}__image-mobile"
+      >
+    {% endif %}
+  </div>
+
+  <div class="fhd-{{ section.id }}__overlay"></div>
+
+  <div class="fhd-{{ section.id }}__content">
+    {% assign has_badges = false %}
+    {% for block in section.blocks %}
+      {% if block.type == "badge" %}{% assign has_badges = true %}{% break %}{% endif %}
+    {% endfor %}
+    {% if has_badges %}
+      <div class="fhd-{{ section.id }}__badges">
+        {% for block in section.blocks %}
+          {% if block.type == "badge" %}
+            <span class="fhd-{{ section.id }}__badge fhd-badge-{{ block.id }}" {{ block.shopify_attributes }}>
+              {{ block.settings.text }}
+            </span>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if heading != blank %}
+      <div class="fhd-{{ section.id }}__heading">
+        {{ heading }}
+      </div>
+    {% endif %}
+
+    {% if text != blank %}
+      <div class="fhd-{{ section.id }}__text">
+        {{ text }}
+      </div>
+    {% endif %}
+
+    {% assign has_features = false %}
+    {% for block in section.blocks %}
+      {% if block.type == "feature" %}{% assign has_features = true %}{% break %}{% endif %}
+    {% endfor %}
+    {% if has_features %}
+      <div class="fhd-{{ section.id }}__features">
+        {% for block in section.blocks %}
+          {% if block.type == "feature" %}
+            <span class="fhd-{{ section.id }}__feature" {{ block.shopify_attributes }}>{{ block.settings.text }}</span>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if button_label != blank %}
+      <a href="{{ button_url }}" class="fhd-{{ section.id }}__btn">
+        {{ button_label }}
+        {% if button_icon %}
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3.75 12H20.25" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M13.5 5.25L20.25 12L13.5 18.75" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        {% endif %}
+      </a>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Flip!t Hero Dark",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Imagen"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Imagen de fondo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Imagen mobile"
+    },
+    {
+      "type": "header",
+      "content": "Contenido"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Titulo",
+      "default": "<h1>Tu titulo aqui</h1>"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Subtitulo"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Texto del boton",
+      "default": "Ver productos"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "URL del boton"
+    },
+    {
+      "type": "checkbox",
+      "id": "button_icon",
+      "label": "Mostrar icono flecha",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Estilo"
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "min": 300,
+      "max": 1000,
+      "step": 50,
+      "unit": "px",
+      "label": "Altura minima - Desktop",
+      "default": 700
+    },
+    {
+      "type": "range",
+      "id": "min_height_mobile",
+      "min": 200,
+      "max": 700,
+      "step": 50,
+      "unit": "px",
+      "label": "Altura minima - Mobile",
+      "default": 500
+    },
+    {
+      "type": "color_background",
+      "id": "overlay_gradient",
+      "label": "Overlay (gradiente)"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 20,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "label": "Titulo - Desktop",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Titulo - Mobile",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "heading_height",
+      "min": 80,
+      "max": 150,
+      "step": 5,
+      "unit": "%",
+      "label": "Interlineado titulo",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "min": 14,
+      "max": 28,
+      "step": 2,
+      "unit": "px",
+      "label": "Subtitulo - Desktop",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "text_size_mobile",
+      "min": 14,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "label": "Subtitulo - Mobile",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Colores"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Color del titulo",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "heading_accent_color",
+      "label": "Color acento (em/italica)",
+      "default": "#FE9C42"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Color del subtitulo",
+      "default": "#E6E2DD"
+    },
+    {
+      "type": "color",
+      "id": "feature_color",
+      "label": "Color texto destacado",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Texto del boton",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Fondo del boton",
+      "default": "#E63B2E"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_hover_color",
+      "label": "Fondo del boton (hover)",
+      "default": "#C8322A"
+    },
+    {
+      "type": "range",
+      "id": "button_radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Radio del boton",
+      "default": 8
+    }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Insignia",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Texto",
+          "default": "NUEVO"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Color del texto",
+          "default": "#FFFFFF"
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Color de fondo",
+          "default": "#E63B2E"
+        }
+      ]
+    },
+    {
+      "type": "feature",
+      "name": "Destacado",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Texto",
+          "default": "Texto destacado"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Flip!t Hero Dark",
+      "blocks": [
+        {
+          "type": "badge",
+          "settings": {
+            "text": "NUEVO",
+            "bg_color": "#E63B2E",
+            "text_color": "#FFFFFF"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
