@@ -7,7 +7,7 @@ Sirve para trabajar cambios aquí en el repo **sin tocar la tienda en vivo**.
 
 | Carpeta / archivo | Contenido |
 |---|---|
-| `tema/` | Tema publicado: **"Lupe — EN USO (desde 30-nov)"** (`gid://shopify/OnlineStoreTheme/190767661207`). Igual al tema en vivo del 2026-12-03, **más** `templates/robots.txt.liquid`, que todavía no está en la tienda. |
+| `tema/` | Tema publicado: **"Lupe — EN USO (desde 3-dic, con robots)"** (`gid://shopify/OnlineStoreTheme/190984978583`), copia exacta del anterior "Lupe — EN USO (desde 30-nov)" más `templates/robots.txt.liquid`. |
 | `menus.md` | Menú principal, inferior, barra superior y filtros. |
 | `colecciones.md` | Las 57 colecciones con handle y cantidad de productos. |
 
@@ -26,7 +26,7 @@ Dentro de `tema/` están todos los archivos de código: `layout/`, `templates/`,
 
 ## Ojo
 
-- `templates/robots.txt.liquid` está **solo en el repo**. Hay que crearlo a mano en Shopify (Editar código → templates → Nuevo archivo) con este mismo contenido.
+- `templates/robots.txt.liquid` está en vivo desde el 2026-12-03. El tema anterior, "Lupe — EN USO (desde 30-nov)", quedó sin publicar como respaldo.
 - Desde el 27-nov el tema en vivo tiene botones de subcategoría en las colecciones (`sections/lupe-subcategorias.liquid`), filtros limitados a Disponibilidad/Precio/Marca/Categoría (`snippets/facets.liquid`) y cambios en la portada (Novedades → "Nuevos Ingresos", sección "Telas de temporada").
 - Los `.json` de `templates/` y `config/` vienen formateados por la API de Shopify. Tienen el mismo contenido, pero el espaciado puede ser distinto al del editor.
 - `deliverables/lupe-cro-theme/` es un tema CRO antiguo y parcial. **No** es lo que está en vivo.
