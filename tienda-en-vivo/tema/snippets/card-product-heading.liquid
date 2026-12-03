@@ -1,7 +1,8 @@
 {%- liquid
   assign is_card_title_custom_width = is_card_title_custom_width | default: false
   if collection and collection.handle
-    assign href_product_url = '/collections/' | append: collection.handle | append: '/products/' | append: card_product.handle
+    # Lupe: siempre /products/handle (evita URLs duplicadas /collections/x/products/y)
+    assign href_product_url = card_product.url
   else
     assign href_product_url = card_product.url
   endif
