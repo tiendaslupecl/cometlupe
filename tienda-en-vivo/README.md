@@ -35,3 +35,7 @@ Dentro de `tema/` están todos los archivos de código: `layout/`, `templates/`,
 ## Para actualizar esta copia
 
 Pídele a Claude: *"actualiza la copia de la tienda en vivo"*. La vuelve a bajar con la conexión de Shopify y muestra qué cambió.
+
+## Redirects
+
+- `redirects/2026-12-03-gsc-404.csv`: 316 redirects creados el 2026-12-03 a partir del informe "Página con redirección" de Search Console. Son URLs viejas `/collections/x/products/handle-viejo` que daban 404 y ahora van directo al producto actual, o a su colección si el producto ya no existe.
