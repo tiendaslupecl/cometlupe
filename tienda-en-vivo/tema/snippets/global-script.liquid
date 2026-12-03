@@ -128,8 +128,8 @@
   };
 
   {% if settings.show_calculator_free_shipping_message %}
-    {%- comment -%} Lupe 14-oct-2026: umbral de envio gratis fijo en 49900 (igual que UMBRAL_CLP en sections/main-cart.liquid). El ajuste del editor ya no se usa. {%- endcomment -%}
-    window.free_shipping_price = 49900;
+    {%- comment -%} Lupe 14-oct-2026: umbral de envio gratis fijo en 39900 (igual que UMBRAL_CLP en sections/main-cart.liquid). El ajuste del editor ya no se usa. {%- endcomment -%}
+    window.free_shipping_price = 39900;
     window.free_shipping_default_currency = {{ shop.currency | json }};
     {%- comment -%}
       Lupe (09-oct-2026): textos de la barra de envío gratis fijados aquí

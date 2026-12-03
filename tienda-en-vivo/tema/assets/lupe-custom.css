@@ -196,3 +196,32 @@ body.overflow-hidden .sticky-atc{display:none !important}
 }
 /* Los mega-menu__content ya tienen fondo solido arriba;
    ahora que el stacking context es correcto, se veran bien. */
+
+/* =================================================================
+   FIX desplegables del menú en escritorio (26-nov)
+   Submenú con ancho según el texto, letra 14px, fondo opaco y borde.
+   ================================================================= */
+@media (min-width:990px){
+  .mega-menu__content:has(>.header__submenu-wrapper){
+    width:max-content !important;
+    min-width:22rem;
+    max-width:36rem;
+    background:#f4efe6 !important;
+    border:1px solid #e3d9c8 !important;
+    border-radius:8px;
+    box-shadow:0 10px 28px rgba(36,27,22,.14) !important;
+    z-index:999 !important;
+    overflow:hidden;
+  }
+  .mega-menu__content .header__submenu{font-size:14px;line-height:1.35}
+  .mega-menu__content .header__submenu .header__menu-item{white-space:nowrap;font-size:14px}
+  .mega-menu__content .header__submenu li:not(:has(.details--dropdown)){padding:.7rem 2rem}
+  .mega-menu__content .header__submenu li:hover{background:#ebe2d3}
+}
+/* Pie: aire arriba para que los títulos no queden pegados al borde (26-nov) */
+.shopify-section-group-footer-group .layout-panel-flex--column.section-content-wrapper{padding-top:44px !important}
+
+/* 27-nov: WhatsApp mas chico en celular fuera de la ficha, para que tape menos los productos */
+@media (max-width: 749px){
+  body:not(.template-product) a[aria-label='Contactar por WhatsApp']{ transform: scale(.78); transform-origin: 100% 100%; }
+}

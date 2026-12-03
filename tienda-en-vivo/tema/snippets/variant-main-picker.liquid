@@ -6,6 +6,11 @@
 {%- enddoc -%}
 
 {%- liquid
+  # Lupe 26-nov: nombres propios para el selector de la barra fija; si comparten nombre con el principal, el navegador desmarca el color y aparece "No disponible".
+  assign lupe_vs_suffix = ''
+  if context == 'sticky'
+    assign lupe_vs_suffix = '-sticky'
+  endif
   assign bl_stts = block.settings
   assign custom_fields = product.metafields.custom.combined_products_listing
 -%}
@@ -95,6 +100,7 @@
             </span>
           </legend>
           {% render 'product-variant-options',
+            section_name: lupe_vs_suffix,
             option: product_option,
             block: block,
             variant_style: variant_style,
@@ -130,6 +136,7 @@
             "
           >
             {% render 'product-variant-options',
+            section_name: lupe_vs_suffix,
               option: product_option,
               block: block,
               variant_style: variant_style,

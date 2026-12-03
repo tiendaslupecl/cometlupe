@@ -59,7 +59,7 @@
                 "ann_lupe_1": {
                   "type": "_announcement-text",
                   "settings": {
-                    "text": "<strong>Envío gratis</strong> sobre $49.900 a todo Chile",
+                    "text": "<strong>Envío gratis</strong> sobre $39.900 (excepto telas y máquinas)",
                     "font": "body",
                     "font_size": "1.3rem",
                     "font_weight": "default",
@@ -254,7 +254,7 @@
         "logo_position": "center",
         "logo_row": "top",
         "reveal_logo_on_sticky": false,
-        "menu": "menu-principal-tema-nuevo",
+        "menu": "nuevo-menu-principal",
         "menu_position": "center",
         "menu_row": "bottom",
         "icon_type": "caret",

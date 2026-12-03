@@ -61,6 +61,15 @@
     .ls-card-title { font-size: 13px; }
     .ls-f-list { position: fixed; left: 16px; right: 16px; top: auto; bottom: 16px; max-height: 60vh; min-width: 0; }
   }
+  /* 27-nov: filtros plegados en un boton Filtrar en celular */
+  .ls-fwrap { margin: 0 0 18px; }
+  .ls-fwrap .ls-filters { margin: 12px 0 0; }
+  .ls-fwrap-s { list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid #4f7181; border-radius: 999px; color: #4f7181; background: #fff; font-size: 14px; font-weight: 700; }
+  .ls-fwrap-s::-webkit-details-marker { display: none; }
+  .ls-fwrap-s::after { content: "\25BE"; margin-left: 6px; font-size: 11px; }
+  @media (min-width: 601px) { .ls-fwrap-s { display: none; } .ls-fwrap .ls-filters { margin: 0; } }
+  .ls .ls-filters { display: flex !important; flex-direction: row !important; flex-wrap: wrap !important; align-items: flex-start; }
+  .ls .ls-filters > .ls-f { display: block; width: auto; flex: 0 0 auto; }
 </style>
 
 {%- capture ls_cats -%}
@@ -152,12 +161,13 @@
         {%- endfor -%}
       {%- endcapture -%}
       {%- if ls_hay_filtros or ls_activos > 0 -%}
-        <div class="ls-filters">
+        <details class="ls-fwrap"{% if ls_activos > 0 %} open{% endif %}><summary class="ls-fwrap-s">Filtrar{% if ls_activos > 0 %} ({{ ls_activos }}){% endif %}</summary><div class="ls-filters">
           {{ ls_filtros }}
           {%- if ls_activos > 0 -%}
             <a class="ls-clear" href="{{ routes.search_url }}?q={{ search.terms | url_encode }}&amp;type=product&amp;options%5Bprefix%5D=last&amp;options%5Bunavailable_products%5D=last" rel="nofollow">Quitar filtros</a>
           {%- endif -%}
-        </div>
+        </div></details>
+        <script>if(window.matchMedia("(min-width: 601px)").matches){document.querySelectorAll(".ls-fwrap").forEach(function(d){d.open=true;});}</script>
       {%- endif -%}
     {%- endif -%}
 

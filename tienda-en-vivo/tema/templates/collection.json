@@ -1237,10 +1237,17 @@
         "padding-inline-start": 0,
         "padding-inline-end": 0
       }
+    },
+    "lupe_subcats": {
+      "type": "lupe-subcategorias",
+      "settings": {
+        "menu": "nuevo-menu-principal"
+      }
     }
   },
   "order": [
     "banner",
+    "lupe_subcats",
     "product-grid",
     "section_HbFpjx",
     "recently_viewed_products_PjBQye"

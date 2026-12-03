@@ -1,0 +1,20 @@
+{%- comment -%}
+  Lupe (26-nov-2026): linea de envio y pago bajo el total del cajon del carrito,
+  para que el costo de envio no sorprenda en el checkout. Mismas reglas que
+  sections/main-cart.liquid (umbral 39900; telas y maquinas sin envio gratis).
+{%- endcomment -%}
+{%- assign lde_umbral = 3990000 -%}
+{%- assign lde_excl = false -%}
+{%- for item in cart.items -%}
+  {%- if item.product.type == 'Máquinas' or item.product.tags contains 'cat-tela' -%}{%- assign lde_excl = true -%}{%- endif -%}
+{%- endfor -%}
+<div class="lupe-drawer-envio" style="margin:10px 0 0;padding:10px 12px;background:#F5EFE4;border:1px solid #E8DDCC;border-radius:8px;font-size:12.5px;line-height:1.45;color:#2B221C;">
+  {%- if lde_excl -%}
+    <div>&#128666; Env&iacute;o seg&uacute;n peso y regi&oacute;n, lo ves antes de pagar. <b>Retiro gratis</b> en Independencia 395.</div>
+  {%- elsif cart.total_price >= lde_umbral -%}
+    <div>&#10003; <b>Env&iacute;o gratis a todo Chile.</b> Al pagar elige la opci&oacute;n &laquo;gratis sobre $39.900&raquo;.</div>
+  {%- else -%}
+    <div>&#128666; Env&iacute;o en RM desde <b>$2.600</b> (Punto Blue) o <b>retiro gratis</b> en Independencia 395.</div>
+  {%- endif -%}
+  <div style="margin-top:4px;color:#5c5047;">&#128274; Pago seguro con Webpay, Mercado Pago o transferencia.</div>
+</div>

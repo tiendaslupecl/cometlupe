@@ -182,6 +182,7 @@
               <script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>
               {% comment %} Filters for both horizontal and vertical filter {% endcomment %}
               {%- for filter in results.filters -%}
+{%- assign lupe_fl = filter.label | downcase | strip -%}{%- unless lupe_fl == "disponibilidad" or lupe_fl == "precio" or lupe_fl == "marca" or lupe_fl == "categoría" or lupe_fl == "categoria" -%}{%- continue -%}{%- endunless -%}
                 {% liquid
                   assign filter_label = filter.label | escape
                   assign filter_label_downcase = filter_label | downcase
@@ -1103,6 +1104,7 @@
                 {{ sidebar_categories }}
                 {%- if enable_filtering -%}
                   {%- for filter in results.filters -%}
+{%- assign lupe_fl = filter.label | downcase | strip -%}{%- unless lupe_fl == "disponibilidad" or lupe_fl == "precio" or lupe_fl == "marca" or lupe_fl == "categoría" or lupe_fl == "categoria" -%}{%- continue -%}{%- endunless -%}
                     {% liquid
                       assign filter_label = filter.label | escape
                       assign filter_label_downcase = filter_label | downcase

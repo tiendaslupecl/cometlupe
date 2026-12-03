@@ -4,11 +4,11 @@
   - Un solo bloque de envio: barra de envio gratis + calculadora plegada
   - Cantidades con - / + sin recargar
   Para cambiar el umbral de envio gratis edita UMBRAL_CLP. TOPE_CLP = 0: desde el 14-oct-2026
-  no hay descuento automatico de envio; el envio gratis son las tarifas "gratis sobre $49.900"
+  no hay descuento automatico de envio; el envio gratis son las tarifas "gratis sobre $39.900"
   del perfil general. Telas y maquinas (perfil propio) no tienen envio gratis.
 {%- endcomment -%}
 
-{%- assign UMBRAL_CLP = 49900 -%}
+{%- assign UMBRAL_CLP = 39900 -%}
 {%- assign TOPE_CLP = 0 -%}
 {%- assign umbral_cents = UMBRAL_CLP | times: 100 -%}
 {%- assign falta_cents = umbral_cents | minus: cart.total_price -%}
@@ -150,7 +150,7 @@
     {% else %}
       <div class="lc-freeship is-done">
         <div class="lc-freeship-text">
-          &#10003; <b>Tienes env&iacute;o gratis a todo Chile.</b> Elige la opci&oacute;n &laquo;gratis sobre $49.900&raquo; al pagar.
+          &#10003; <b>Tienes env&iacute;o gratis a todo Chile.</b> Elige la opci&oacute;n &laquo;gratis sobre $39.900&raquo; al pagar.
           <div class="lc-freeship-bar"><div class="lc-freeship-fill" style="width:100%"></div></div>
         </div>
       </div>
@@ -298,7 +298,7 @@
         out.innerHTML = '<span class="lc-ship-msg">No hay env&iacute;os disponibles para esa regi&oacute;n con este carrito.</span>';
         return;
       }
-      // Una linea por servicio: junta la tarifa normal con su version "gratis / precio especial sobre $49.900"
+      // Una linea por servicio: junta la tarifa normal con su version "gratis / precio especial sobre $39.900"
       // y muestra el precio que de verdad se paga (el descuento deja en $0 las tarifas hasta el tope).
       var porServicio = {};
       tarifas.forEach(function (t) {

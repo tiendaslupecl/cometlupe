@@ -1,0 +1,53 @@
+{%- comment -%} Botones de subcategoría arriba de la colección. Lee el menú principal. {%- endcomment -%}
+{%- assign lupe_menu = linklists[section.settings.menu] -%}
+{%- assign lupe_parent = nil -%}
+{%- assign cur = collection.url -%}
+{%- for link in lupe_menu.links -%}
+  {%- if link.links.size > 0 -%}
+    {%- if link.url == cur -%}{%- assign lupe_parent = link -%}{%- break -%}{%- endif -%}
+    {%- for child in link.links -%}
+      {%- if child.url == cur -%}{%- assign lupe_parent = link -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+    {%- if lupe_parent -%}{%- break -%}{%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if lupe_parent -%}
+<nav class="lupe-subcats page-width" aria-label="Subcategorías">
+  <ul class="lupe-subcats__list">
+    <li><a href="{{ lupe_parent.url }}" class="lupe-subcats__chip{% if lupe_parent.url == cur %} is-active{% endif %}"{% if lupe_parent.url == cur %} aria-current="page"{% endif %}>Todo</a></li>
+    {%- for child in lupe_parent.links -%}
+      {%- assign t = child.title | downcase -%}
+      {%- if t contains 'ver todo' or t contains 'ver toda' or child.url == lupe_parent.url -%}{%- continue -%}{%- endif -%}
+      <li><a href="{{ child.url }}" class="lupe-subcats__chip{% if child.url == cur %} is-active{% endif %}"{% if child.url == cur %} aria-current="page"{% endif %}>{{ child.title }}</a></li>
+    {%- endfor -%}
+  </ul>
+</nav>
+<style>
+  .lupe-subcats{margin:0 auto 16px;}
+  .lupe-subcats__list{list-style:none;margin:0;padding:2px 0 6px;display:flex;flex-wrap:wrap;gap:8px;}
+  .lupe-subcats__chip{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border:1px solid rgba(var(--color-foreground-rgb,0,0,0),.25);border-radius:999px;font-size:1.4rem;line-height:1.2;text-decoration:none;color:var(--color-foreground,#111);background:transparent;white-space:nowrap;}
+  .lupe-subcats__chip:hover{border-color:currentColor;}
+  .lupe-subcats__chip.is-active{background:var(--color-foreground,#111);color:var(--color-background,#fff);border-color:var(--color-foreground,#111);}
+  @media (max-width:749px){
+    .lupe-subcats{padding:0 16px;}
+    .lupe-subcats__list{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-right:-16px;padding-right:16px;}
+    .lupe-subcats__list::-webkit-scrollbar{display:none;}
+    .lupe-subcats__chip{font-size:1.4rem;}
+  }
+</style>
+{%- endif -%}
+{%- comment -%} Texto de la colección corto en celular {%- endcomment -%}
+<style>
+  @media (max-width:749px){
+    .main-collection-banner .rte, [id*="__banner"] .rte{max-height:4.6em;overflow:hidden;}
+  }
+</style>
+{% schema %}
+{
+  "name": "Subcategorías (botones)",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menú", "default": "main-menu" }
+  ],
+  "presets": [{ "name": "Subcategorías (botones)" }]
+}
+{% endschema %}

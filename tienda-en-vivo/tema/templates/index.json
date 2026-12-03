@@ -16,7 +16,7 @@
           "type": "_slide",
           "name": "Slide",
           "settings": {
-            "link": "",
+            "link": "shopify://collections/top-65-favoritos",
             "container": "page-width",
             "image_1": "shopify://shop_images/ChatGPT_Image_23_abr_2026_10_26_30_p.m..png",
             "image_mb_1": "shopify://shop_images/ChatGPT_Image_24_abr_2026_10_45_09_a.m._eaf712e8-253d-4c31-8303-36a587fa466d.png",
@@ -106,7 +106,6 @@
                     "button_Qef7Ch": {
                       "type": "button",
                       "name": "t:names.button",
-                      "disabled": true,
                       "settings": {
                         "label": "Ver lo más vendido",
                         "link": "shopify://collections/top-65-favoritos",
@@ -893,9 +892,176 @@
       },
       "name": "Nuevos Ingresos",
       "settings": {
-        "collection": "top-65-favoritos",
+        "collection": "nuevos-ingresos",
         "products_to_show": 10,
         "columns_desktop": 5,
+        "columns_gap": 30,
+        "rows_gap": 30,
+        "link": "",
+        "video_url": "",
+        "alt": "",
+        "content_heading": "",
+        "heading_wrap": "pretty",
+        "content_subheading": "",
+        "subheading_wrap": "pretty",
+        "content_text": "",
+        "text_wrap": "pretty",
+        "content_button_label": "",
+        "content_button_link": "",
+        "color_scheme": "",
+        "swipe_on_mobile": true
+      }
+    },
+    "lupe_telas_temporada": {
+      "type": "featured-collection",
+      "blocks": {
+        "section-header": {
+          "type": "_section-header",
+          "static": true,
+          "settings": {
+            "horizontal_alignment_flex_direction_column_mobile": "center",
+            "gap": 16,
+            "scheme_background_gradient": "",
+            "padding-block-end": 16
+          },
+          "blocks": {
+            "collection_title_fKXcqM": {
+              "type": "_collection_title",
+              "settings": {
+                "text": "<h4>Telas para Navidad y decoración</h4>",
+                "width": "100%",
+                "alignment": "center",
+                "wrap": "pretty",
+                "border": "solid"
+              },
+              "blocks": {}
+            },
+            "view_all_button_Rizbmk": {
+              "type": "_view_all_button",
+              "settings": {
+                "label": "Ver todas las telas",
+                "collection": "{{ closest.collection }}",
+                "style_class": "link",
+                "link_underline": true
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "collection_title_fKXcqM",
+            "view_all_button_Rizbmk"
+          ]
+        },
+        "product-slide-item": {
+          "type": "card-product-flex",
+          "name": "Product card",
+          "static": true,
+          "settings": {
+            "product": "{{ closest.product }}",
+            "scheme_background_gradient": ""
+          },
+          "blocks": {
+            "card_product_media_flex_DbJrwP": {
+              "type": "_card-product-media-flex",
+              "name": "Group: Product media",
+              "settings": {
+                "product": "{{ closest.product }}",
+                "image_ratio": "square"
+              },
+              "blocks": {}
+            },
+            "spacer_bmhNVt": {
+              "type": "spacer",
+              "settings": {
+                "spacer_height": 16
+              },
+              "blocks": {}
+            },
+            "card_product_information_T7qjWW": {
+              "type": "_card-product-information",
+              "name": "Group: Information",
+              "settings": {
+                "wrap": "wrap",
+                "scheme_background_gradient": ""
+              },
+              "blocks": {
+                "card_product_vendor_flex_KdpnCm": {
+                  "type": "_card-product-vendor-flex",
+                  "disabled": true,
+                  "settings": {
+                    "product": "{{ closest.product }}",
+                    "wrap": "pretty"
+                  },
+                  "blocks": {}
+                },
+                "spacer_my38g8": {
+                  "type": "spacer",
+                  "settings": {
+                    "spacer_height": 2
+                  },
+                  "blocks": {}
+                },
+                "card_product_title_flex_ngrppe": {
+                  "type": "_card-product-title-flex",
+                  "settings": {
+                    "product": "{{ closest.product }}",
+                    "wrap": "pretty"
+                  },
+                  "blocks": {}
+                },
+                "spacer_zYWF7R": {
+                  "type": "spacer",
+                  "settings": {
+                    "spacer_height": 2
+                  },
+                  "blocks": {}
+                },
+                "card_product_price_flex_yQRQMU": {
+                  "type": "_card-product-price-flex",
+                  "settings": {
+                    "product": "{{ closest.product }}",
+                    "type_preset": ""
+                  },
+                  "blocks": {}
+                },
+                "spacer_qJUaq9": {
+                  "type": "spacer",
+                  "settings": {
+                    "spacer_height": 16
+                  },
+                  "blocks": {}
+                },
+                "card_product_variant_flex_NpjnFN": {
+                  "type": "_card-product-variant-flex",
+                  "settings": {
+                    "product": "{{ closest.product }}"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "card_product_vendor_flex_KdpnCm",
+                "spacer_my38g8",
+                "card_product_title_flex_ngrppe",
+                "spacer_zYWF7R",
+                "card_product_price_flex_yQRQMU",
+                "spacer_qJUaq9",
+                "card_product_variant_flex_NpjnFN"
+              ]
+            }
+          },
+          "block_order": [
+            "card_product_media_flex_DbJrwP",
+            "spacer_bmhNVt",
+            "card_product_information_T7qjWW"
+          ]
+        }
+      },
+      "name": "t:names.product_list_grid",
+      "settings": {
+        "collection": "telas",
+        "products_to_show": 8,
+        "columns_desktop": 4,
         "columns_gap": 30,
         "rows_gap": 30,
         "link": "",
@@ -920,6 +1086,7 @@
     "lupe_cats",
     "lupe_novedades",
     "featured_collection_K6caLk",
+    "lupe_telas_temporada",
     "lupe_band",
     "178460108882e7518b",
     "lupe_envio",

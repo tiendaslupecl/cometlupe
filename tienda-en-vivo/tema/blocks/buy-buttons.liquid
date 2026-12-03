@@ -159,7 +159,7 @@
   {%- endif -%}
 </span>
 
-{% render 'lupe-shipping-bar' %}
+{%- comment -%} 27-nov: quitado, repetia el cuadro de confianza {%- endcomment -%}
 
 {%- if block_settings.show_pickup_availability -%}
   <link rel="stylesheet" href="{{ 'component-pickup-availability.css' | asset_url }}" media="print" onload="this.media='all'">

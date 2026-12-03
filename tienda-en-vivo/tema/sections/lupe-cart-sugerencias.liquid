@@ -6,7 +6,7 @@
   (esas no tienen envio gratis desde el 14-oct-2026). Para quitarla basta sacarla
   de templates/cart.json. Mantener UMBRAL_CLP igual al de main-cart.liquid.
 {%- endcomment -%}
-{%- assign UMBRAL_CLP = 49900 -%}
+{%- assign UMBRAL_CLP = 39900 -%}
 {%- assign umbral_cents = UMBRAL_CLP | times: 100 -%}
 {%- assign falta_cents = umbral_cents | minus: cart.total_price -%}
 {%- assign n_excl = 0 -%}
