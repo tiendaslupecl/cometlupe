@@ -1,0 +1,28 @@
+{%- comment -%}
+  robots.txt de Tiendas Lupe.
+  Mantiene las reglas por defecto de Shopify y agrega bloqueos de URLs basura
+  (parámetros de búsqueda/recomendación, feeds .atom, etiquetas de blog)
+  dentro del grupo "User-agent: *".
+  No se bloquea ?variant= (Google Shopping / Merchant Center usa esas URLs)
+  ni ?page= (Google necesita la paginación para descubrir productos).
+{%- endcomment -%}
+{% for group in robots.default_groups %}
+  {{- group.user_agent }}
+
+  {%- for rule in group.rules %}
+    {{ rule }}
+  {%- endfor %}
+
+  {%- if group.user_agent.value == '*' %}
+    {{ 'Disallow: /*?*_pos=' }}
+    {{ 'Disallow: /*?*_fid=' }}
+    {{ 'Disallow: /*?*_ss=' }}
+    {{ 'Disallow: /*?*q=' }}
+    {{ 'Disallow: /*.atom' }}
+    {{ 'Disallow: /blogs/*/tagged/' }}
+  {%- endif %}
+
+  {%- if group.sitemap != blank %}
+    {{ group.sitemap }}
+  {%- endif %}
+{% endfor %}
